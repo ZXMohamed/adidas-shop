@@ -1,0 +1,26 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+import App from './App.jsx'
+
+import { Provider } from 'react-redux';
+import store from './state/store';
+
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
+
+import "./styles/screens.css"
+import "./styles/index.css"
+import "./styles/store.css"
+import "./styles/view.css"
+import "./styles/signup.css"
+import "./styles/saves.css"
+import "./styles/range.css"
+
+createRoot(document.getElementById('root')).render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+)
