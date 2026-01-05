@@ -1,15 +1,12 @@
 import { Fragment, memo, useRef, useState } from "react";
 
-import logo from "../../assets/photo/logo/adidaslogo.png"
-
+import logo from "../../assets/photo/logo/adidaslogo.png";
 
 import { useDispatch, useSelector } from "react-redux";
-// import { ToggleLoginForm, ToggleToast } from "../../state/events";
 
 import { useNavigate } from "react-router";
 
-
-import { loginvalidat, onlogin } from "../../features/Auth/user";
+import { loginValidat, onlogin } from "../../features/Auth/user";
 import { uiActions } from "../../state/client/ui";
 
 
@@ -28,36 +25,28 @@ const Login = memo(({ adds }) => {
     const password = useRef();
     const remember = useRef();
 
-    const forgetpassword = () => {
-        // handle((dispatch) => {
-            dispatch(uiActions.ToggleLoginForm({ value: false }));
-        // });
+    const forgetPassword = () => {
+        dispatch(uiActions.ToggleLoginForm({ value: false }));
         goto("/manage_account/forget_password");
     }
     const signup = () => {
-        // handle((dispatch) => {
-            dispatch(uiActions.ToggleLoginForm({ value: false }));
-        // });
+        dispatch(uiActions.ToggleLoginForm({ value: false }));
         goto("/signup");
     }
 
-    const onloginaction = () => {
-        if (loginvalidat({ email: email.current.value, password: password.current.value })) {
+    const onLoginAction = () => {
+        if (loginValidat({ email: email.current.value, password: password.current.value })) {
             onlogin(email.current.value, password.current.value, remember.current.checked, () => {
-                // handle((dispatch) => {
-                    dispatch(uiActions.ToggleLoginForm({ value: false }));
-                // });
+                dispatch(uiActions.ToggleLoginForm({ value: false }));
                 email.current.value = "";
                 password.current.value = "";
             })
         } else {
-            // handle((dispatch) => {
-                dispatch(uiActions.ToggleToast({
-                    value: true,
-                    text: "Email or Password not valid",
-                    title: "Login"
-                }));
-            // })
+            dispatch(uiActions.ToggleToast({
+                value: true,
+                text: "Email or Password not valid",
+                title: "Login"
+            }));
         }
     }
 
@@ -89,10 +78,10 @@ const Login = memo(({ adds }) => {
                                     <input ref={ remember } type="checkbox" className="me-2" id="rememberme" />
                                     Remember Me
                                 </label>
-                                <button className="loginbutton" onClick={ onloginaction }>Login</button>
+                                <button className="loginbutton" onClick={ onLoginAction }>Login</button>
                             </section>
-                            <section className="forgetpasswordcon">
-                                <button className="Forgetpasswordbutton" onClick={ forgetpassword }>Forget password</button>
+                            <section className="forgetPasswordcon">
+                                <button className="ForgetPasswordbutton" onClick={ forgetPassword }>Forget password</button>
                             </section>
                             <section className="gosigncon">
                                 <p className="gosignbutton" onClick={ signup }>I don't have account</p>

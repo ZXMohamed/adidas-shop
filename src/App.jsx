@@ -55,7 +55,7 @@ function App() {
           <Route path="/store" element={ <><Outlet /></> }>
             <Route index element={<Store/>}/>
             <Route path="/:slug?/:id" element={ <View /> }>
-              <Route path="view" element={<ProductDetails/>}/>
+              <Route path="details" element={<ProductDetails/>}/>
               <Route path="comments" element={<Productcomments/>}/>
             </Route>
           </Route>
