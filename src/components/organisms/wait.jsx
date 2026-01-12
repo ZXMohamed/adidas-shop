@@ -1,8 +1,12 @@
 import React from 'react'
+import Loading from '../molecules/loading'
 
 function Wait() {
   return (
-    <section id = "wating" className="waiting" > please waite ...</section >
+    <section id="wating" className="waiting" >
+      <Loading/>
+      please waite ...
+    </section >
   )
 }
 

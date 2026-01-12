@@ -406,10 +406,10 @@ a.active{
     cursor: pointer;
 }
 .login {
-    background-image: url("../assets/photo/button/login.png");
+    /* background-image: url("../assets/photo/button/login.png"); */
 }
 .signup {
-    background-image: url("../assets/photo/button/signup.png");
+    /* background-image: url("../assets/photo/button/signup.png"); */
 }
 .userphoto {
     display: flex;

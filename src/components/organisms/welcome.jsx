@@ -1,11 +1,12 @@
-import {memo} from "react";
+import { useTranslation } from "react-i18next";
 
-const Welcome = memo(() => {
+const Welcome = () => {
+    const { t } = useTranslation();
     return (
         <h1 className="welcometxt">
-            Welcome to adidas fashion Shoes
+            { t('home.welcome.title') }
         </h1>
     )
-})
+}
 
 export default Welcome;

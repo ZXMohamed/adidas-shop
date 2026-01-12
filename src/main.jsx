@@ -6,6 +6,8 @@ import App from './App.jsx'
 import { Provider } from 'react-redux';
 import store from './state/store';
 
+import './locales/i18n.js';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 import 'swiper/css';

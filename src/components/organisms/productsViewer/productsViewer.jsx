@@ -2,7 +2,6 @@ import { useState, useEffect, memo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Product from "../../molecules/product/product";
 import { endAt, get, getDatabase, limitToFirst, limitToLast, orderByKey, query, ref, startAt } from "firebase/database";
-import { NavNext, NavPrev, SetupStore } from "../../../state/events";
 import { storeActions } from "../../../state/client/store";
 
 const db = getDatabase();

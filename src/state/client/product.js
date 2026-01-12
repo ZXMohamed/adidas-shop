@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 
-const product = createSlice({
-    name: "product",
+const selectedProduct = createSlice({
+    name: "selectedProduct",
     initialState: {
         id: null,
         photos: null,
@@ -17,6 +17,6 @@ const product = createSlice({
     }
 })
 
-export const productReducers = product.reducer;
-export const productActions = product.actions;
-export default product;
+export const selectedProductReducers = selectedProduct.reducer;
+export const selectedProductActions = selectedProduct.actions;
+export default selectedProduct;

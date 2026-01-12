@@ -6,63 +6,56 @@ import {
 } from "firebase/auth";
 import { app } from "../../config/firebaseconfig";
 import { useDispatch } from "react-redux";
-import { Login, Logout } from "../../state/events";
 import { getDatabase, ref, set } from "firebase/database";
 import { getDownloadURL, ref as storageref, uploadBytesResumable } from "firebase/storage";
 import { storage } from "../../config/storageconfig";
 import { useNavigate } from "react-router";
 import { useEffect } from "react";
+import swal from "sweetalert";
+import { userActions } from "../../state/client/user";
 
-
-const emailpattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
-const passpattern = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}/;
+const emailpattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/; //$remove
+const passpattern = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}/; //$ use in schema
 
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-export const Authchanges=()=> { 
-    const handle = useDispatch();
+export const Authchanges=()=> { //$ fix logic ?set in guard
+    const dispatch = useDispatch();
     const goto = useNavigate();
     useEffect(() => { 
-        handle((dispatch) => {
-            onAuthStateChanged(auth, (user) => {
-                if (user) {//$render hill
-                    dispatch({
-                        type: Login,
-                        payload: {
-                            id: user.uid,
-                            data: user,
-                            photo: ""
-                        }
-                    });
-                    if (!user.emailVerified) { 
-                        goto("/manage_account/verify_email", { replace: true });
-                    }
-                } else { 
-                    //$get user photo
-                    dispatch({ type: Logout });   
+        onAuthStateChanged(auth, (user) => {
+            if (user) {//$render hill
+                dispatch(userActions.Login({
+                        id: user.uid,
+                        data: user,
+                        photo: ""
+                    }));
+                if (!user.emailVerified) { 
+                    goto("/manage_account/verify_email", { replace: true });
                 }
-            })
+            } else { 
+                //$get user photo
+                dispatch(userActions.Logout());   
+            }
         })
     },[])
 }
 
 
 
-export const onlogin = (email, password, remember,onsuccess) => {
+export const onLogin = (email, password, remember,onsuccess) => {console.log(email, password, remember);
     setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence).then(() => {
         signInWithEmailAndPassword(auth, email, password).then((user) => {
             onsuccess();
         }).catch(() => { 
-
+            swal("LogIn", "Invalid email or password", "error", { button: "Close", dangerMode: true });
         })
     })
 }
 
-export const onlogout=()=>{ 
-    signOut(auth).then((user) => {
-        console.log(user);
-    })
+export const onLogout=()=>{ 
+    signOut(auth);
 }
 
 export const onsignup = (userdata, onuploaddata,onsuccess,onerror) => { 
@@ -157,14 +150,7 @@ export const onemailverification = (onssuccess) => {
 
 
 
-export function loginvalidat(userdata) {
-    if (confirmedemail(userdata.email) && userdata.password.match(passpattern) && userdata.password != null && userdata.password.trim() != "") {
-        return true;
-    }
-    else {
-        return false;
-    }
-}
+
 export function confirmedemail(email) {
     if (email.match(emailpattern)) {
         return true;

@@ -1,59 +1,38 @@
-import { memo, useEffect, useMemo, useState } from "react";
-
 import { buttons, buttonsStyle} from "../atoms/buttons/navButtons/buttons";
 import NavButtons from "../atoms/buttons/navButtons/navButtons";
 import Product from "../molecules/product/product";
-
-
-import { app } from "../../config/firebaseconfig";
-import { get, getDatabase, limitToLast, orderByKey, query, ref } from "firebase/database";
-
 import Loading from "../molecules/loading";
+import { useTranslation } from "react-i18next";
+import { useGetByLimitQuery } from "../../state/server/product";
 
 
-const db = getDatabase(app);
-
-const Lastproducts = memo(() => {
-
-    const [products, setproducts] = useState([]);
-
-    const shortButtonsFunctions = useMemo(() => ([ buttons.store, buttons.love, buttons.cart ]), []);
-    useEffect(() => {
-        const lastproducts = [];
-        const lastproductsref = query(ref(db, "/Products"), orderByKey(), limitToLast(9));
-        get(lastproductsref).then((products) => {
-            Object.keys(products.val()).map((id, inx) => {
-                lastproducts.push(
-                    <Product key={ inx } data={ products.val()[id] } id={ id } applyfilter={ false } />
-                )
-            })
-            lastproducts.reverse();
-            setproducts(lastproducts);
-        })
-    }, [])
-
+const LastProducts = () => {
+    const { t } = useTranslation();
+    const { data, isSuccess, isError, isLoading } = useGetByLimitQuery({ limit: 9 });
 
     return (
-        <section className="productsec">
+        <article className="productsec">
             <section className="productcon">
                 <section className="productheadercon">
                     <aside className="productheadertxt">
-                        <h2 className="productheader">Last styles from adidas</h2>
-                        <p className="productsubtxt">This styles from 2020</p>
+                        <h2 className="productheader">{ t(`home.store.title`) }</h2>
+                        <h3 className="productsubtxt">{ t(`home.store.subtitle`) }</h3>
                     </aside>
-                    <NavButtons apperance={ buttonsStyle.big } buttons={ shortButtonsFunctions } />
+                    <NavButtons appearance={ buttonsStyle.big } buttons={ [buttons.store, buttons.love, buttons.cart] } />
                 </section>
                 <section className="indexlastproducts w-100">
+                    { isLoading && <Loading /> }
                     {
-                        products.length <= 0 ?
-                            <Loading/>
-                            :
-                            products
+                        (isSuccess && data) ? 
+                            Object.keys(data).reverse().map((id) => <Product key={ id } data={ data[id] } id={ id } applyfilter={ false } />)
+                            :    
+                            <>empty</>
                     }
+                    {isError && <>error</>}
                 </section>
             </section>
-        </section>
+        </article>
     )
-})
+}
 
-export default Lastproducts;
+export default LastProducts;

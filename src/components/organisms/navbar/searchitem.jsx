@@ -1,58 +1,39 @@
+import { memo} from "react";
 import { Link } from "react-router";
-import ratecalculator from "../../../utils/ratecalculate";
-import { memo, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
-import { storage } from "../../../config/storageconfig";
-import { EmptyComments, ViewProduct } from "../../../state/events";
+import rateCalculator from "../../../utils/ratecalculate";
+import { useDispatch, useSelector } from "react-redux";
+import { DropdownItem } from "reactstrap";
+import { selectedProductActions } from "../../../state/client/product";
+import { commentsActions } from "../../../state/client/comments";
+import { convertCurrency } from "../../../features/currency/convert";
+import Rate from "../../atoms/rate";
+import CurrencyIcon from "../../atoms/currencyIcon";
 
 
-function Searchitem({ id, data }) { 
-    
-    const [photo, setphoto] = useState(null);
+function SearchItem({ id, name, price, photo, sumRate, nRate }) { 
 
-    const handle = useDispatch();
+    if(!id || !name) return <></>;
 
-
-    useEffect(() => {
-        const photoref = storageref(storage, "/productsphoto/" + id);
-        listAll(photoref).then((photoref) => {
-            const urls = [];
-            for (const item of photoref.items) {
-                urls.push(getDownloadURL(item));
-            }
-            Promise.all(urls).then((urls) => {
-                setphoto(urls);
-            })
-        });
-    }, [id])
+    const {selected: selectedCurrency , rates} = useSelector((state)=>state.currency)
+    const dispatch = useDispatch();
 
     const selectproduct = () => {
-        handle((dispatch) => {
-            dispatch({ type: ViewProduct, payload: { id: id, data: data, photos: photo } });
-            dispatch({ type: EmptyComments });
-        });
+        dispatch(selectedProductActions.ViewProduct({ id: id, data: { id, name, price, sumRate, nRate }, photos: photo }));
+        dispatch(commentsActions.EmptyComments());
     }
 
     return (
-        <Link onClick={selectproduct} to={ { pathname: "/store/"+data.name+"/view", search: "?id="+id } } className="dropdown-item searchdropdownitem">
-            <img alt="" width="76.11px" src={photo} />
-            <section>
-                <span>{data.name}</span>
-                <span>price :
-                    <span>{ data.price}$</span>
-                </span>
-                <Rate rate={parseInt(ratecalculator(data["sum-rate"],data["n-rate"]))}/>
-            </section>
-        </Link>
+        <DropdownItem className="dropdown-item" value={ id }>
+            <Link onClick={selectproduct} to={ { pathname: "/store/"+name+"/view", search: "?id="+id } } className="dropdown-item searchdropdownitem">
+                <img alt="" width="76.11px" src={photo} />
+                <section>
+                    <h4>{name}</h4>
+                    <h5><bdi>{convertCurrency(rates[selectedCurrency], price)} <CurrencyIcon currency={selectedCurrency}/></bdi></h5>
+                    <Rate rate={parseFloat(rateCalculator(sumRate, nRate))}/>
+                </section>
+            </Link>
+        </DropdownItem>
     )
 }
 
-export default memo(Searchitem);
-
-
-const Rate = memo(({rate})=> { 
-    return (
-        <span>rate : { (rate < 1 ?"": "".repeat(rate))}</span>
-    )
-})
+export default memo(SearchItem);

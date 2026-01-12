@@ -1,0 +1,9 @@
+{
+    "partners":"/Partners",
+    "ads":"/adds",
+    "products":"/Products",
+    "love":"/love",
+    "userLove":"/users/%user%/love",
+    "userCart":"/users/%user%/cart",
+    "productLove":"/Products/%id%"
+}

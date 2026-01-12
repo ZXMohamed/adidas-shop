@@ -2,10 +2,8 @@ import { Fragment, useEffect, useState } from "react";
 
 import { app } from "../../../config/firebaseconfig";
 import { get, getDatabase, ref } from "firebase/database";
-import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
-import { storage } from "../../../config/storageconfig";
 
-import Login from "../../organisms/login";
+import Login from "../../organisms/login/login";
 import Welcome from "../../organisms/welcome";
 import About from "../../organisms/about";
 import Ourservice from "../../organisms/ourService";
@@ -21,7 +19,6 @@ const db = getDatabase(app);
 function Home() {
 
     const [adds, setadds] = useState({});
-    const [addsphotos, setaddsphotos] = useState([]);
 
     useEffect(() => {
 
@@ -29,36 +26,17 @@ function Home() {
             setadds(adds.val())
         })
 
-
-        const getmedia = async () => {
-            const newmodelphotoref = storageref(storage, "/adds/newmodel/photo");
-            const photores = await listAll(newmodelphotoref);
-            let urls = []
-            for (const item of photores.items) {
-                urls.push(getDownloadURL(item));
-            }
-            const newmodelvideoref = storageref(storage, "/adds/newmodel/video/video");
-            const videores = await listAll(newmodelvideoref);
-            for (const item of videores.items) {
-                urls.push(getDownloadURL(item));
-            }
-            Promise.all(urls).then((urls) => {
-                setaddsphotos(urls);
-            })
-        }
-        getmedia();
-
     }, []);
 
     return (
         <Fragment>
-            <Login adds={ addsphotos } />
+            <Login adds={ adds } />
             <Welcome/>
             <About />
             <Ourservice />
             <Serviceaccordion />
             <Lastproducts />
-            <Newproduct adds={ adds } addsphotos={ addsphotos } />
+            <Newproduct adds={ adds } />
             <PartenrsSecHeader />
             <Ourpartners />
         </Fragment>

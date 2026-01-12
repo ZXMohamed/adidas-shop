@@ -13,7 +13,6 @@ function Loading() {
         <Spinner color="info" className="m-5" type="grow">Loading...</Spinner>
         <Spinner color="light" className="m-5" type="grow">Loading...</Spinner>
         <Spinner color="dark" className="m-5" type="grow">Loading...</Spinner>
-
     </section>
   )
 }

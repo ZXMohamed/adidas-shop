@@ -33,22 +33,6 @@ const Serviceaccordion = memo(() => {
 
                     Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
 
-                    Now no more big size problem we offer all sizes and you can get this in any country.
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
-                    Now no more big size problem we offer all sizes and you can get this in any country.
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
-                    Now no more big size problem we offer all sizes and you can get this in any country.
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
-                    Now no more big size problem we offer all sizes and you can get this in any country.
                 </AccordionBody>
             </AccordionItem>
             <AccordionItem>
@@ -72,11 +56,6 @@ const Serviceaccordion = memo(() => {
                 </AccordionHeader>
                 <AccordionBody accordionId="3">
                     - We inspire our product all over the world
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
-                    Now no more big size problem we offer all sizes and you can get this in any country.
                     - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
 
                     Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).

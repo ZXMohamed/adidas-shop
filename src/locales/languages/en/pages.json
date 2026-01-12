@@ -1,0 +1,117 @@
+{
+    "nav":{
+        "searchBar":{
+            "placeholder":"Search",
+            "msgs":{
+                "empty":"No things here"
+            },
+            "filter":{
+                "title":"search by : ",
+                "methods":{
+                    "name":"Name"
+                }
+            }
+        },
+        "routes":{
+            "home":"Home",
+            "store":"Store",
+            "about":"About"
+        }
+    },
+    "home":{
+        "login":{
+            "title":"login",
+            "form":{
+                "inputs":{
+                    "email":"email",
+                    "password":"password",
+                    "rememberMe":"Remember me"
+                },
+                "submit":{
+                    "title":"Login"
+                }
+            },
+            "forgetPassword":{
+                "title":"Forgot Password"
+            },
+            "signUpLink":{
+                "title":"I Don't have an account"
+            }
+        },
+        "welcome":{
+            "title":"Welcome to adidas fashion Shoes"
+        },
+        "about":{
+            "title":"Fashion Shoes",
+            "description":{
+                "part1":"your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.",
+                "part2":"Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you(Best value Best choose).",
+                "part3":"Now no more big size problem we offer all sizes and you can get this in any country."
+            }
+        },
+        "services":{
+            "size":{
+                "title":"Size",
+                "description":"We support all sizes and the biggest sizes with comfortable design"
+            },
+            "materials":{
+                "title":"Materials",
+                "description":"We always use Environmentally friendly materials"
+            },
+            "inspiration":{
+                "title":"Inspiration",
+                "description":"We inspire our product all over the world"
+            }
+        },
+        "store":{
+            "title":"Last styles from adidas",
+            "subtitle":"This styles from 2020"
+        },
+        "newProduct":{
+            "buttons":{
+                "seeMore":{
+                    "title":"See More"
+                }
+            }
+        },
+        "partners":{
+            "title":"Our Partners"
+        }
+    },
+    "footer":{
+        "shop":{
+            "title":"Shop",
+            "links":{
+                "giftGuides":"Gift Guides",
+                "fanArt":"Fan Art",
+                "blog":"Blog",
+                "login":"Login",
+                "signUp":"Sign Up",
+                "aboutUs":"About Us"
+            }
+        },
+        "business":{
+            "title":"Business",
+            "links":{
+                "delivery":"Delivery",
+                "returns":"Returns",
+                "helpCenter":"Help Center",
+                "guidelines":"Guidelines",
+                "copyright":"Copyright",
+                "investorCenter":"Investor Center",
+                "contactUs":"Contact Us"
+            }
+        },
+        "onlineStore":{
+            "title":"Online store",
+            "links":{
+                "sellOnline":"Sell Online",
+                "features":"Features",
+                "examples":"Examples",
+                "websiteEditor":"Website Editor",
+                "onlineRetail":"Online Retail",
+                "e-commerceWebsite":"E-commerce Website"
+            }
+        }
+    }
+}

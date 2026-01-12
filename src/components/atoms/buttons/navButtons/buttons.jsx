@@ -1,12 +1,13 @@
 import { Link } from "react-router";
 import { Ntheme } from "../../../../theme/theme";
+import { Heart, MessageCircleMore, Palette, ShoppingCart, Store } from "lucide-react";
 
 export const buttons = {
-    mode: <div key="0" onClick={ () => Ntheme.next() }>&#xf042;</div>,
-    love: <div key="1" >&#xf004;</div>,//$useNav
-    cart: <div key="2" >&#xf217;</div>,//$useNav
-    chat: <div key="3" >&#xf4ad;</div>,//$useNav
-    store: <div key="4" ><Link to={ "/store" }>&#xf468;</Link></div>
+    mode: <div key="0" onClick={ () => Ntheme.next() }><Palette size={25} strokeWidth={2} /></div>,
+    love: <div key="1" ><Heart size={ 25 } strokeWidth={ 2 } /></div>,//$useNav
+    cart: <div key="2" ><ShoppingCart size={25} strokeWidth={2} /></div>,//$useNav
+    chat: <div key="3" ><MessageCircleMore size={25} strokeWidth={2} /></div>,//$useNav
+    store: <div key="4" ><Link to={ "/store" }><Store size={25} strokeWidth={2} /></Link></div>
 }
 
 export const buttonsStyle = {

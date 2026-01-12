@@ -8,7 +8,7 @@ import { EmptyComments, ToggleToast, ViewProduct } from "../../state/events";
 import { equalTo, get, getDatabase, orderByKey, query, ref } from "firebase/database";
 import { storage } from "../../config/storageconfig";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
-import { cart, love, rate, removecart, removelove, removerate, updaterate } from "../../features/products/product";
+import { addToCart, love, rate, removeFromCart, removeLove, removerate, updaterate } from "../../features/products/actions";
 import { Ntheme } from "../../theme/theme";
 import Loading from "../molecules/loading";
 import OutlineButton from "../atoms/buttons/outlineButton";
@@ -265,7 +265,7 @@ const Lovesidebutton=memo(({ id, user })=>{
         e.stopPropagation();
         if (user) {
             if (loved) {
-                removelove(id, user, () => { setloved(false); });
+                removeLove(id, user, () => { setloved(false); });
             } else { 
                 love(id, user, () => { setloved(true); });
             }

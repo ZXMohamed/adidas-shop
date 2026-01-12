@@ -1,6 +1,5 @@
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
-import Sitenavbar from "./components/organisms/navbar/navbar";
-import Sitefooter from "./components/organisms//footer/footer";
+import Footer from "./components/organisms/footer";
 import Home from "./components/pages/home/home";
 import Store from "./components/pages/store/store";
 import Productcomments from "./components/organisms/comment/productcomments";
@@ -15,9 +14,14 @@ import { Toast,ToastBody,ToastHeader } from "reactstrap";
 import { ToggleToast } from "./state/events";
 import ProductDetails from "./components/organisms/productDetails";
 import View from "./components/pages/productDetails/productDetails";
+import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
+import Navbar from "./components/organisms/navbar/navbar";
 
 
 function App() {
+
+  const { isSuccess, isError, isLoading} = useGetCurrencyRatesQuery({ base: "USD" });//$env defaultCurrency //$msgs
+
   const ui = useSelector(store => store.ui);
   const handle = useDispatch();
 
@@ -36,7 +40,7 @@ function App() {
 
   return (
       <BrowserRouter>
-        <Sitenavbar />
+        <Navbar />
         <Authchanges/>{/*//$use is auth guard */}
       { ui.savespage && <Saves title={ ui.savespagetype } type={ ui.savespagetype } /> } { /*//$use page instead */}
         <Pathlistener/> {/*//$use valid email guard */}
@@ -54,7 +58,7 @@ function App() {
           <Route index element={ <Home /> } />
           <Route path="/store" element={ <><Outlet /></> }>
             <Route index element={<Store/>}/>
-            <Route path="/:slug?/:id" element={ <View /> }>
+            <Route path=":slug?/:id" element={ <View /> }>
               <Route path="details" element={<ProductDetails/>}/>
               <Route path="comments" element={<Productcomments/>}/>
             </Route>
@@ -82,7 +86,7 @@ function App() {
           <Route path="/about" element={<h1>about page</h1>}/>
           <Route path="*" element={<Notfound/>}/> */}
         </Routes>
-        <Sitefooter/>
+        <Footer/>
       </BrowserRouter>
   );
 }

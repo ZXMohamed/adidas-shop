@@ -1,12 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import Comment from "../../molecules/comment";
+import Comment from "../../molecules/comment/comment";
 import { useDispatch, useSelector } from "react-redux";
 import { endAt, equalTo, get, getDatabase, limitToFirst, limitToLast, orderByKey, query, ref } from "firebase/database";
 import { CommentsNext, EmptyComments, SendComment, SetupComments, ToggleToast, ViewProduct } from "../../../state/events";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
 import { storage } from "../../../config/storageconfig";
-import { Spinner } from "reactstrap";
 import { sendcomment } from "../../../features/comments/comment";
 import Loading from "../../molecules/loading";
 

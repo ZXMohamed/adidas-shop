@@ -1,4 +1,4 @@
-const ratecalculator = (sum = 0, num = 0) => {
+const rateCalculator = (sum = 0, num = 0) => {
     sum = parseFloat(sum);
     num = parseFloat(num);
     if (isNaN(sum) || isNaN(num) || sum <= 0 || num <= 0) {
@@ -19,4 +19,4 @@ const ratecalculator = (sum = 0, num = 0) => {
     }
 }
 
-export default ratecalculator;
+export default rateCalculator;
