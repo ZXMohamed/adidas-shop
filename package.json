@@ -38,6 +38,7 @@
     "redux-thunk": "^3.1.0",
     "sweetalert": "^2.1.2",
     "swiper": "^11.2.2",
+    "vite-plugin-compression": "^0.5.1",
     "zod": "^4.3.5"
   },
   "devDependencies": {
