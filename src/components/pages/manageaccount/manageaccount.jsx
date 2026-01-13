@@ -4,7 +4,7 @@ import Accountinfo from "../../molecules/form/steps/account";
 import { useEffect, useRef, useState } from "react";
 import { confirmedemail, onemailverification, onpasswordresetemail } from "../../../features/Auth/user";
 import { useDispatch, useSelector } from "react-redux";
-import { ToggleToast } from "../../../state/events";
+// import { ToggleToast } from "../../../state/events";
 import { getDatabase, ref, set } from "firebase/database";
 
 const db = getDatabase();
@@ -41,16 +41,16 @@ function Manageaccount() {
                                 set(ref(db,"/sitetype"),"react")
                             });
                         } else {
-                            handle((dispatch) => {
-                                dispatch({
-                                    type: ToggleToast,
-                                    payload: {
-                                        value: true,
-                                        text: "Email not valid",
-                                        title: "Forget password"
-                                    }
-                                })
-                            })
+                            // handle((dispatch) => {
+                            //     dispatch({
+                            //         type: ToggleToast,
+                            //         payload: {
+                            //             value: true,
+                            //             text: "Email not valid",
+                            //             title: "Forget password"
+                            //         }
+                            //     })
+                            // })
                         }
                     }
                 });

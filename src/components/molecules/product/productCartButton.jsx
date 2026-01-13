@@ -1,27 +1,28 @@
 import { memo, useEffect } from "react";
-// import { useDispatch } from "react-redux";
 import { ShoppingCart } from "lucide-react";
 import { useAddToCartMutation, useLazyIsInCartQuery, useRemoveFromCartMutation } from "../../../state/server/cart";
 import { Spinner } from "reactstrap";
+import { needAccountMessage } from "../../../msgs/account";
+import { useTranslation } from "react-i18next";
 
 
 const ProductCartButton = memo(({ id, user }) => {
 
     if (!id) return <></>;
 
+    const { t } = useTranslation();
+
     const [isInCart, { isSuccess: statusSuccess, isLoading: loadingStatus, isError: statusError, data: inCartStatus }] = useLazyIsInCartQuery();
     const [addToCart, { isSuccess: addedToCart, isLoading: addingToCart, isError: cantAddToCart }] = useAddToCartMutation();
     const [removeFromCart, { isSuccess: removedFromCart, isLoading: removingFromCart, isError: cantRemoveFromCart }] = useRemoveFromCartMutation();
 
-    // const handle = useDispatch();
-
     useEffect(() => {
-        if (user) {
+        // if (user) {
             isInCart({ id, user });
-        }
+        // }
     }, [id, user])
 
-    const togglecart = (e) => {
+    const toggleCart = (e) => {
         e.stopPropagation();
         if (user) {
             if (inCartStatus) {
@@ -30,23 +31,14 @@ const ProductCartButton = memo(({ id, user }) => {
                 addToCart({ id, user });
             }
         } else {
-            handle((dispatch) => {
-                // dispatch({
-                //     type: ToggleToast,
-                //     payload: {
-                //         value: true,
-                //         text: "You Need to Login or Signup",
-                //         title: "Account"
-                //     }
-                // })
-            })
+            needAccountMessage(t);
         }
     }
 
     return (
-        <button onClick={ togglecart } className={ "cartbox " + (inCartStatus && "carted") }>
+        <button onClick={ toggleCart } className={ "cartbox " + (inCartStatus && "carted") }>
             {
-                (loadingStatus || addingToCart || removingFromCart) ?
+                loadingStatus || addingToCart || removingFromCart ?
                     <Spinner color="secondary" size="sm">Loading...</Spinner>
                     :
                     <ShoppingCart size={ 25 } strokeWidth={ 3 } />

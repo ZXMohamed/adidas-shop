@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import Comment from "../../molecules/comment/comment";
 import { useDispatch, useSelector } from "react-redux";
 import { endAt, equalTo, get, getDatabase, limitToFirst, limitToLast, orderByKey, query, ref } from "firebase/database";
-import { CommentsNext, EmptyComments, SendComment, SetupComments, ToggleToast, ViewProduct } from "../../../state/events";
+// import { CommentsNext, EmptyComments, SendComment, SetupComments, ToggleToast, ViewProduct } from "../../../state/events";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
 import { storage } from "../../../config/storageconfig";
 import { sendcomment } from "../../../features/comments/comment";
@@ -42,10 +42,10 @@ function Productcomments() {
                 }
                 const photosurls = await Promise.all(urls);
                 loadedproduct.photos = photosurls;
-                handle(async (dispatch) => {
-                    dispatch({ type: EmptyComments });
-                    dispatch({ type: ViewProduct, payload: loadedproduct });
-                });
+                // handle(async (dispatch) => {
+                    // dispatch({ type: EmptyComments });
+                    // dispatch({ type: ViewProduct, payload: loadedproduct });
+                // });
             }
         }
         loadproduct();
@@ -58,7 +58,7 @@ function Productcomments() {
                 const itemsref = query(ref(db, "/comments/"+product.id), orderByKey(), endAt(comment.nextpos), limitToLast(comment.quantity));
                 const items = await get(itemsref);
                 if (items.exists()) {
-                    dispatch({ type: CommentsNext, payload: { items: items.val() } });
+                    // dispatch({ type: CommentsNext, payload: { items: items.val() } });
                 }
         }
         
@@ -73,12 +73,12 @@ function Productcomments() {
                     const firstposref = query(ref(db, "/comments/" + product.id), orderByKey(), limitToFirst(1));
                     const firstpos = await get(firstposref)
                     if (firstpos.val() && lastpos.val()) {
-                        dispatch({
-                            type: SetupComments, payload: {
-                                lastpos: Object.keys(lastpos.val())[0],
-                                firstpos: Object.keys(firstpos.val())[0]
-                            }
-                        });
+                        // dispatch({
+                        //     type: SetupComments, payload: {
+                        //         lastpos: Object.keys(lastpos.val())[0],
+                        //         firstpos: Object.keys(firstpos.val())[0]
+                        //     }
+                        // });
                         next(dispatch);
                     }
                 }
@@ -108,24 +108,24 @@ function Productcomments() {
     const send = () => {
         if(user.id){
             sendcomment(user.id, product.id, commentref.current.value, (id, data, product) => { 
-                handle((dispatch) => {
-                    dispatch({ type: SendComment, payload: { items: { [id]: data } } });
-                });
+                // handle((dispatch) => {
+                //     dispatch({ type: SendComment, payload: { items: { [id]: data } } });
+                // });
                 commentref.current.value = "";
                 commentpoolref.current.scrollTo(0, 0);
 
             })
         } else {
-            handle((dispatch) => {
-                dispatch({
-                    type: ToggleToast,
-                    payload: {
-                        value: true,
-                        text: "You Need to Login or Signup",
-                        title: "Account"
-                    }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //         type: ToggleToast,
+            //         payload: {
+            //             value: true,
+            //             text: "You Need to Login or Signup",
+            //             title: "Account"
+            //         }
+            //     })
+            // })
         }
     }
 

@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import newModelArrowImg from "../../assets/photo/newproduct/arrow.png"
 import OutlineLink from "../atoms/buttons/outlineLink";
 import { useTranslation } from "react-i18next";

@@ -19,7 +19,7 @@
     "bootstrap": "^5.3.3",
     "cra-template": "1.2.0",
     "currency-icons": "^1.0.14",
-    "firebase": "^11.2.0",
+    "firebase": "^12.7.0",
     "i18next": "^25.7.3",
     "i18next-browser-languagedetector": "^8.2.0",
     "lucide-react": "^0.562.0",

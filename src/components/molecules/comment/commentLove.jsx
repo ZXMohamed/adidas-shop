@@ -2,7 +2,7 @@ import { memo, useEffect, useState } from "react";
 import { get, getDatabase, ref } from "firebase/database";
 import { useDispatch } from "react-redux";
 import { love, removelove } from "../../../features/comments/comment";
-import { ToggleToast } from "../../../state/events";
+// import { ToggleToast } from "../../../state/events";
 
 
 
@@ -43,16 +43,16 @@ const CommentLove = memo(({ id, user, product, count }) => {
                 setcountvalue(countvalue + 1);
             }
         } else { 
-            handle((dispatch) => {
-                dispatch({
-                type: ToggleToast,
-                payload: {
-                    value: true,
-                    text: "You Need to Login or Signup",
-                    title: "Account"
-                }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //     type: ToggleToast,
+            //     payload: {
+            //         value: true,
+            //         text: "You Need to Login or Signup",
+            //         title: "Account"
+            //     }
+            //     })
+            // })
         }
     }
     return (

@@ -3,8 +3,8 @@ import { Link } from "react-router";
 import rateCalculator from "../../../utils/ratecalculate";
 import { useDispatch, useSelector } from "react-redux";
 import { DropdownItem } from "reactstrap";
-import { selectedProductActions } from "../../../state/client/product";
-import { commentsActions } from "../../../state/client/comments";
+import { selectedProductActions } from "../../../state/client/selectedProduct";
+// import { commentsActions } from "../../../state/client/comments";
 import { convertCurrency } from "../../../features/currency/convert";
 import Rate from "../../atoms/rate";
 import CurrencyIcon from "../../atoms/currencyIcon";
@@ -17,14 +17,14 @@ function SearchItem({ id, name, price, photo, sumRate, nRate }) {
     const {selected: selectedCurrency , rates} = useSelector((state)=>state.currency)
     const dispatch = useDispatch();
 
-    const selectproduct = () => {
-        dispatch(selectedProductActions.ViewProduct({ id: id, data: { id, name, price, sumRate, nRate }, photos: photo }));
-        dispatch(commentsActions.EmptyComments());
+    const selectProduct = () => {
+        dispatch(selectedProductActions.ViewProduct({ id, name, price, sumRate, nRate, photo }));
+        // dispatch(commentsActions.EmptyComments());
     }
 
     return (
         <DropdownItem className="dropdown-item" value={ id }>
-            <Link onClick={selectproduct} to={ { pathname: "/store/"+name+"/view", search: "?id="+id } } className="dropdown-item searchdropdownitem">
+            <Link onClick={selectProduct} to={ { pathname: "/store/"+name+"/view", search: "?id="+id } } className="dropdown-item searchdropdownitem">
                 <img alt="" width="76.11px" src={photo} />
                 <section>
                     <h4>{name}</h4>

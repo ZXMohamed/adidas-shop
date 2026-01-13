@@ -1,6 +1,6 @@
 import MultiRangeSlider from "multi-range-slider-react";
 import { useDispatch, useSelector } from "react-redux";
-import { ResetFilter, SetColors, SetGender, SetPrice, SetSize } from "../../../state/events";
+// import { ResetFilter, SetColors, SetGender, SetPrice, SetSize } from "../../../state/events";
 import { memo } from "react";
 import { buttons, buttonsStyle } from "../../atoms/buttons/navButtons/buttons";
 import NavButtons from "../../atoms/buttons/navButtons/navButtons";
@@ -36,11 +36,11 @@ const Gfilter=memo(({mencheck,womencheck})=> {
     const handle = useDispatch();
 
     const menselection=() => {
-        handle((dispatch) => dispatch({ type: SetGender, payload: { men: !mencheck, women: womencheck } }));
+        // handle((dispatch) => dispatch({ type: SetGender, payload: { men: !mencheck, women: womencheck } }));
     }
 
     const womenselection = () => {
-        handle((dispatch) => dispatch({ type: SetGender, payload: { men: mencheck, women: !womencheck } }));
+        // handle((dispatch) => dispatch({ type: SetGender, payload: { men: mencheck, women: !womencheck } }));
     }
 
     return (
@@ -59,7 +59,7 @@ const Sizefilter=memo(({ init, min, max }) =>{
     const handle = useDispatch();
 
     const sizechange = (e) => {
-        handle((dispatch) => { dispatch({ type: SetSize, payload: { value: e.currentTarget.value } }) });
+        // handle((dispatch) => { dispatch({ type: SetSize, payload: { value: e.currentTarget.value } }) });
     }
 
     return (
@@ -76,7 +76,7 @@ const Pricefilter=memo(({ from, to, min, max, currencysign })=> {
     const handle = useDispatch();
 
     const handleInput = (e) => {
-        handle((dispatch) => { dispatch({ type: SetPrice, payload: { min: e.minValue, max: e.maxValue } }) });
+        // handle((dispatch) => { dispatch({ type: SetPrice, payload: { min: e.minValue, max: e.maxValue } }) });
     };
 
     return (
@@ -116,7 +116,7 @@ const Colorfilter=memo(({ colors })=> {
     const handle = useDispatch();
 
     const colorselection = (color, value) => { 
-        handle((dispatch) => { dispatch({ type: SetColors, payload: { color: color, value: value } }) });
+        // handle((dispatch) => { dispatch({ type: SetColors, payload: { color: color, value: value } }) });
     }
 
     return (

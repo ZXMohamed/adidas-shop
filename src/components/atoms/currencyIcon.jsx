@@ -1,15 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import icons from 'currency-icons'
 
-function CurrencyIcon({ currency }) {
+function CurrencyIcon({ currency }) {//$currency error send msg (?)
 
-  const [symbol, setSymbol ] = useState(icons[currency]?.symbol);
+  const [symbol, setSymbol] = useState(icons[currency]?.symbol);
   
   useEffect(() => {
     let symbol = icons[currency]?.symbol;
-    if (symbol) { 
+    if (symbol) {
       setSymbol(symbol);
-    }else{
+    } else {
       setSymbol(currency);
     }
   }, [currency]);

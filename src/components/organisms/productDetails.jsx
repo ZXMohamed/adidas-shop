@@ -4,7 +4,6 @@ import { Link, useParams, useSearchParams } from "react-router";
 import { Autoplay, Keyboard, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import ratecalculator from "../../utils/ratecalculate";
-import { EmptyComments, ToggleToast, ViewProduct } from "../../state/events";
 import { equalTo, get, getDatabase, orderByKey, query, ref } from "firebase/database";
 import { storage } from "../../config/storageconfig";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
@@ -42,11 +41,11 @@ function ProductDetails() {
                 const photosurls = await Promise.all(urls);
                 loadedproduct.photos = photosurls
                 console.log(loadedproduct);
-                handle((dispatch) => {
-                    dispatch({ type: ViewProduct, payload: loadedproduct });
-                    dispatch({ type: EmptyComments });
+                // handle((dispatch) => {
+                //     dispatch({ type: ViewProduct, payload: loadedproduct });
+                //     dispatch({ type: EmptyComments });
                     
-                });
+                // });
             }
         }
         loadproduct();
@@ -197,16 +196,16 @@ const Ratesidebutton=memo(({ id, user }) =>{
                 updaterate(id, user, ratestate.rated, value, () => { setratestate({ rateopen: false, rated: value }); })
             }
         } else {
-            handle((dispatch) => {
-                dispatch({
-                    type: ToggleToast,
-                    payload: {
-                        value: true,
-                        text: "You Need to Login or Signup",
-                        title: "Account"
-                    }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //         type: ToggleToast,
+            //         payload: {
+            //             value: true,
+            //             text: "You Need to Login or Signup",
+            //             title: "Account"
+            //         }
+            //     })
+            // })
         }
     }
     const removerateproduct = (e) => {
@@ -214,16 +213,16 @@ const Ratesidebutton=memo(({ id, user }) =>{
         if (user) {
             removerate(id, user, ratestate.rated, () => { setratestate({ rateopen: false, rated: 0 }); });
         } else {
-            handle((dispatch) => {
-                dispatch({
-                    type: ToggleToast,
-                    payload: {
-                        value: true,
-                        text: "You Need to Login or Signup",
-                        title: "Account"
-                    }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //         type: ToggleToast,
+            //         payload: {
+            //             value: true,
+            //             text: "You Need to Login or Signup",
+            //             title: "Account"
+            //         }
+            //     })
+            // })
         }
     }
 
@@ -270,16 +269,16 @@ const Lovesidebutton=memo(({ id, user })=>{
                 love(id, user, () => { setloved(true); });
             }
         } else { 
-            handle((dispatch) => {
-                dispatch({
-                type: ToggleToast,
-                payload: {
-                    value: true,
-                    text: "You Need to Login or Signup",
-                    title: "Account"
-                }
-                })
-            })
+            // handle((dispatch) => {
+                // dispatch({
+                // type: ToggleToast,
+                // payload: {
+                //     value: true,
+                //     text: "You Need to Login or Signup",
+                //     title: "Account"
+                // }
+                // })
+            // })
         }
     }
     return (
@@ -318,16 +317,16 @@ const Cartsidebutton=memo(({ id, user }) =>{
                 cart(id, user, () => { setcarted(true); });
             }
         } else {
-            handle((dispatch) => {
-                dispatch({
-                    type: ToggleToast,
-                    payload: {
-                        value: true,
-                        text: "You Need to Login or Signup",
-                        title: "Account"
-                    }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //         type: ToggleToast,
+            //         payload: {
+            //             value: true,
+            //             text: "You Need to Login or Signup",
+            //             title: "Account"
+            //         }
+            //     })
+            // })
         }
     }
     return (

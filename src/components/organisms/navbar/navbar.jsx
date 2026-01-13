@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { Link,NavLink, useLocation, useNavigate } from 'react-router';
 import { Collapse, Navbar as NavbarComponent, NavbarToggler, NavbarBrand, Nav, NavItem, Badge } from 'reactstrap';
 import { useDispatch, useSelector } from 'react-redux';
-import { onLogout } from '../../../features/Auth/user';
 import { Ntheme } from '../../../theme/theme';
 import { uiActions } from '../../../state/client/ui';
 import ContentOptions from './contentOptions';
 import { useTranslation } from 'react-i18next';
 import Search from './search';
 import UserProfileButton from './userProfileButton';
-import { Coins, Languages, LogIn, LogOut, Palette, User, UserPlus } from 'lucide-react';
+import { Coins, Languages, LogOut, Palette, User, UserPlus } from 'lucide-react';
+import { useLogoutMutation } from '../../../state/server/auth';
 
 function Navbar() {
 
     const { t, i18n } = useTranslation();
+
+    const [logout, { isSuccess, isError, isLoading }] = useLogoutMutation();
 
     const { selected : selectedCurrency } = useSelector(state => state.currency);
     const user = useSelector(state => state.user);
@@ -30,15 +32,15 @@ function Navbar() {
     const login = () => {
         goto("/");
         //$trigger animation
-        dispatch(uiActions.ToggleLoginForm({ value: true }));
+        dispatch(uiActions.showLoginForm({ value: true }));
     }
     const signup = () => {
-        dispatch(uiActions.ToggleLoginForm({ value: false }));
+        dispatch(uiActions.showLoginForm({ value: false }));
         //$trigger animation
         goto("/signup")
     }
-    const onLogoutAction = () => {
-        onLogout()
+    const onLogout = () => {
+        logout();
     }
 
     return (
@@ -73,7 +75,7 @@ function Navbar() {
                                     :
                                     <>
                                         <UserProfileButton user={ user } />
-                                        <button type="button" className='btn logout' onClick={ onLogoutAction }><LogOut size={16} strokeWidth={3} /></button>
+                                        <button type="button" className='btn logout' onClick={ onLogout }><LogOut size={16} strokeWidth={3} /></button>
                                     </>
                             }
                         </NavItem>

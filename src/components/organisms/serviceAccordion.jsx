@@ -5,66 +5,56 @@ import service_materials from "../../assets/photo/service/materials.svg"
 import service_inspiration from "../../assets/photo/service/inspiration.svg"
 
 import { Accordion, AccordionBody, AccordionHeader, AccordionItem } from "reactstrap";
+import { useTranslation } from "react-i18next";
+import { MapPinned, RulerDimensionLine, TreePine } from "lucide-react";
 
 
 
-const Serviceaccordion = memo(() => {
+const ServiceAccordion = () => {
 
-    const [openservice, setOpenservice] = useState('');
+    const { t } = useTranslation();
+
+    const [openService, setOpenService] = useState('');
+
     const toggle = (id) => {
-        if (openservice === id) {
-            setOpenservice();
+        if (openService === id) {
+            setOpenService();
         } else {
-            setOpenservice(id);
+            setOpenService(id);
         }
     };
 
     return (
-        <Accordion className="d-none" flush open={ openservice } toggle={ toggle }>
+        <Accordion className="d-none" flush open={ openService } toggle={ toggle }>
             <AccordionItem>
                 <AccordionHeader targetId="1" className="serveccollapsebutton">
-                    <img src={ service_size } width="10%" alt='about adidas shose size' />
-                    <h2>Size</h2>
+                    <RulerDimensionLine size={50} strokeWidth={0.5} />
+                    <h2>{ t(`home.services.size.title`) }</h2>
                 </AccordionHeader>
                 <AccordionBody accordionId="1">
-                    - We support all sizes and the biggest
-                    sizes with comfortable design
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
+                    { t(`home.services.size.description`) }
                 </AccordionBody>
             </AccordionItem>
             <AccordionItem>
                 <AccordionHeader targetId="2" className="serveccollapsebutton">
-                    <img src={ service_materials } width="8%" alt='about adidas shose materials' />
-                    <h2>Materials</h2>
+                    <TreePine size={50} strokeWidth={0.5} /> 
+                    <h2>{ t(`home.services.materials.title`) }</h2>
                 </AccordionHeader>
                 <AccordionBody accordionId="2">
-                    - We always use Environmentally friendly materials
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
-                    Now no more big size problem we offer all sizes and you can get this in any country.
+                    { t(`home.services.materials.description`) }
                 </AccordionBody>
             </AccordionItem>
             <AccordionItem>
                 <AccordionHeader targetId="3" className="serveccollapsebutton">
-                    <img src={ service_inspiration } width="7%" alt="about adidas inspiration" />
-                    <h2>Inspiration</h2>
+                    <MapPinned size={50} strokeWidth={0.5} />
+                    <h2>{ t(`home.services.inspiration.title`) }</h2>
                 </AccordionHeader>
                 <AccordionBody accordionId="3">
-                    - We inspire our product all over the world
-                    - your new style can be more attractive you can try to buy one of our product and we sure you will love It because we use best material and best price.
-
-                    Here you can know about the new styles of Shoes from adidas and buy the suitable Shoes for you (Best value Best choose).
-
-                    Now no more big size problem we offer all sizes and you can get this in any country.
+                    { t(`home.services.inspiration.description`) }
                 </AccordionBody>
             </AccordionItem>
         </Accordion>
     )
-})
+}
 
-export default Serviceaccordion;
+export default ServiceAccordion;

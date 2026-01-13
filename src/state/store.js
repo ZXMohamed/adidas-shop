@@ -11,7 +11,7 @@
 // } from "./events";
 // import { thunk } from "redux-thunk";
 import { configureStore } from "@reduxjs/toolkit";
-import selectedProduct, { selectedProductReducers } from "./client/product";
+import selectedProduct, { selectedProductReducers } from "./client/selectedProduct";
 import ui, {uiReducers} from "./client/ui";
 import user, { userReducers } from "./client/user";
 import store, { storeReducers } from "./client/store";
@@ -25,6 +25,7 @@ import ads, { adsMiddleware, adsReducers } from "./server/ads";
 import product, { productMiddleware, productReducers } from "./server/product";
 import loved, { loveMiddleware, loveReducers } from "./server/loved";
 import cart, { cartMiddleware, cartReducers } from "./server/cart";
+import auth, { authMiddleware, authReducers } from "./server/auth";
 
 
 // const uistate = {
@@ -310,8 +311,9 @@ export default configureStore({
         [product.reducerPath]: productReducers,
         [loved.reducerPath]: loveReducers,
         [cart.reducerPath]: cartReducers,
+        [auth.reducerPath]:authReducers,
     },
     middleware: (defaultMiddleware) => { 
-        return defaultMiddleware().concat(currencyInfoMiddleware, partnersMiddleware, adsMiddleware, productMiddleware, loveMiddleware, cartMiddleware);
+        return defaultMiddleware().concat(currencyInfoMiddleware, partnersMiddleware, adsMiddleware, productMiddleware, loveMiddleware, cartMiddleware, authMiddleware);
     }
 });

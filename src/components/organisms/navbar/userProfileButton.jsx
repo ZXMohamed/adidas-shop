@@ -7,6 +7,7 @@ const UserProfileButton = memo(({ user }) => {
     const [photo, setPhoto] = useState("");
 
     useEffect(() => {
+        //$get from user profile
         const userPhotoRef = storageref(storage, "/customerphoto/" + user.id + "/photo");
         listAll(userPhotoRef).then((userPhoto) => {
             if (userPhoto.items[0]) {

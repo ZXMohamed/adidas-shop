@@ -1,7 +1,6 @@
 import { memo } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { EmptyComments, ViewProduct } from "../../../state/events";
 import rateCalculator from "../../../utils/rateCalculate";
 import { convertCurrency } from "../../../features/currency/convert";
 import ProductLoveButton from "./productLoveButton";
@@ -53,10 +52,10 @@ function Product({ id, data, applyfilter = false, onClick }) {
     
     const selectProduct = (e) => {
         onClick && onClick();
-        handle((dispatch) => {//$ use external reducers RTK
-            dispatch({ type: ViewProduct, payload: { id: id, data: data } });
-            dispatch({ type: EmptyComments });
-        });
+        // handle((dispatch) => {//$ use external reducers RTK
+        //     dispatch({ type: ViewProduct, payload: { id: id, data: data } });
+        //     dispatch({ type: EmptyComments });
+        // });
 
         goto({ pathname: "/store/" + data["name"].replaceAll(" ","_") + "/view", search: "?id=" + id });
     }

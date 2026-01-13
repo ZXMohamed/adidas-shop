@@ -1,4 +1,3 @@
-import { memo } from "react";
 import logo from "../../../assets/photo/logo/adidaslogo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
@@ -29,13 +28,13 @@ const Login = () => {
         goto("/signup");
     }
     const close = () => {
-        dispatch(uiActions.ToggleLoginForm({ value: false }));
+        dispatch(uiActions.showLoginForm({ value: false }));
     }
     
     return (
         <>
-            <header className={ "indexheadersec " + (ui.loginForm && "onheaderseclog") }>{ /*//$use animation */ }
-                <section className={ "headerbackphoto w-100 " + (ui.loginForm && "onheaderbackphotolog") }>
+            <header className={ "indexheadersec " + (ui.showLoginForm && "onheaderseclog") }>{ /*//$use animation */ }
+                <section className={ "headerbackphoto w-100 " + (ui.showLoginForm && "onheaderbackphotolog") }>
                     <section className="brandimg"><img src={ logo } width="100%" alt='adidas logo' /></section>
                     <div id="newmodel" className="newmodel" style={ { backgroundImage: "url('" + (data?.newmodel?.photo) + "')" } }></div>
                 </section>
@@ -47,7 +46,7 @@ const Login = () => {
                             <Button color="secondary" onClick={()=>close()}>X</Button>
                             <h2 className="loginformheader">{ t(`home.login.title`) }</h2>
                             <br /><br />
-                            <LoginForm/>
+                            <LoginForm />
                             <section className="forgetpasswordcon">
                                 <Button className="Forgetpasswordbutton" onClick={ forgetPassword } color="light" >{ t(`home.login.forgetPassword.title`) }</Button>
                             </section>

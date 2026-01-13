@@ -2,7 +2,7 @@ import { memo} from "react";
 import { useTranslation } from "react-i18next";
 
 
-const PartenrsSecHeader = memo(() => {
+const PartnersSecHeader = memo(() => {
     const { t } = useTranslation();
     return (
         <h2 className="Partenrsh">
@@ -11,4 +11,4 @@ const PartenrsSecHeader = memo(() => {
     )
 })
 
-export default PartenrsSecHeader;
+export default PartnersSecHeader;

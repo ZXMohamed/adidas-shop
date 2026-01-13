@@ -4,12 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { currencyActions } from '../../../state/client/currency';
 import { Coins, Languages } from 'lucide-react';
+import { setDocumentLanguageAttributes } from '../../../utils/documentLanguage';
 
 function ContentOptions({ open, onClose }) {
   const { i18n } = useTranslation();
   const { rates, selected } = useSelector(state => state.currency);
   const dispatch = useDispatch();
 
+  setDocumentLanguageAttributes(i18n.language);
+  
   return (
     <article>
       <Modal isOpen={ open } >
@@ -22,7 +25,7 @@ function ContentOptions({ open, onClose }) {
             </Input>
           </section>
           <section style={{display:"flex",gap:10}}>
-            <Coins size={16} strokeWidth={3} /> 
+            <Coins size={16} strokeWidth={3} /> {/*//$currency error send msg */}
             <Input className="mb-3" type="select" onChange={ (e) => dispatch(currencyActions.SetCurrency({ currency: e.target.value })) } value={ selected }>
               { Object.keys(rates).map((currency) => <option key={ currency } value={ currency }>{ currency }</option>) }
             </Input>

@@ -6,12 +6,12 @@ import { get, getDatabase, ref } from "firebase/database";
 import Login from "../../organisms/login/login";
 import Welcome from "../../organisms/welcome";
 import About from "../../organisms/about";
-import Ourservice from "../../organisms/ourService";
-import Serviceaccordion from "../../organisms/serviceAccordion";
-import Lastproducts from "../../organisms/lastProducts";
-import Newproduct from "../../organisms/newProduct";
-import PartenrsSecHeader from "../../organisms/partenrsSecHeader";
-import Ourpartners from "../../organisms/ourPartners";
+import OurService from "../../organisms/ourService";
+import ServiceAccordion from "../../organisms/serviceAccordion";
+import LastProducts from "../../organisms/lastProducts";
+import NewProduct from "../../organisms/newProduct";
+import PartnersSecHeader from "../../organisms/partnersSecHeader";
+import OurPartners from "../../organisms/ourPartners";
 
 
 const db = getDatabase(app);
@@ -33,12 +33,12 @@ function Home() {
             <Login adds={ adds } />
             <Welcome/>
             <About />
-            <Ourservice />
-            <Serviceaccordion />
-            <Lastproducts />
-            <Newproduct adds={ adds } />
-            <PartenrsSecHeader />
-            <Ourpartners />
+            <OurService />
+            <ServiceAccordion />
+            <LastProducts />
+            <NewProduct adds={ adds } />
+            <PartnersSecHeader />
+            <OurPartners />
         </Fragment>
     )
 }

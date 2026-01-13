@@ -1,8 +1,3 @@
-//$use image.js
-import service_size from "../../assets/photo/service/size.svg"
-import service_materials from "../../assets/photo/service/materials.svg"
-import service_inspiration from "../../assets/photo/service/inspiration.svg"
-
 import { useTranslation } from "react-i18next";
 import { MapPinned, RulerDimensionLine, TreePine } from "lucide-react";
 
@@ -33,7 +28,6 @@ function ServiceItem({ title, description, icon }) {
     return (
         <article className="style3">{/*//$style1 style2 style3*/}
             <section className="style3header">
-                {/* <img src={ icon } width="27%" alt='about adidas inspiration' /> */ }
                 {icon}
                 <h2>{title}</h2>
             </section>

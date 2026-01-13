@@ -1,38 +1,62 @@
-import React, { useRef, useState } from 'react'
-import { onLogin } from "../../../features/Auth/user";
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import { uiActions } from '../../../state/client/ui';
 import { loginSchema } from '../../../forms/schema/login';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Button } from 'reactstrap';
+import { Button, Spinner } from 'reactstrap';
+import { loginFailedMessage } from '../../../msgs/auth';
+import { useLoginMutation } from '../../../state/server/auth';
 
 function LoginForm() {
 
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
-    const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
-        resolver: zodResolver(loginSchema(t)), mode: 'onChange', defaultValues: {
+    const [login, { isSuccess, isLoading, isError, data }] = useLoginMutation();
+
+    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty, dirtyFields }, reset, trigger, resetField } = useForm({
+        resolver: zodResolver(loginSchema(t)),
+        mode: 'onChange',
+        defaultValues: {
             email: '',
             password: '',
             rememberMe: false,
-        },
+        }
     });
 
     const [showPassword, setShowPassword] = useState(true);
 
+    const ui = useSelector(store => store.ui);
+
     const dispatch = useDispatch();
 
-    const onLoginAction = (data) => {
-        onLogin(data.email, data.password, data.rememberMe, () => {
-            dispatch(uiActions.ToggleLoginForm({ value: false }));
-            reset()
-        });
+    useEffect(() => {
+        !ui.showLoginForm && resetField("email")
+        !ui.showLoginForm && resetField("password")
+        !ui.showLoginForm && resetField("rememberMe")
+    }, [ui.showLoginForm]);
+    
+    useEffect(() => {
+        isDirty && trigger(Object.keys(dirtyFields).filter((key) => { if (dirtyFields[key]) return key }));
+    }, [i18n.language]);
+    
+    useEffect(() => {
+        if (isSuccess) {
+            reset();
+            dispatch(uiActions.showLoginForm({ value: false }));
+        }
+        else if (isError) {
+            loginFailedMessage(t);
+        }
+    }, [isSuccess, isError]);
+    
+    const onSubmit = (data) => {
+        login({ email: data.email, password: data.password, remember: data.rememberMe }).unwrap();
     }
     
     return (
-        <form onSubmit={handleSubmit(onLoginAction)}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             <input type="email" className="loginemail" placeholder={t(`home.login.form.inputs.email`)} autoComplete="email" { ...register('email') } disabled={ isSubmitting } />
             {errors.email && <p className="text-danger mb-2">{ errors.email.message }</p>}
             <section className="loginshowpass">{/*//$set as acomponent */ }
@@ -45,10 +69,17 @@ function LoginForm() {
                 <input type="checkbox" className="me-2" id="rememberme" {...register('rememberMe')} disabled={isSubmitting} />
                     {t(`home.login.form.inputs.rememberMe`)}
                 </label>
-                <Button className="loginbutton" type='submit' disabled={ isSubmitting } color='light'>{ t(`home.login.form.submit.title`)}</Button>
+                <Button className="loginbutton" type='submit' disabled={ isSubmitting || isLoading } color='light'>
+                    {
+                        (isSubmitting || isLoading) ?
+                            <Spinner size={"sm"} color="secondary">Loading...</Spinner>
+                            :
+                            t(`home.login.form.submit.title`)
+                    }
+                </Button>
             </section>
         </form>
     )
 }
 
-export default LoginForm
+export default LoginForm;

@@ -5,7 +5,7 @@ import Accountphoto from "../../molecules/form/steps/account photo";
 import Password from "../../molecules/form/steps/password";
 import Personalinfo from "../../molecules/form/steps/personal";
 import { useDispatch, useSelector } from "react-redux";
-import { ToggleLoginForm, ToggleToast, ToggleWaitPage } from "../../../state/events";
+// import { ToggleLoginForm, ToggleToast, ToggleWaitPage } from "../../../state/events";
 import { useRef, useState } from "react";
 import { onsignup, signupvalidat } from "../../../features/Auth/user";
 import Wait from "../../organisms/wait";
@@ -20,7 +20,7 @@ function Signup() {
     const handle = useDispatch();
 
     const login = () => {
-        handle((dispatch) => { dispatch({ type: ToggleLoginForm, payload: { value: true } })})
+        // handle((dispatch) => { dispatch({ type: ToggleLoginForm, payload: { value: true } })})
         goto("/");
     }
 
@@ -54,61 +54,61 @@ function Signup() {
         };
         const validationresult = signupvalidat(form);
         if (validationresult === 1) {
-            handle((dispatch) => {
-                dispatch({
-                type: ToggleToast,
-                payload: {
-                    value: true,
-                    text: "Personal info required *",
-                    title: "Signup"
-                }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //     type: ToggleToast,
+            //     payload: {
+            //         value: true,
+            //         text: "Personal info required *",
+            //         title: "Signup"
+            //     }
+            //     })
+            // })
         } else if (validationresult === 2) {
             setaccountstepmsg({ text: "email not valid!", color: "error" });
-            handle((dispatch) => {
-                dispatch({
-                    type: ToggleToast,
-                    payload: {
-                        value: true,
-                        text: "Email not valid",
-                        title: "Signup"
-                    }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //         type: ToggleToast,
+            //         payload: {
+            //             value: true,
+            //             text: "Email not valid",
+            //             title: "Signup"
+            //         }
+            //     })
+            // })
         } else if (validationresult === 3) {
             setaccountstepmsg({ text: "email valid!", color: "success" });
             setpasswordstepmsg({ text: "password not valid!", color: "error" });
             setconfirmpasswordstepmsg({ text: "password not valid!", color: "error" });
-            handle((dispatch) => {
-                dispatch({
-                    type: ToggleToast,
-                    payload: {
-                        value: true,
-                        text: "Password not valid",
-                        title: "Signup"
-                    }
-                })
-            })
+            // handle((dispatch) => {
+            //     dispatch({
+            //         type: ToggleToast,
+            //         payload: {
+            //             value: true,
+            //             text: "Password not valid",
+            //             title: "Signup"
+            //         }
+            //     })
+            // })
         } else if (validationresult === true) {
             onsignup(form
              , () => { 
-                handle((dispatch) => { dispatch({ type: ToggleWaitPage, payload: { value: true } }) })
+                // handle((dispatch) => { dispatch({ type: ToggleWaitPage, payload: { value: true } }) })
             }, () => {
-                handle((dispatch) => { dispatch({ type: ToggleWaitPage, payload: { value: false } }) })
+                // handle((dispatch) => { dispatch({ type: ToggleWaitPage, payload: { value: false } }) })
                 goto("/");
             }, () => { 
-                handle((dispatch) => { dispatch({ type: ToggleWaitPage, payload: { value: false } }) })
-                handle((dispatch) => {
-                    dispatch({
-                        type: ToggleToast,
-                        payload: {
-                            value: true,
-                            text: "Signup failed please try again",
-                            title: "Signup"
-                        }
-                    })
-                })
+                // handle((dispatch) => { dispatch({ type: ToggleWaitPage, payload: { value: false } }) })
+                // handle((dispatch) => {
+                //     dispatch({
+                //         type: ToggleToast,
+                //         payload: {
+                //             value: true,
+                //             text: "Signup failed please try again",
+                //             title: "Signup"
+                //         }
+                //     })
+                // })
             });
         }
     }
