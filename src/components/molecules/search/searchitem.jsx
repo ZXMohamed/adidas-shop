@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { DropdownItem } from "reactstrap";
 import { selectedProductActions } from "../../../state/client/selectedProduct";
 // import { commentsActions } from "../../../state/client/comments";
-import { convertCurrency } from "../../../features/currency/convert";
+import { convertCurrency } from "../../../features/currency/actions";
 import Rate from "../../atoms/rate";
 import CurrencyIcon from "../../atoms/currencyIcon";
 

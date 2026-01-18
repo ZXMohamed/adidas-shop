@@ -3,7 +3,7 @@ import { memo, useEffect, useState } from "react";
 import { storage } from "../../../config/storageconfig";
 import { get, getDatabase, ref } from "firebase/database";
 import { useSelector } from "react-redux";
-import CommentLove from "./commentLove";
+import CommentLove from "../../atoms/buttons/commentLoveButton";
 
 
 const db = getDatabase();

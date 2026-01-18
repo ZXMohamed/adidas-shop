@@ -9,7 +9,7 @@ import { storage } from "../../config/storageconfig";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
 import { addToCart, love, rate, removeFromCart, removeLove, removerate, updaterate } from "../../features/products/actions";
 import { Ntheme } from "../../theme/theme";
-import Loading from "../molecules/loading";
+import Loading from "../atoms/loading";
 import OutlineButton from "../atoms/buttons/outlineButton";
 
 

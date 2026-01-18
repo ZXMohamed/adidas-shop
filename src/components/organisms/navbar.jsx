@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { Link,NavLink, useLocation, useNavigate } from 'react-router';
 import { Collapse, Navbar as NavbarComponent, NavbarToggler, NavbarBrand, Nav, NavItem, Badge } from 'reactstrap';
 import { useDispatch, useSelector } from 'react-redux';
-import { Ntheme } from '../../../theme/theme';
-import { uiActions } from '../../../state/client/ui';
-import ContentOptions from './contentOptions';
+import { Ntheme } from '../../theme/theme';
+import { uiActions } from '../../state/client/ui';
+import ContentOptions from '../molecules/contentOptions';
 import { useTranslation } from 'react-i18next';
-import Search from './search';
-import UserProfileButton from './userProfileButton';
+import Search from '../molecules/search/search';
+import UserProfileButton from '../atoms/userProfileButton';
 import { Coins, Languages, LogOut, Palette, User, UserPlus } from 'lucide-react';
-import { useLogoutMutation } from '../../../state/server/auth';
+import { useLogoutMutation } from '../../state/server/auth';
 
 function Navbar() {
 

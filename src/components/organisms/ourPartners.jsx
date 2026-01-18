@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useGetPartnersQuery } from "../../state/server/partners";
-import Loading from "../molecules/loading";
+import Loading from "../atoms/loading";
 
 
 const OurPartners = memo(() => {

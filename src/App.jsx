@@ -1,7 +1,7 @@
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
 import Home from "./components/pages/home/home";
 import Store from "./components/pages/store/store";
-import Productcomments from "./components/organisms/comment/productcomments";
+import ProductComments from "./components/organisms/comment/productcomments";
 import Signup from "./components/pages/signup/signup";
 import Notfound from "./components/pages/notfound/notfound";
 import ProductDetails from "./components/organisms/productDetails";
@@ -26,7 +26,7 @@ function App() {
               <Route index element={<Store/>}/>
               <Route path=":slug?/:id" element={ <View /> }>
                 <Route path="details" element={<ProductDetails/>}/>
-                <Route path="comments" element={<Productcomments/>}/>
+                <Route path="comments" element={<ProductComments/>}/>
               </Route>
               <Route path="search" element={<>search page</>}/>
             </Route>

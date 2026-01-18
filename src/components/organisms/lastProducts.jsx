@@ -1,7 +1,7 @@
 import { buttons, buttonsStyle} from "../atoms/buttons/navButtons/buttons";
 import NavButtons from "../atoms/buttons/navButtons/navButtons";
-import Product from "../molecules/product/product";
-import Loading from "../molecules/loading";
+import Product from "../molecules/product";
+import Loading from "../atoms/loading";
 import { useTranslation } from "react-i18next";
 import { useGetByLimitQuery } from "../../state/server/product";
 

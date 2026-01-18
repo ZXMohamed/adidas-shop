@@ -1,11 +1,11 @@
 import { memo } from "react";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import rateCalculator from "../../../utils/rateCalculate";
-import { convertCurrency } from "../../../features/currency/convert";
-import ProductLoveButton from "./productLoveButton";
-import ProductCartButton from "./productCartButton";
-import CurrencyIcon from "../../atoms/currencyIcon";
+import rateCalculator from "../../utils/rateCalculate";
+import { convertCurrency } from "../../features/currency/actions";
+import ProductLoveButton from "../atoms/buttons/productLoveButton";
+import ProductCartButton from "../atoms/buttons/productCartButton";
+import CurrencyIcon from "../atoms/currencyIcon";
 
 
 function Product({ id, data, applyfilter = false, onClick }) {

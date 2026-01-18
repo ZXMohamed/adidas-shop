@@ -6,8 +6,8 @@ import { endAt, equalTo, get, getDatabase, limitToFirst, limitToLast, orderByKey
 // import { CommentsNext, EmptyComments, SendComment, SetupComments, ToggleToast, ViewProduct } from "../../../state/events";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
 import { storage } from "../../../config/storageconfig";
-import { sendcomment } from "../../../features/comments/comment";
-import Loading from "../../molecules/loading";
+import { sendcomment } from "../../../features/comments/actions";
+import Loading from "../../atoms/loading";
 
 const db = getDatabase();
 

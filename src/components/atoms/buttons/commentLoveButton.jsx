@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from "react";
 import { get, getDatabase, ref } from "firebase/database";
 import { useDispatch } from "react-redux";
-import { love, removelove } from "../../../features/comments/comment";
+import { love, removelove } from "../../../features/comments/actions";
 // import { ToggleToast } from "../../../state/events";
 
 

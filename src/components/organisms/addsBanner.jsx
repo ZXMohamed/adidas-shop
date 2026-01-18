@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Swiper,SwiperSlide } from "swiper/react";
 import { Autoplay, Keyboard, Navigation } from "swiper/modules";
 import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
-import { storage } from "../../../config/storageconfig";
-import Loading from "../../molecules/loading";
+import { storage } from "../../config/storageconfig";
+import Loading from "../atoms/loading";
 
 
 const AddsBanner = memo(()=> {

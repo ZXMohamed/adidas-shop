@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from 'react';
-import { storage } from '../../../config/storageconfig';
+import { storage } from '../../config/storageconfig';
 import { getDownloadURL, listAll, ref as storageref } from 'firebase/storage';
 
 const UserProfileButton = memo(({ user }) => {

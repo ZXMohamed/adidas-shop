@@ -4,7 +4,7 @@ import SearchItem from './searchItem';
 import { useTranslation } from 'react-i18next';
 import { Search as SearchIcon, SlidersHorizontal } from 'lucide-react';
 import { useSearchQuery } from '../../../state/server/product';
-import Loading from '../../molecules/loading';
+import Loading from '../../atoms/loading';
 
 const Search = memo(() => {
 

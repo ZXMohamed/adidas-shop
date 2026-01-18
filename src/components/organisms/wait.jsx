@@ -1,5 +1,5 @@
 import React from 'react'
-import Loading from '../molecules/loading'
+import Loading from '../atoms/loading'
 
 function Wait() {
   return (
