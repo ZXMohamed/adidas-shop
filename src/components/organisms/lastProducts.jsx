@@ -1,14 +1,29 @@
 import { buttons, buttonsStyle} from "../atoms/buttons/navButtons/buttons";
 import NavButtons from "../atoms/buttons/navButtons/navButtons";
-import Product from "../molecules/product/product";
-import Loading from "../molecules/loading";
+import Product from "../molecules/product";
+import Loading from "../atoms/loading";
 import { useTranslation } from "react-i18next";
-import { useGetByLimitQuery } from "../../state/server/product";
+import { useGetProductsByLimitQuery } from "../../state/server/product";
+import { useCallback } from "react";
+import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { selectedProductActions } from "../../state/client/selectedProduct";
 
 
 const LastProducts = () => {
+    
     const { t } = useTranslation();
-    const { data, isSuccess, isError, isLoading } = useGetByLimitQuery({ limit: 9 });
+    
+    const goto = useNavigate();
+
+    const { data, isSuccess, isError, isLoading } = useGetProductsByLimitQuery({ limit: 9 });
+
+    const dispatch = useDispatch();
+
+    const viewProduct = useCallback((id, data) => {
+        dispatch(selectedProductActions.ViewProduct({ id: id, data: data }));
+        goto(`/store/${data["name"].toLowerCase()}/${id}/details`)
+    }, [goto, dispatch]);
 
     return (
         <article className="productsec">
@@ -24,7 +39,7 @@ const LastProducts = () => {
                     { isLoading && <Loading /> }
                     {
                         (isSuccess && data) ? 
-                            Object.keys(data).reverse().map((id) => <Product key={ id } data={ data[id] } id={ id } applyfilter={ false } />)
+                            Object.keys(data).reverse().map((id) => <Product key={ id } data={ data[id] } id={ id } applyfilter={ false } onClick={ viewProduct } />)
                             :    
                             <>empty</>
                     }

@@ -2,9 +2,9 @@ import React from 'react'
 import { Button, Input, Modal, ModalBody, ModalFooter, ModalHeader } from 'reactstrap'
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { currencyActions } from '../../../state/client/currency';
+import { currencyActions } from '../../state/client/currency';
 import { Coins, Languages } from 'lucide-react';
-import { setDocumentLanguageAttributes } from '../../../utils/documentLanguage';
+import { setDocumentLanguageAttributes } from '../../utils/documentLanguage';
 
 function ContentOptions({ open, onClose }) {
   const { i18n } = useTranslation();

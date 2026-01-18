@@ -78,6 +78,29 @@
             "title":"Our Partners"
         }
     },
+    "product":{
+        "details":{
+            "label":{
+                "price":"Price : ",
+                "stock":"Stock : "
+            }
+        },
+        "comments":{
+            "form":{
+                "inputs":{
+                    "comment":"Comment"
+                }
+            },
+            "comment":{
+                "menu":{
+                    "items":{
+                        "delete":"Delete",
+                        "report":"Report"
+                    }
+                }
+            }
+        }
+    },
     "footer":{
         "shop":{
             "title":"Shop",

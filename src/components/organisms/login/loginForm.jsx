@@ -52,7 +52,7 @@ function LoginForm() {
     }, [isSuccess, isError]);
     
     const onSubmit = (data) => {
-        login({ email: data.email, password: data.password, remember: data.rememberMe }).unwrap();
+        login({ email: data.email, password: data.password, remember: data.rememberMe });
     }
     
     return (

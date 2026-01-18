@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import currencyData from "../server/currencyInfo";
+import currencyInfo from "../server/currencyInfo";
 
 
 const currency = createSlice({
@@ -21,7 +21,7 @@ const currency = createSlice({
     },
     extraReducers: (builder) => {
         builder.addMatcher(
-            currencyData.endpoints.getCurrencyRates.matchFulfilled,
+            currencyInfo.endpoints.getCurrencyRates.matchFulfilled,
             (state, action) => {
                 state.status.isLoading = false;
                 state.status.isSuccess = true;
@@ -31,25 +31,24 @@ const currency = createSlice({
                 delete payload_temp.rates;
                 state.info = payload_temp;
             }
-        ),
-            builder.addMatcher(
-                currencyData.endpoints.getCurrencyRates.matchRejected,
-                (state, action) => {
-                    state.status.isLoading = false;
-                    state.status.isSuccess = false;
-                    state.status.isError = true;
-                }
-            ),
-            builder.addMatcher(
-                currencyData.endpoints.getCurrencyRates.matchPending,
-                (state, action) => {
-                    state.status.isLoading = true;
-                    state.status.isSuccess = false;
-                    state.status.isError = false;
-                }
-            )
+        );
+        builder.addMatcher(
+            currencyInfo.endpoints.getCurrencyRates.matchRejected,
+            (state, action) => {
+                state.status.isLoading = false;
+                state.status.isSuccess = false;
+                state.status.isError = true;
+            }
+        );
+        builder.addMatcher(
+            currencyInfo.endpoints.getCurrencyRates.matchPending,
+            (state, action) => {
+                state.status.isLoading = true;
+                state.status.isSuccess = false;
+                state.status.isError = false;
+            }
+        )
     }
-
 });
 
 export const currencyReducers = currency.reducer;

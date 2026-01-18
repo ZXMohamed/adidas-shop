@@ -7,7 +7,7 @@ import Personalinfo from "../../molecules/form/steps/personal";
 import { useDispatch, useSelector } from "react-redux";
 // import { ToggleLoginForm, ToggleToast, ToggleWaitPage } from "../../../state/events";
 import { useRef, useState } from "react";
-import { onsignup, signupvalidat } from "../../../features/Auth/user";
+import { onsignup, signupvalidat } from "../../../features/Auth/actions";
 import Wait from "../../organisms/wait";
 
 

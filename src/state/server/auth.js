@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { emailPasswordLogin, logout } from "../../features/Auth/user";
+import { emailPasswordLogin, logout } from "../../features/Auth/actions";
 
 const auth = createApi({
     reducerPath: "auth",

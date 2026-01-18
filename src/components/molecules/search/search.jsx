@@ -1,14 +1,21 @@
-import React, { memo, useDeferredValue, useState } from 'react';
+import React, { memo, useCallback, useDeferredValue, useState } from 'react';
 import {Dropdown,DropdownItem,DropdownMenu,DropdownToggle} from 'reactstrap';
 import SearchItem from './searchItem';
 import { useTranslation } from 'react-i18next';
 import { Search as SearchIcon, SlidersHorizontal } from 'lucide-react';
-import { useSearchQuery } from '../../../state/server/product';
-import Loading from '../../molecules/loading';
+import { useSearchProductQuery } from '../../../state/server/product';
+import Loading from '../../atoms/loading';
+import { selectedProductActions } from '../../../state/client/selectedProduct';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 const Search = memo(() => {
 
     const { t } = useTranslation();
+
+    const goto = useNavigate();
+
+    const dispatch = useDispatch();
     
     const [searchQuery, setSearchQuery] = useState('');
     const deferredSearchQuery = useDeferredValue(searchQuery);
@@ -21,7 +28,12 @@ const Search = memo(() => {
     const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
     const toggleSearchResult = () => setSearchDropdownOpen(!searchDropdownOpen);
 
-    const { data, isSuccess, isError, isLoading } = useSearchQuery({ searchString: deferredSearchQuery, filter: filter });
+    const { data, isSuccess, isError, isLoading } = useSearchProductQuery({ searchString: deferredSearchQuery, filter: filter });
+
+    const viewProduct = useCallback((id, data) => {
+        dispatch(selectedProductActions.ViewProduct({ id: id, data: data }));
+        goto(`/store/${data["name"].toLowerCase()}/${id}/details`)
+    }, [goto, dispatch]);
 
     return (
         <section className="searchsec me-5">
@@ -33,7 +45,7 @@ const Search = memo(() => {
                 <DropdownMenu className='searchdropdownlist'>
                     {isLoading && <Loading/>}
                     { (isSuccess && data) ?
-                        Object.keys(data).map((item) => <SearchItem key={ item } id={ item } name={ data[item].name } price={ data[item].price } photo={ data[item].photos[0] } sumRate={ data[item]["sum-rate"] } nRate={ data[item]["n-rate"] } />)
+                        Object.keys(data).map((id) => <SearchItem key={ id } id={ id } data={ data[id] } onClick={ viewProduct } />)
                         :
                         <><SearchFilter filter={ filter } /><EmptyResult filter={ filter } /></>
                     }

@@ -78,6 +78,29 @@
             "title":"شركاؤنا"
         }
     },
+    "product":{
+        "details":{
+            "label":{
+                "price":"السعر : ",
+                "stock":"متوفر : "
+            }
+        },
+        "comments":{
+            "form":{
+                "inputs":{
+                    "comment":"تعليق"
+                }
+            },
+            "comment":{
+                "menu":{
+                    "items":{
+                        "delete":"حذف",
+                        "report":"إبلاغ"
+                    }
+                }
+            }
+        }
+    },
     "footer":{
         "shop":{
             "title":"المتجر",

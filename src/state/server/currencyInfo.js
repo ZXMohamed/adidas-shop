@@ -5,7 +5,7 @@ const currencyInfo = createApi({
     baseQuery: fetchBaseQuery({ baseUrl: "https://api.exchangerate-api.com/v4/latest/" }),//*env
     endpoints: (builder) => ({
         getCurrencyRates: builder.query({
-            query: (params) => "/"+params.base,//*env defaultCurrency
+            query: (params) => "/"+params.base,//$env defaultCurrency
         })
     })
 })

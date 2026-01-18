@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router";
 import { Form, Section1, Section2 } from "../../molecules/form/form";
 import Accountinfo from "../../molecules/form/steps/account";
 import { useEffect, useRef, useState } from "react";
-import { confirmedemail, onemailverification, onpasswordresetemail } from "../../../features/Auth/user";
+import { confirmedemail, onemailverification, onpasswordresetemail } from "../../../features/Auth/actions";
 import { useDispatch, useSelector } from "react-redux";
 // import { ToggleToast } from "../../../state/events";
 import { getDatabase, ref, set } from "firebase/database";

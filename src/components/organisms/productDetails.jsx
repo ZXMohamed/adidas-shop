@@ -1,336 +1,146 @@
-import { Fragment, memo, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Link, useParams, useSearchParams } from "react-router";
-import { Autoplay, Keyboard, Navigation } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import ratecalculator from "../../utils/ratecalculate";
-import { equalTo, get, getDatabase, orderByKey, query, ref } from "firebase/database";
-import { storage } from "../../config/storageconfig";
-import { getDownloadURL, listAll, ref as storageref } from "firebase/storage";
-import { addToCart, love, rate, removeFromCart, removeLove, removerate, updaterate } from "../../features/products/actions";
+import { useSelector } from "react-redux";
+import { Link, useOutletContext } from "react-router";
+import rateCalculator from "../../utils/rateCalculate";
 import { Ntheme } from "../../theme/theme";
-import Loading from "../molecules/loading";
-import OutlineButton from "../atoms/buttons/outlineButton";
+import Loading from "../atoms/loading";
+import { convertCurrency } from "../../features/currency/actions";
+import CurrencyIcon from "../atoms/currencyIcon";
+import PhotoViewer from "../molecules/photoViewer";
+import ProductRateButton from "../atoms/buttons/productRateButton";
+import ProductLoveButton from "../atoms/buttons/productLoveButton";
+import ProductCartButton from "../atoms/buttons/productCartButton";
+import { Heart, MessageSquareText, Palette, Star } from "lucide-react";
+import { Spinner } from "reactstrap";
+import { useTranslation } from "react-i18next";
 
 
-const db = getDatabase();
+function ProductDetails() {
 
-
-function ProductDetails() { 
-
-    const productname = useParams().Productname;
-    const [search] = useSearchParams();
-
-    const product = useSelector(state => state.product);
-    const user = useSelector(state => state.user);
-    const handle = useDispatch();
-
-    useEffect(() => {
-        const loadproduct = async () => {
-            if (!product.id || !product.data || !product.photos || product.id != search.get("id")) {
-                const loadedproduct = { id: search.get("id") };
-                const lastproductsref = query(ref(db, "/Products"), orderByKey(), equalTo(loadedproduct.id));
-                const data = await get(lastproductsref);
-                loadedproduct.data = data.val()[search.get("id")];
-                const photoref = storageref(storage, "/productsphoto/" + loadedproduct.id);
-                const photos = await listAll(photoref);
-                const urls = [];
-                for (const item of photos.items) {
-                    urls.push(getDownloadURL(item));
-                }
-                const photosurls = await Promise.all(urls);
-                loadedproduct.photos = photosurls
-                console.log(loadedproduct);
-                // handle((dispatch) => {
-                //     dispatch({ type: ViewProduct, payload: loadedproduct });
-                //     dispatch({ type: EmptyComments });
-                    
-                // });
-            }
-        }
-        loadproduct();
-    },[])
+    const { user, product: { product, status: { isSuccess, isLoading, isError } } } = useOutletContext();
 
     return (
-        <Fragment>
-            <section className="w-100" style={ { height: "85%" } }>
-
-                <section  className="w-100" style={ { height: "85%" } }>
-                    <section className="content row">
-                        <section className="productphotos col-12 col-xl-5 d-flex justify-content-center align-items-center">
-                            
-                            <Productphotos photos={ product?.photos } />
-
+        <>
+            { isLoading && <Loading /> }
+            { isError && <>error</> }
+            {(isSuccess && !product.data) && <>empty</>}
+            { product.data &&
+                <section className="content row">
+                    <aside className="productphotos col-12 col-xl-5 d-flex justify-content-center align-items-center">
+                        <PhotoViewer photos={ product.data.photos } alt={product.data.name}/>
+                    </aside>
+                    <aside className="productdata col-12 col-xl-7 position-relative">
+                        <h1 className="productname">{ product.data.name }</h1>
+                        <ProductPrice product={product}/>
+                        <ProductValues product={product}/>
+                        <p className="productdiscription">{ product.data.description }</p>
+                        <section className="control">
+                            <ProductStock product={product}/>
+                            <ProductColor product={product}/>
+                            <ProductSize product={product}/>
                         </section>
-                        <section className="productdata col-12 col-xl-7 position-relative">
-                            <h1  className="productname">{product.data?.name}</h1>
-                            <h2 className="productprice">Price : <span className="productpricevalue">{product.data?.price}</span>$</h2>
-                            <div className="ratelovecon">
-                                <h2  className="productrate"> x { parseFloat(ratecalculator(product.data?.["sum-rate"], product.data?.["n-rate"])) }</h2>
-                                <h2 className="productlove"> x {product.data?.loved}</h2>
-                            </div>
-                                <p  className="productdiscription">{ product.data?.description }</p>
-                                <section className="control">
-                                    <h2 className="productstock">
-                                        Stock : <span  className="productstockvalue">{product.data?.stock}</span>
-                                    </h2>
-                                    <div className="color">
-                                        { product.data && Object.values(product.data.color).map((color,inx) => {
-                                            return <div key={inx} style={ { backgroundColor: color } }></div>
-                                        })}
-                                    </div>
-                                    <div className="size">(EU)
-                                        { product.data && Object.values(product.data.size).map((size,inx) => {
-                                            return <div key={ inx }> : { size }</div>
-                                        })}
-                                    </div>
-                                </section>
-                                <section className="sidebuttonscon">
-                                    <button className="sidebutton mode" onClick={()=>Ntheme.next()}></button>
-                                    <Lovesidebutton id={product.id} user={user.id} />
-                                    { product.data ?.stock>0 && <Cartsidebutton id={ product.id } user={ user.id } /> }
-                                    <Ratesidebutton id={product.id} user={user.id} />
-                                    <Link to={ { pathname: "/store/" + productname + "/comments", search: "?" + search.toString() } } className="sidebutton"></Link>
-                                </section>
-                        </section>
-                    </section>
+                        <ProductButtons product={product} user={user}/>
+                    </aside>
                 </section>
-
-            </section>
-            <section className="buttoncon">
-                <OutlineButton title={ "buy"} />
-            </section>
-        </Fragment>
+            }
+        </>
     )
 }
-export default memo(ProductDetails);
+
+export default ProductDetails;
 
 
+function ProductPrice({ product }) {
 
-
-
-
-
-const Productphotos=memo(({ photos })=> {
+    const { t } = useTranslation();
     
-    const [slides, setslides] = useState([]);
-
-    useEffect(() => {
-        if (photos) {
-            const slides = [];
-            photos.map((url, inx) => {
-                slides.push(
-                    <SwiperSlide key={ inx }>
-                        <img src={ url } alt={ '' } className="w-100" />
-                    </SwiperSlide>
-                )
-            })
-            setslides(slides);
-        }
-    }, [photos])
+    const { selected, rates } = useSelector((state) => state.currency);
     
     return (
-        <Fragment>
-            { slides.length>0? <Swiper
-                loop={ true }
-                autoplay={ {
-                    delay: 2500,
-                    disableOnInteraction: true,
-                } }
-                cssMode={ true }
-                navigation={ true }
-                keyboard={ true }
-                modules={ [Navigation, Keyboard, Autoplay] }
-                className="mySwiper"
-            >
-                { slides }
-            </Swiper>
-                :
-                <Loading/>
-            }
-        </Fragment>
-    );
-})
-
-
-
-const Ratesidebutton=memo(({ id, user }) =>{
-
-    const [ratestate, setratestate] = useState({
-        rated: 0,
-        rateopen: false
-    });
-
-    const handle = useDispatch();
-
-    useEffect(() => { 
-        if (user) {
-            const isloveref = ref(db, "/rate/" + id + "/" + user);
-            get(isloveref).then((snapshot) => {
-                if (snapshot.exists()) {
-                    setratestate({ rateopen: ratestate.rateopen, rated: snapshot.val() })
-                } else {
-                    setratestate({ rateopen: ratestate.rateopen, rated: 0 })
-                }
-            })
-        } else {
-            setratestate({ rateopen: ratestate.rateopen, rated: 0 });
-        }
-    }, [id, user]);
-
-    const openrate = (e) => {
-        e.stopPropagation()
-        setratestate({ rateopen: true, rated: ratestate.rated });
-    }
-    const closerate = (e) => {
-        e.stopPropagation()
-        setratestate({ rateopen: false, rated: ratestate.rated });
-    }
-
-    const rateproduct = (value, e) => {
-        e.stopPropagation();
-        if (user) {
-            if (ratestate.rated == 0) {
-                rate(id, user, value, () => { setratestate({ rateopen: false, rated: value }); });
-            } else { 
-                updaterate(id, user, ratestate.rated, value, () => { setratestate({ rateopen: false, rated: value }); })
-            }
-        } else {
-            // handle((dispatch) => {
-            //     dispatch({
-            //         type: ToggleToast,
-            //         payload: {
-            //             value: true,
-            //             text: "You Need to Login or Signup",
-            //             title: "Account"
-            //         }
-            //     })
-            // })
-        }
-    }
-    const removerateproduct = (e) => {
-        e.stopPropagation()
-        if (user) {
-            removerate(id, user, ratestate.rated, () => { setratestate({ rateopen: false, rated: 0 }); });
-        } else {
-            // handle((dispatch) => {
-            //     dispatch({
-            //         type: ToggleToast,
-            //         payload: {
-            //             value: true,
-            //             text: "You Need to Login or Signup",
-            //             title: "Account"
-            //         }
-            //     })
-            // })
-        }
-    }
-
-    return (
-        <div className={ "sidebutton " + (ratestate.rateopen && "openrate") } onFocus={closerate} onClick={ openrate }>
-            <span key={ 5 } onClick={ !ratestate.rateopen ?openrate:rateproduct.bind(null, 5) } className={ "rate " + ((ratestate.rated && !ratestate.rateopen) && "rated")}></span>
-            <span key={ 4 } onClick={ rateproduct.bind(null, 4) } className="rate" style={ { display: ratestate.rateopen?"inline":"none" } }></span>
-            <span key={ 3 } onClick={ rateproduct.bind(null, 3) } className="rate" style={ { display: ratestate.rateopen?"inline":"none"} }></span>
-            <span key={ 2 } onClick={rateproduct.bind(null,2)} className="rate" style={ { display: ratestate.rateopen?"inline":"none"} }></span>
-            <span key={ 1 } onClick={rateproduct.bind(null,1)} className="rate" style={ { display: ratestate.rateopen?"inline":"none"} }></span>
-            <span key={ 0 } onClick={ removerateproduct } className="delrate" style={ { display: ratestate.rateopen?"inline":"none"} }></span>
-            <span key={ -1 } onClick={ closerate } className="closerate" style={ { display: ratestate.rateopen ? "inline" : "none" } }>&#xf057;</span>
-        </div>
+        <h2 className="productprice">
+            {t(`product.details.label.price`)}
+            <bdi>
+                <span className="productpricevalue">
+                    { convertCurrency(rates[selected], product.data.price) }
+                </span>
+                <CurrencyIcon currency={ selected } />
+            </bdi>
+        </h2>
     )
-})
+}
+function ProductValues({ product }) {
 
-const Lovesidebutton=memo(({ id, user })=>{
+    const { product: {
+        loveCount: { status: { isSuccess: loveCountChanged, isError: cantUpdateLoveCount, isFetching: updateLoveCount, data: loveCount, originalArgs:loveCountLastArgs} },
+        rateValue: { status: { isSuccess: rateValueChanged, isError: cantUpdateRateValue, isFetching: updateValueRate, data: rateValue, originalArgs:rateValueLastArgs } }
+    } } = useOutletContext();
 
-    const [loved, setloved] = useState(false);
-
-    const handle = useDispatch();
-
-    useEffect(() => {
-        if (user) {
-            const isloveref = ref(db, "/love/" + id + "/" + user);
-            get(isloveref).then((snapshot) => {
-                if (snapshot.exists()) {
-                    setloved(true);
-                } else {
-                    setloved(false);
-                }
-            })
-        } else {
-            setloved(false);
-        }
-    }, [id, user])
-    
-    const togglelove = (e) => {
-        e.stopPropagation();
-        if (user) {
-            if (loved) {
-                removeLove(id, user, () => { setloved(false); });
-            } else { 
-                love(id, user, () => { setloved(true); });
-            }
-        } else { 
-            // handle((dispatch) => {
-                // dispatch({
-                // type: ToggleToast,
-                // payload: {
-                //     value: true,
-                //     text: "You Need to Login or Signup",
-                //     title: "Account"
-                // }
-                // })
-            // })
-        }
-    }
     return (
-        <button onClick={ togglelove }
-            className={ "sidebutton love " + (loved && "loved") }></button>
-    )
-})
-
-const Cartsidebutton=memo(({ id, user }) =>{
-
-    const [carted, setcarted] = useState(false);
-    
-    const handle = useDispatch();
-
-    useEffect(() => {
-        if (user) {
-            const iscartref = ref(db, "/users/" + user + "/cart/" + id);
-            get(iscartref).then((snapshot) => {
-                if (snapshot.exists()) {
-                    setcarted(true);
-                } else {
-                    setcarted(false);
+        <section className="ratelovecon">
+            <h2 className="productrate">
+                {
+                    updateValueRate ?
+                        <Spinner color="secondary" size="sm">Loading...</Spinner>
+                        :
+                        <><Star size={ 25 } /> x { (rateValueLastArgs?.id == product.id && rateValueChanged) ? parseFloat(rateCalculator(rateValue["sum-rate"], rateValue["n-rate"])) : parseFloat(rateCalculator(product.data["sum-rate"], product.data["n-rate"])) }</>
+                    //*if update or set or remove rate => get rate value from useLazyGetRateQuery() (RTK query) 
+                    //*else get product object from (props)
+                    //*so when navigate to comments and back again the updated value still updated from db (not fake update)
                 }
-            })
-        } else {
-            setcarted(false);
-        }
-    }, [id, user])
-
-    const togglecart = (e) => {
-        e.stopPropagation();
-        if (user) {
-            if (carted) {
-                removecart(id, user, () => { setcarted(false); });
-            } else {
-                cart(id, user, () => { setcarted(true); });
-            }
-        } else {
-            // handle((dispatch) => {
-            //     dispatch({
-            //         type: ToggleToast,
-            //         payload: {
-            //             value: true,
-            //             text: "You Need to Login or Signup",
-            //             title: "Account"
-            //         }
-            //     })
-            // })
-        }
-    }
-    return (
-        <button onClick={ togglecart }
-            className={ "sidebutton cart " + (carted && "carted") }></button>
+                {cantUpdateRateValue && <>error</>}
+            </h2>
+            <h2 className="productlove">
+                {
+                    updateLoveCount ?
+                        <Spinner color="danger" size="sm">Loading...</Spinner>
+                        :
+                        <><Heart size={ 25 } /> x { (loveCountLastArgs?.id == product.id && loveCountChanged) ? loveCount : product.data.loved }</>
+                    //*if set or remove love => get love value from useLazyGetLoveCountQuery() (RTK query) 
+                    //*else get love value from product object from (props)
+                    //*so when navigate to comments and back again the updated value still updated from db (not fake update)
+                }
+                {cantUpdateLoveCount && <>error</>}
+            </h2>
+        </section>
     )
-})
+}
+function ProductStock({ product }) {
+    const { t } = useTranslation();
+    return (
+        <h2 className="productstock">
+            {t(`product.details.label.stock`)} <span className="productstockvalue">{ product.data.stock }</span>
+        </h2>
+    )
+}
+function ProductColor({product}) {
+    return (
+        <section className="color">
+            { product.data && Object.values(product.data.color).map((color, inx) => {
+                return <div key={ inx } style={ { backgroundColor: color } } title={color}></div>
+            }) }
+        </section>
+    )
+}
+function ProductSize({product}) {
+    return (
+        <section className="size">(EU)
+            { product.data && Object.values(product.data.size).map((size, inx) => {
+                return <div key={ inx } title={"size : " + size}> : { size }</div>
+            }) }
+        </section>
+    )
+}
+function ProductButtons({product, user}) {
+  return (
+    <section className="sidebuttonscon">
+        <button className="sidebutton mode" onClick={ () => Ntheme.next() }><Palette size={28} strokeWidth={2}/></button>
+        { product.data?.stock > 0 && 
+            <>
+                <ProductLoveButton id={ product.id } user={ user.id } size="lg"/>
+                <ProductCartButton id={ product.id } user={ user.id } size="lg"/>
+                <ProductRateButton id={ product.id } user={ user.id } size="lg"/>
+            </>
+        }
+        <Link to={ `../comments` } className="sidebutton"><MessageSquareText size={28} strokeWidth={2} /></Link>
+    </section>
+  )
+}

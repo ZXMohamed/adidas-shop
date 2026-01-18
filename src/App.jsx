@@ -1,11 +1,11 @@
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
 import Home from "./components/pages/home/home";
 import Store from "./components/pages/store/store";
-import Productcomments from "./components/organisms/comment/productcomments";
 import Signup from "./components/pages/signup/signup";
 import Notfound from "./components/pages/notfound/notfound";
+import Product from "./components/pages/product/product";
 import ProductDetails from "./components/organisms/productDetails";
-import View from "./components/pages/productDetails/productDetails";
+import ProductComments from "./components/organisms/productComments";
 import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
@@ -20,24 +20,24 @@ function App() {
       <PageLayout>        
         {/* ui.savespage && <Saves title={ ui.savespagetype } type={ ui.savespagetype } /> */} { /*//$use page instead */}
         <Routes>
-          <Route path="/" element={ <AuthState/> }> { /*//$user state + validation email */ }
+          <Route path="/" element={ <AuthState/> }>
             <Route index element={ <Home /> } />
-            <Route path="/store" element={ <><Outlet /></> }>
+            <Route path="store" element={ <Outlet /> }>
               <Route index element={<Store/>}/>
-              <Route path=":slug?/:id" element={ <View /> }>
-                <Route path="details" element={<ProductDetails/>}/>
-                <Route path="comments" element={<Productcomments/>}/>
+              <Route path=":slug?/:id" element={ <Product /> }>
+                <Route index path="details" element={<ProductDetails/>}/>
+                <Route path="comments" element={<ProductComments/>}/>
               </Route>
               <Route path="search" element={<>search page</>}/>
             </Route>
-            <Route path="/" element={ <><Outlet /></> }> {/*require auth*/ }
-              <Route path="" element={<>profile</>}/>
+            <Route path="/" element={ <Outlet /> }> {/*require auth*/ }
+              {/* <Route path="" element={<>profile</>}/> */}
               <Route path="" element={<>order</>}/>
               <Route path="" element={<>cart</>}/>
               <Route path="" element={<>loved</>}/>
             </Route>
-            <Route path="/about" element={<h1>about page</h1>}/>
-            <Route path="/" element={ <><Outlet /></> }> {/*?*/ }
+            <Route path="about" element={<>about page</>}/>
+            <Route path="/" element={ <Outlet /> }> {/*?*/ }
               <Route path="signup" element={<Signup/>}/>
               {/*<Route path="manage_account/:pagefunction" element={<Manageaccount/>}/>*/}{/*forget pass / verify(in require auth) */}
             </Route>

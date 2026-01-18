@@ -6,7 +6,7 @@ import { needAccountMessage } from "../../../msgs/account";
 import { useTranslation } from "react-i18next";
 
 
-const ProductCartButton = memo(({ id, user }) => {
+const ProductCartButton = memo(({ id, user, size = "sm" }) => {
 
     if (!id) return <></>;
 
@@ -36,17 +36,34 @@ const ProductCartButton = memo(({ id, user }) => {
     }
 
     return (
-        <button onClick={ toggleCart } className={ "cartbox " + (inCartStatus && "carted") }>
+        <>
             {
-                loadingStatus || addingToCart || removingFromCart ?
-                    <Spinner color="secondary" size="sm">Loading...</Spinner>
-                    :
-                    <ShoppingCart size={ 25 } strokeWidth={ 3 } />
+                size === "sm" &&
+                    <button onClick={ toggleCart } className={ "cartbox " + (inCartStatus && "carted") }>
+                        {
+                            loadingStatus || addingToCart || removingFromCart ?
+                                <Spinner color="secondary" size="sm">Loading...</Spinner>
+                                :
+                                <ShoppingCart size={ 25 } strokeWidth={ 3 } />
+                        }
+                        { (statusError || cantAddToCart || cantRemoveFromCart) && <>error</> }
+                    </button>
             }
-            { (statusError || cantAddToCart || cantRemoveFromCart) && <>error</> }
-        </button>
+            {
+                size === "lg" &&
+                    <button onClick = { toggleCart } className = { "sidebutton cart " + (inCartStatus && "carted") } >
+                        {
+                            loadingStatus || addingToCart || removingFromCart ?
+                                <Spinner color="secondary" size="sm">Loading...</Spinner>
+                                :
+                                <ShoppingCart size={ 28 } strokeWidth={ 2 } />
+                        }
+                        { (statusError || cantAddToCart || cantRemoveFromCart) && <>error</> }
+                    </button>
+            }
+        </>
     )
 });
-
+//
 
 export default ProductCartButton

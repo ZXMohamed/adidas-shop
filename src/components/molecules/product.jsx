@@ -1,11 +1,10 @@
 import { memo } from "react";
-import { useNavigate } from "react-router";
-import { useDispatch, useSelector } from "react-redux";
-import rateCalculator from "../../../utils/rateCalculate";
-import { convertCurrency } from "../../../features/currency/convert";
-import ProductLoveButton from "./productLoveButton";
-import ProductCartButton from "./productCartButton";
-import CurrencyIcon from "../../atoms/currencyIcon";
+import { useSelector } from "react-redux";
+import rateCalculator from "../../utils/rateCalculate";
+import { convertCurrency } from "../../features/currency/actions";
+import ProductLoveButton from "../atoms/buttons/productLoveButton";
+import ProductCartButton from "../atoms/buttons/productCartButton";
+import CurrencyIcon from "../atoms/currencyIcon";
 
 
 function Product({ id, data, applyfilter = false, onClick }) {
@@ -13,13 +12,10 @@ function Product({ id, data, applyfilter = false, onClick }) {
     if (!id || !data) return <></>;
 
     const {rates, selected:selectedCurrency} = useSelector(state => state.currency);
-
-    const goto = useNavigate();
     
     const user = useSelector(state => state.user);
     const filter = useSelector(state => state.filter);
 
-    const handle = useDispatch();
     
     const checkfilter=()=>{ 
         if (applyfilter) {
@@ -50,28 +46,17 @@ function Product({ id, data, applyfilter = false, onClick }) {
     }//$improve logic
     
     
-    const selectProduct = (e) => {
-        onClick && onClick();
-        // handle((dispatch) => {//$ use external reducers RTK
-        //     dispatch({ type: ViewProduct, payload: { id: id, data: data } });
-        //     dispatch({ type: EmptyComments });
-        // });
 
-        goto({ pathname: "/store/" + data["name"].replaceAll(" ","_") + "/view", search: "?id=" + id });
-    }
     
     return (
-        <article onClick={ () => { (data !== true && data["stock"] >= 1) && selectProduct() } } className={ "productbox " + (data["stock"] < 1 || !checkfilter() || data === true ? "inactive":"")} >
+        <article onClick={ () => onClick(id, data) } className={ "productbox " + (data["stock"] < 1 || !checkfilter() || data === true ? "inactive":"")} >
             <img width="100%" alt="" src={ data["photos"][0] } />
             { data !== true ? <h5 className="ratebox">{ parseFloat(rateCalculator(data["sum-rate"], data["n-rate"])) }</h5> : <></>}
             <section className="lovecartcon">
-                { data["stock"] >= 1 ?
+                { data["stock"] >= 1 &&
                     <>
-                        <ProductLoveButton id={ id } user={ user.id } />
-                        <ProductCartButton id={ id } user={ user.id } />
-                    </>
-                        :
-                    <>
+                        <ProductLoveButton id={ id } user={ user.id } size="sm"/>
+                        <ProductCartButton id={ id } user={ user.id } size="sm"/>
                     </>
                 }
             </section>

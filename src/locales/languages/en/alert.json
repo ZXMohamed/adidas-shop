@@ -1,9 +1,17 @@
 {
-    "auth":{
-        "loginFailed":"Login failed, Please check email or password."
-    },
-    "account":{
-        "needAccount":"You Need to Login or SignUp.",
-        "verifyAccount":"Please verify your account email."
+    "alerts":{
+        "login":{
+            "title":"login",
+            "loginFailed":"Login failed, Please check email or password."
+        },
+        "account":{
+            "title":"account",
+            "needAccount":"You Need to Login or SignUp.",
+            "verifyAccount":"Please verify your account email."
+        },
+        "comment":{
+            "title":"comments",
+            "commentFailed":"Sending comment failed."
+        }
     }
 }
