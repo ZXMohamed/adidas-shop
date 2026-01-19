@@ -78,6 +78,26 @@
             "title":"شركاؤنا"
         }
     },
+    "store":{
+        "filter":{
+            "gender":{
+                "men":"رجالي",
+                "women":"نسائي"
+            },
+            "size":{
+                "title":"المقاس(اوربي) : "
+            },
+            "price":{
+                "title":"السعر : "
+            },
+            "color":{
+                "title":"اللون : "
+            },
+            "reset":{
+                "title":"إعادة"
+            }
+        }
+    },
     "product":{
         "details":{
             "label":{

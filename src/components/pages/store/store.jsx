@@ -1,7 +1,7 @@
 import { Fragment, memo } from "react";
-import Filter from "../../organisms/filter/filter";
+import Filter from "../../organisms/filter";
 import AddsBanner from "../../organisms/addsBanner";
-import ProductsViewer from "../../organisms/productsViewer/productsViewer";
+import ProductsViewer from "../../organisms/productsViewer";
 
 
 function Store() { 
@@ -9,10 +9,10 @@ function Store() {
     return (
         <Fragment>
             <AddsBanner />
-            <section className="storeproductscon">
+            <article className="storeproductscon">
                 <Filter/>
                 <ProductsViewer/>
-            </section>
+            </article>
         </Fragment>
     )
 }

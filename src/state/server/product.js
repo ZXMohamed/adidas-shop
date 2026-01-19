@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getProductById, getProductsByLimit, searchProduct, isProductLoved, loveProduct, removeProductLove, getProductLoveCount, isProductRated, setProductRate, updateProductRate, removeProductRate, getProductRate } from "../../features/products/actions";
+import { getProductById, getProductsByLimit, searchProduct, isProductLoved, loveProduct, removeProductLove, getProductLoveCount, isProductRated, setProductRate, updateProductRate, removeProductRate, getProductRate, getNextProducts } from "../../features/products/actions";
 
 
 const product = createApi({
@@ -34,6 +34,27 @@ const product = createApi({
                     return { error: error.messages }
                 }
             },
+        }),
+        getNextProducts: builder.infiniteQuery({
+            infiniteQueryOptions: {
+                initialPageParam: null,
+                getNextPageParam: (lastPage, allPages, lastPageParam, allPageParams) => {
+                    const lastId = lastPage ? Object.keys(lastPage).at(0) : null
+                    return lastId !== lastPageParam ? lastId : undefined;
+                }
+            },
+            async queryFn({ queryArg: { count }, pageParam: position }) {
+                try {
+                    const res = await getNextProducts(count, position);
+                    if (res.exists()) {
+                        return { data: res.val() }
+                    } else {
+                        return { data: null }
+                    }
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            }
         }),
         searchProduct: builder.query({
             async queryFn({ searchString, filter }) {
@@ -189,7 +210,7 @@ const product = createApi({
 
 
 
-export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useSearchProductQuery, useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
+export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useGetNextProductsInfiniteQuery, useSearchProductQuery, useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
 export const productReducers = product.reducer;
 export const productMiddleware = product.middleware;
 export default product;

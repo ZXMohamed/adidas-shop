@@ -7,49 +7,17 @@ import ProductCartButton from "../atoms/buttons/productCartButton";
 import CurrencyIcon from "../atoms/currencyIcon";
 
 
-function Product({ id, data, applyfilter = false, onClick }) {
+function Product({ id, data, outOfFilter = false, onClick }) {
 
     if (!id || !data) return <></>;
 
     const {rates, selected:selectedCurrency} = useSelector(state => state.currency);
     
     const user = useSelector(state => state.user);
-    const filter = useSelector(state => state.filter);
-
-    
-    const checkfilter=()=>{ 
-        if (applyfilter) {
-            if (!filter.gender[data["category"]]) {
-                return false;
-            }
-            if (filter.size.allsize) { 
-
-            }
-            else if(!Object.values(data["size"]).includes(parseInt(filter.size.value))) { 
-                return false;
-            }
-            if (!(data["price"] >= filter.price.min && data["price"] <= filter.price.max)) { 
-                return false;
-            }
-
-            let colorval = false;
-            for (const color of Object.values(data["color"])) { 
-                colorval = colorval || filter.colors[color];
-            }
-            if (!colorval) { 
-                return false;
-            }
-            return true;
-        } else { 
-            return true;
-        }
-    }//$improve logic
-    
-    
 
     
     return (
-        <article onClick={ () => onClick(id, data) } className={ "productbox " + (data["stock"] < 1 || !checkfilter() || data === true ? "inactive":"")} >
+        <article onClick={ () => onClick(id, data) } className={ "productbox " + (data["stock"] < 1 || outOfFilter ? "inactive":"")} >
             <img width="100%" alt="" src={ data["photos"][0] } />
             { data !== true ? <h5 className="ratebox">{ parseFloat(rateCalculator(data["sum-rate"], data["n-rate"])) }</h5> : <></>}
             <section className="lovecartcon">

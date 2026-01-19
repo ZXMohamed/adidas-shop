@@ -1,12 +1,12 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getNextComment, isCommentLoved, loveComment, removeComment, removeCommentLove, sendComment } from "../../features/comments/actions";
+import { getNextComments, isCommentLoved, loveComment, removeComment, removeCommentLove, sendComment } from "../../features/comments/actions";
 
 const comments = createApi({
     reducerPath: "comments",
     baseQuery: fakeBaseQuery(),
     endpoints: (builder) => ({
-        getNextComment: builder.infiniteQuery({
+        getNextComments: builder.infiniteQuery({
             infiniteQueryOptions: {
                 initialPageParam: null,
                 getNextPageParam: (lastPage, allPages, lastPageParam, allPageParams) => {
@@ -16,7 +16,7 @@ const comments = createApi({
             },
             async queryFn({ queryArg: { id, count }, pageParam: position }) {
                 try {
-                    const res = await getNextComment(id, count, position);
+                    const res = await getNextComments(id, count, position);
                     if (res.exists()) {console.log("ss");
                         return { data: res.val() }
                     } else {console.log("aa");
@@ -121,7 +121,7 @@ const comments = createApi({
     })
 });
 
-export const { useGetNextCommentInfiniteQuery, useLazyIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation, useSendCommentMutation, useRemoveCommentMutation } = comments;
+export const { useGetNextCommentsInfiniteQuery, useLazyIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation, useSendCommentMutation, useRemoveCommentMutation } = comments;
 export const commentsReducers = comments.reducer;
 export const commentsMiddleware = comments.middleware;
 export default comments;

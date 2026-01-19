@@ -3,7 +3,8 @@ import { endAt, get, increment, orderByChild, ref, remove, startAt, update, quer
 import paths from "../../data/dbPaths.json";
 
 
-//$read (limit / page-count / loadMore / id) //getPage 
+//$read (limit / page-count / loadMore / id)
+//*getPage 
 export const getProductById = async (id) => {
     if (!id) return null;
     const dataQuery = query(ref(db, paths.products), orderByKey(), equalTo(id));
@@ -13,6 +14,17 @@ export const getProductById = async (id) => {
 export const getProductsByLimit = async (limit) => {
     if (!limit && isNaN) return null;
     const dataQuery = query(ref(db, paths.products), orderByKey(), limitToLast(limit));
+    return await get(dataQuery);
+}
+
+export const getNextProducts = async (count, position) => {
+    if (!count) return null;
+    let dataQuery;
+    if (!position) {
+        dataQuery = query(ref(db, paths.products), orderByKey(), limitToLast(count));
+    } else {
+        dataQuery = query(ref(db, paths.products), orderByKey(), endAt(position), limitToLast(count));
+    }
     return await get(dataQuery);
 }
 

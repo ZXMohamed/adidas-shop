@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useNavigate, useParams } from "react-router";
 import { useGetProductByIdMutation, useLazyGetProductLoveCountQuery, useLazyGetProductRateValueQuery } from "../../../state/server/product";
-import { useGetNextCommentInfiniteQuery } from "../../../state/server/comments";
+import { useGetNextCommentsInfiniteQuery } from "../../../state/server/comments";
 import { useSelector } from "react-redux";
 
 
@@ -16,7 +16,7 @@ function Product() {
     const [getLoveCount, loveCountStatus] = useLazyGetProductLoveCountQuery();//*when change love this query will get new value from db instead of trigger product mutation to get all product data again include love new value 
     const [getRateValue, rateValueStatus] = useLazyGetProductRateValueQuery();//*when change rate this query will get new value from db instead of trigger product mutation to get all product data again include rate new value 
 
-    const comments = useGetNextCommentInfiniteQuery({ id: urlParam.id || product.id, count: 7 });console.log(comments.data);
+    const comments = useGetNextCommentsInfiniteQuery({ id: urlParam.id || product.id, count: 7 });console.log(comments.data);
 
     const user = useSelector(state => state.user);
 

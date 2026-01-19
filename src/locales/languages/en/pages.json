@@ -78,6 +78,26 @@
             "title":"Our Partners"
         }
     },
+    "store":{
+        "filter":{
+            "gender":{
+                "men":"men",
+                "women":"women"
+            },
+            "size":{
+                "title":"size (EU):"
+            },
+            "price":{
+                "title":"price : "
+            },
+            "color":{
+                "title":"color : "
+            },
+            "reset":{
+                "title":"reset"
+            }
+        }
+    },
     "product":{
         "details":{
             "label":{

@@ -14,7 +14,6 @@ import { configureStore } from "@reduxjs/toolkit";
 import selectedProduct, { selectedProductReducers } from "./client/selectedProduct";
 import ui, {uiReducers} from "./client/ui";
 import user, { userReducers } from "./client/user";
-import store, { storeReducers } from "./client/store";
 import filter, { filterReducers } from "./client/filter";
 import saves, { savesReducers } from "./client/saves";
 import currencyInfo, { currencyInfoMiddleware, currencyInfoReducers } from "./server/currencyInfo";
@@ -28,6 +27,7 @@ import auth, { authMiddleware, authReducers } from "./server/auth";
 import comments, { commentsMiddleware, commentsReducers } from "./server/comments";
 // import rate, { rateMiddleware, rateReducers } from "./server/rate";
 import users, { usersMiddleware, usersReducers } from "./server/user";
+import selectedPage, { selectedPageReducers } from "./client/selectedPage";
 
 
 // const uistate = {
@@ -302,7 +302,7 @@ export default configureStore({
         [ui.name]: uiReducers,
         [selectedProduct.name]: selectedProductReducers,
         [user.name]: userReducers,
-        [store.name]: storeReducers,
+        [selectedPage.name]: selectedPageReducers,
         [filter.name]: filterReducers,
         [saves.name]: savesReducers,
         [currency.name]: currencyReducers,

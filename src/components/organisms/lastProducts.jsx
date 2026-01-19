@@ -39,7 +39,7 @@ const LastProducts = () => {
                     { isLoading && <Loading /> }
                     {
                         (isSuccess && data) ? 
-                            Object.keys(data).reverse().map((id) => <Product key={ id } data={ data[id] } id={ id } applyfilter={ false } onClick={ viewProduct } />)
+                            Object.keys(data).reverse().map((id) => <Product key={ id } data={ data[id] } id={ id } onClick={ viewProduct } />)
                             :    
                             <>empty</>
                     }
