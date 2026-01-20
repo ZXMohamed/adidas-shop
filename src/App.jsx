@@ -9,6 +9,7 @@ import ProductComments from "./components/organisms/productComments";
 import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
+import Loved from "./components/pages/loved/loved";
 
 
 function App() {
@@ -34,7 +35,7 @@ function App() {
               {/* <Route path="" element={<>profile</>}/> */}
               <Route path="" element={<>order</>}/>
               <Route path="" element={<>cart</>}/>
-              <Route path="" element={<>loved</>}/>
+              <Route path="loved" element={<Loved/>}/>
             </Route>
             <Route path="about" element={<>about page</>}/>
             <Route path="/" element={ <Outlet /> }> {/*?*/ }

@@ -102,7 +102,7 @@ const comments = createApi({
                     await queryFulfilled;
 
                     dispatch(
-                        comments.util.updateQueryData('getNext', { id: product, count: 7 }, (draft) => {
+                        comments.util.updateQueryData('getNextComments', { id: product, count: 7 }, (draft) => {
                             console.log(product, draft.pageParams);
                             for (const page of draft.pages) {
                                 if (page[id]) {

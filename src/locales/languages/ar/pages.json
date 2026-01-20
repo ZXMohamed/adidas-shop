@@ -121,6 +121,11 @@
             }
         }
     },
+    "loved":{
+        "buttons":{
+            "loadMore":"عرض المذيد"
+        }
+    },
     "footer":{
         "shop":{
             "title":"المتجر",

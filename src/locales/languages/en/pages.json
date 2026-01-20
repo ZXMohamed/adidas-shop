@@ -121,6 +121,11 @@
             }
         }
     },
+    "loved":{
+        "buttons":{
+            "loadMore":"Load More"
+        }
+    },
     "footer":{
         "shop":{
             "title":"Shop",

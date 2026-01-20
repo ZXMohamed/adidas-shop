@@ -23,8 +23,8 @@ const ProductsViewer = () => {
 
     return (
         <section style={ { width: "1460px", height: "100%" } }>
-            {(isSuccess && data) && <Viewer items={ data } selectedPage={ selectedPage.selected } />}
-            {(isSuccess && !data) && <>empty</>}
+            {(isSuccess && data?.pages) && <Viewer items={ data } selectedPage={ selectedPage.selected } />}
+            {(isSuccess && !data?.pages) && <>empty</>}
             { isFetching && <Loading /> }
             {isError && <>error</>}
             <Pagination count={4} hasNext={hasNextPage} />

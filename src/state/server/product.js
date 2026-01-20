@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getProductById, getProductsByLimit, searchProduct, isProductLoved, loveProduct, removeProductLove, getProductLoveCount, isProductRated, setProductRate, updateProductRate, removeProductRate, getProductRate, getNextProducts } from "../../features/products/actions";
+import { getProductById, getProductsByLimit, searchProduct, isProductLoved, loveProduct, removeProductLove, getProductLoveCount, isProductRated, setProductRate, updateProductRate, removeProductRate, getProductRate, getNextProducts, getNextLovedProducts } from "../../features/products/actions";
 
 
 const product = createApi({
@@ -71,6 +71,27 @@ const product = createApi({
             }
         }),
         //*love
+        getNextLovedProducts: builder.infiniteQuery({
+            infiniteQueryOptions: {
+                initialPageParam: null,
+                getNextPageParam: (lastPage, allPages, lastPageParam, allPageParams) => {
+                    const lastId = lastPage ? Object.keys(lastPage).at(0) : null
+                    return lastId !== lastPageParam ? lastId : undefined;
+                }
+            },
+            async queryFn({ queryArg: { user, count }, pageParam: position }) {
+                try {
+                    const res = await getNextLovedProducts(user, count, position);
+                    if (res) {
+                        return { data: res }
+                    } else {
+                        return { data: null }
+                    }
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            }
+        }),
         isProductLoved: builder.query({
             async queryFn({ id, user }) {
                 try {
@@ -113,6 +134,27 @@ const product = createApi({
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'loved', id: path }],
+            async onQueryStarted({ id, user }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(
+                        product.util.updateQueryData('getNextLovedProducts', { user: user, count: 6 }, (draft) => {
+                            console.log(draft.pageParams);
+                            for (const page of draft.pages) {
+                                if (page[id]) {
+                                    delete page[id];
+                                }
+                            }
+                        }
+                        )
+                    );
+                } catch (e) {
+                    console.log(e);
+                    // deletion failed → do nothing
+                    // optimistic updates would rollback here if you had them
+                }
+            }
         }),
         getProductLoveCount: builder.query({
             async queryFn({ id }) {
@@ -210,7 +252,7 @@ const product = createApi({
 
 
 
-export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useGetNextProductsInfiniteQuery, useSearchProductQuery, useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
+export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useGetNextProductsInfiniteQuery, useSearchProductQuery, useGetNextLovedProductsInfiniteQuery, useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
 export const productReducers = product.reducer;
 export const productMiddleware = product.middleware;
 export default product;

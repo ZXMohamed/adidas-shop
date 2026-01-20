@@ -4,9 +4,9 @@ import { Heart, MessageCircleMore, Palette, ShoppingCart, Store } from "lucide-r
 
 export const buttons = {
     mode: <div key="0" onClick={ () => Ntheme.next() }><Palette size={25} strokeWidth={2} /></div>,
-    love: <div key="1" ><Heart size={ 25 } strokeWidth={ 2 } /></div>,//$useNav
-    cart: <div key="2" ><ShoppingCart size={25} strokeWidth={2} /></div>,//$useNav
-    chat: <div key="3" ><MessageCircleMore size={25} strokeWidth={2} /></div>,//$useNav
+    love: <div key="1" ><Link to={"/loved"}><Heart size={ 25 } strokeWidth={ 2 } /></Link></div>,
+    cart: <div key="2" ><Link to={"/cart"}><ShoppingCart size={25} strokeWidth={2} /></Link></div>,
+    chat: <div key="3" ><MessageCircleMore size={25} strokeWidth={2} /></div>,
     store: <div key="4" ><Link to={ "/store" }><Store size={25} strokeWidth={2} /></Link></div>
 }
 
