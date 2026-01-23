@@ -1,16 +1,30 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { emailPasswordLogin, logout } from "../../features/Auth/actions";
+import { emailPasswordLogin, emailPasswordSignUp, logout } from "../../features/Auth/actions";
 
 const auth = createApi({
     reducerPath: "auth",
     baseQuery: fakeBaseQuery(),
     endpoints: (builder) => ({
-        login: builder.mutation({
+        emailPasswordSignUp: builder.mutation({
+            async queryFn({ email, password, firstName, lastName, age, gender, country, state, photo }) {
+                try {
+                    const res = await emailPasswordSignUp(email, password, firstName, lastName, age, gender, country, state, photo);
+                    if (res.credential.user) {//!
+                        return { data: { id: res.user.uid, name: res.user.displayName, photo: res.user.photoURL, email: res.user.email, isEmailVerified: res.user.emailVerified } }
+                    } else if (res.error) {
+                        throw { message: res.error };
+                    }
+                } catch (error) {
+                    return { error: error.message }
+                }
+            }
+        }),
+        emailPasswordLogin: builder.mutation({
             async queryFn({ email, password, remember }) {
                 try {
                     const res = await emailPasswordLogin(email, password, remember);
-                    if (res.user) {
+                    if (res.user) {//!
                         return { data: { id: res.user.uid, name: res.user.displayName, photo: res.user.photoURL, email: res.user.email, isEmailVerified: res.user.emailVerified } }
                     } else if (res.error) {
                         throw { message: res.error };
@@ -34,7 +48,7 @@ const auth = createApi({
 });
 
 
-export const { useLoginMutation, useLogoutMutation } = auth;
+export const { useLogoutMutation, useEmailPasswordLoginMutation, useEmailPasswordSignUpMutation } = auth;
 export const authReducers = auth.reducer;
 export const authMiddleware = auth.middleware;
 export default auth;

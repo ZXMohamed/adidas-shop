@@ -18,6 +18,39 @@
             "about":"About"
         }
     },
+    "signUp":{
+        "title":"Sign Up",
+        "form":{
+            "inputs":{
+                "firstName":"First Name",
+                "lastName":"Last Name",
+                "age":"Age (optional)",
+                "gender":"Gender (optional)",
+                "country":"Country (optional)",
+                "state":"State (optional)",
+                "email":"Email",
+                "password":"Password",
+                "confirmPassword":"Confirm Password",
+                "photo":{
+                    "title":"choose your personal photo (optional)",
+                    "toDo":"click here to peek a photo"
+                }
+            },
+            "buttons":{
+                "submit":{
+                    "title":"Sign Up"
+                }
+            }
+        }
+    },
+    "formNavigateButtons":{
+        "next":{
+            "title":"Next"
+        },
+        "previous":{
+            "title":"Previous"
+        }
+    },
     "home":{
         "login":{
             "title":"login",

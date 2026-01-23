@@ -5,7 +5,7 @@ import { useGetNextCommentsInfiniteQuery } from "../../../state/server/comments"
 import { useSelector } from "react-redux";
 
 
-function Product() {
+function Product() {//! if no id wrong id back
 
     const goto = useNavigate();
     const urlParam = useParams();

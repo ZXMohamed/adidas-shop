@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getPublicDataById } from "../../features/user/action";
+import { getUserPublicDataById } from "../../features/user/actions";
 
 
 const users = createApi({
@@ -10,7 +10,7 @@ const users = createApi({
         getUserById: builder.query({
             async queryFn({ id }) {
                 try {
-                    const res = await getPublicDataById(id);
+                    const res = await getUserPublicDataById(id);
                     if (res.exists()) {
                         return { data: res.val() }
                     } else {

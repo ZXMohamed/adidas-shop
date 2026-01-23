@@ -19,7 +19,6 @@ function App() {
   return (
     <BrowserRouter>
       <PageLayout>        
-        {/* ui.savespage && <Saves title={ ui.savespagetype } type={ ui.savespagetype } /> */} { /*//$use page instead */}
         <Routes>
           <Route path="/" element={ <AuthState/> }>
             <Route index element={ <Home /> } />
@@ -40,26 +39,11 @@ function App() {
             <Route path="about" element={<>about page</>}/>
             <Route path="/" element={ <Outlet /> }> {/*?*/ }
               <Route path="signup" element={<Signup/>}/>
-              {/*<Route path="manage_account/:pagefunction" element={<Manageaccount/>}/>*/}{/*forget pass / verify(in require auth) */}
+              {/*<Route path="manage_account/:pagefunction" element={<Manageaccount/>}/>*/}{/*get pass / verify(in require auth) */}
             </Route>
             <Route path="*" element={<Notfound/>}/> 
           </Route>
-
-
-            {/* <Route path="/" element={<Home/>}/>
-            <Route path="/store" element={<Store/>}/>
-            <Route path="/store/:Productname" element={<View/>}>
-              <Route index element={<ProductDetails/>}/>
-              <Route path="view" element={<ProductDetails/>}/>
-              <Route path="comments" element={<Productcomments/>}/>
-            </Route>
-            <Route path="/signup" element={<Signup/>}/>
-            <Route path="/manage_account/:pagefunction" element={<Manageaccount/>}/>
-            <Route path="/mobile" element={<h1>mobile page</h1>}/>
-            <Route path="/contact" element={<h1>contact page</h1>}/>
-            <Route path="/about" element={<h1>about page</h1>}/>
-            <Route path="*" element={<Notfound/>}/> */}
-          </Routes>
+        </Routes>
         </PageLayout>
     </BrowserRouter>
   );

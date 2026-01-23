@@ -4,8 +4,8 @@ import Loading from '../atoms/loading'
 function Wait() {
   return (
     <section id="wating" className="waiting" >
-      <Loading/>
       please waite ...
+      <Loading/>
     </section >
   )
 }

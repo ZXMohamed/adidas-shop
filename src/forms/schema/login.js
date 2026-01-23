@@ -1,15 +1,15 @@
 import zod from 'zod';
+import { rules } from '../rules';
 
-const passwordPattern = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}/;
 
 export const loginSchema =(t)=> zod.object(
     {
         email: zod
             .string()
-            .email({ message: t(`formMsgs.invalid`).replace("%INPUT%",t(`home.login.form.inputs.email`)) }),
+            .email({ message: t(`formMsgs.invalid`) }),
         password: zod
             .string()
-            .regex(passwordPattern, { message: t(`formMsgs.invalid`).replace("%INPUT%", t(`home.login.form.inputs.password`)) }),
+            .regex(rules.passwordPattern, { message: t(`formMsgs.invalidPassword`) }),
         rememberMe: zod.boolean().optional(),
     }
 )

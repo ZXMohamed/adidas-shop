@@ -5,7 +5,7 @@ import { verifyAccountMessage } from "../../msgs/account";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../services/firebase";
 import { userActions } from "../../state/client/user";
-import Manageaccount from "../pages/manageaccount/manageaccount";
+// import Manageaccount from "../pages/manageaccount/manageaccount";
 import { useTranslation } from "react-i18next";
 
 function AuthState() {
@@ -16,8 +16,8 @@ function AuthState() {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        onAuthStateChanged(auth, (user) => {
-            if (user) {//$render hill
+        const unSubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {//$render hill //$user data follow
                 dispatch(userActions.setData({
                     id: user.uid,
                     name: user.displayName,
@@ -28,13 +28,15 @@ function AuthState() {
             } else {
                 dispatch(userActions.emptyData());
             }
-        })
+        });
+
+        return unSubscribe;
     }, []);
 
     //*prevent show pages unless user email is verified
     if (user.id && !user.isEmailVerified) {
         verifyAccountMessage(t);
-        return (<Manageaccount />); /* //$change name - separate from forget pass*/
+        // return (<Manageaccount />); //$change name - separate from forget pass*/
     } else {
         return (<Outlet />);
     }
