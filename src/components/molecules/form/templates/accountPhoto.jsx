@@ -25,8 +25,8 @@ function AccountPhoto({ show, errors, setFormValue }) {
         <main className="formuserphotoselect" style={ { display: show ? "flex" : "none" } }>
             <label htmlFor="photoselector" className="h-100 w-100 d-flex justify-content-center align-items-center flex-column">
                 <img src={ photo } alt="selector" />
-                <span>{t(`signUp.form.inputs.photo.toDo`)}</span>
-                <span>{t(`signUp.form.inputs.photo.title`)}</span>
+                <span>{t(`form.inputs.photo.toDo`)}</span>
+                <span>{t(`form.inputs.photo.title`)}</span>
             </label>
             <input id="photoselector" type="file" accept="image/*" style={ { display: "none" } } onChange={ selectPhoto } autoComplete="file" />
             {errors?.photo && <span style={{color:"#ff0000"}}><CircleX /> {errors?.photo?.message}</span>}

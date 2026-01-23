@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { emailPasswordLogin, emailPasswordSignUp, logout } from "../../features/Auth/actions";
+import { emailPasswordLogin, emailPasswordSignUp, forgetPassword, logout } from "../../features/Auth/actions";
 
 const auth = createApi({
     reducerPath: "auth",
@@ -10,7 +10,7 @@ const auth = createApi({
             async queryFn({ email, password, firstName, lastName, age, gender, country, state, photo }) {
                 try {
                     const res = await emailPasswordSignUp(email, password, firstName, lastName, age, gender, country, state, photo);
-                    if (res.credential.user) {//!
+                    if (res.credential.user) {//! no profile data
                         return { data: { id: res.user.uid, name: res.user.displayName, photo: res.user.photoURL, email: res.user.email, isEmailVerified: res.user.emailVerified } }
                     } else if (res.error) {
                         throw { message: res.error };
@@ -24,7 +24,7 @@ const auth = createApi({
             async queryFn({ email, password, remember }) {
                 try {
                     const res = await emailPasswordLogin(email, password, remember);
-                    if (res.user) {//!
+                    if (res.user) {//! no profile data
                         return { data: { id: res.user.uid, name: res.user.displayName, photo: res.user.photoURL, email: res.user.email, isEmailVerified: res.user.emailVerified } }
                     } else if (res.error) {
                         throw { message: res.error };
@@ -43,12 +43,26 @@ const auth = createApi({
                     return { error: error.messages }
                 }
             }
-        })
+        }),
+        forgetPassword: builder.mutation({
+            async queryFn({ email }) {
+                try {
+                    const res = await forgetPassword(email);console.log(res);
+                    return { data: {success:true} }
+                    // if (!res) {//!hjhj
+                    // } else if (res.error) {
+                    //     // throw { message: res.error };
+                    // }
+                } catch (error) {
+                    return { error: error.message }
+                }
+            }
+        }),
     })
 });
 
 
-export const { useLogoutMutation, useEmailPasswordLoginMutation, useEmailPasswordSignUpMutation } = auth;
+export const { useLogoutMutation, useEmailPasswordLoginMutation, useEmailPasswordSignUpMutation, useForgetPasswordMutation } = auth;
 export const authReducers = auth.reducer;
 export const authMiddleware = auth.middleware;
 export default auth;

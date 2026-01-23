@@ -9,7 +9,7 @@ import { createUser, uploadUserPhoto } from "../user/actions";
 
 
 
-export const passwordResetEmail = (email) => {
+export const forgetPassword = (email) => {
     if (!email) return null;
     try {
         return sendPasswordResetEmail(auth, email)

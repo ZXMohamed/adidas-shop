@@ -5,8 +5,13 @@
             "loginFailed":"Login failed, Please check email or password."
         },
         "signUp":{
-            "title":"sign Up",
+            "title":"sign up",
             "signUpFailed":"Sign Up failed, Please try again."
+        },
+        "forgetPassword":{
+            "title":"forget password",
+            "sendFailed":"Reset password failed, Please try again.",
+            "sendSuccess":"Reset password link has been sent."
         },
         "account":{
             "title":"account",

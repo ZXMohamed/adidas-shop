@@ -5,11 +5,11 @@ function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, d
 
   const { t } = useTranslation();
 
-  const [showSubmit, setShowSubmit] = useState(false);    
+  const [showSubmit, setShowSubmit] = useState(totalSteps == step ? true : false);    
 
   const nextStep = () => {
       if(step < totalSteps) onNavigate(step + 1);
-      if(step + 1 == totalSteps) setShowSubmit(true);
+      if(step + 1 >= totalSteps) setShowSubmit(true);
   }
 
   const prevStep = () => {
@@ -19,7 +19,7 @@ function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, d
 
   return (
     <section className="controlbuttoncon">
-      { <button className="controlbutton" onClick={ prevStep } disabled={disabled}>{ t(`formNavigateButtons.previous.title`) }</button> }
+      { totalSteps > 1 && <button className="controlbutton" onClick={ prevStep } disabled={disabled}>{ t(`formNavigateButtons.previous.title`) }</button> }
       { !showSubmit && <button className="controlbutton" onClick={ nextStep } disabled={ disabled }>{ t(`formNavigateButtons.next.title`) }</button> }
       { showSubmit && <button type="submit" className="controlbutton" form={ form } disabled={ disabled }>{ submitTitle }</button> }
     </section>
