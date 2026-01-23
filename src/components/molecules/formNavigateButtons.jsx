@@ -5,11 +5,11 @@ function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, d
 
   const { t } = useTranslation();
 
-  const [showSubmit, setShowSubmit] = useState(false);    
+  const [showSubmit, setShowSubmit] = useState(totalSteps == step ? true : false);    
 
   const nextStep = () => {
       if(step < totalSteps) onNavigate(step + 1);
-      if(step + 1 == totalSteps) setShowSubmit(true);
+      if(step + 1 >= totalSteps) setShowSubmit(true);
   }
 
   const prevStep = () => {
