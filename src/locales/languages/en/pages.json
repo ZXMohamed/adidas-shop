@@ -43,6 +43,16 @@
             }
         }
     },
+    "forgetPassword":{
+        "title":"Forgot Password",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"verify"
+                }
+            }
+        }
+    },
     "formNavigateButtons":{
         "next":{
             "title":"Next"

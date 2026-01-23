@@ -5,7 +5,7 @@ import Accountphoto from "../../molecules/form/templates/accountPhoto";
 import Password from "../../molecules/form/templates/password";
 import Personalinfo from "../../molecules/form/templates/personal";
 import { useDispatch } from "react-redux";
-import { SignupEmailPassword } from "../../organisms/SignupEmailPassword";
+import SignupEmailPasswordForm from "../../organisms/signupEmailPassword";
 
 
 
@@ -33,12 +33,12 @@ function Signup() {
                 </>
             }
             side2={
-                <SignupEmailPassword>
+                <SignupEmailPasswordForm>
                     <Personalinfo/> 
                     <Accountinfo/>
                     <Password/>
                     <Accountphoto/>
-                </SignupEmailPassword>
+                </SignupEmailPasswordForm>
             }
         />
     )

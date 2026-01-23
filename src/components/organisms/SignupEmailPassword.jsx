@@ -11,7 +11,7 @@ import { useEmailPasswordSignUpMutation } from "../../state/server/auth";
 import { useNavigate } from "react-router";
 
 
-export const SignupEmailPassword = ({ children }) => {
+const SignupEmailPasswordForm = ({ children }) => {
 
     const { t } = useTranslation();
 
@@ -79,3 +79,5 @@ export const SignupEmailPassword = ({ children }) => {
         </>
     )
 };
+
+export default SignupEmailPasswordForm;

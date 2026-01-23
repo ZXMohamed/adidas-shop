@@ -21,7 +21,7 @@ const Login = () => {
 
     const forgetPassword = () => {
         close();
-        goto("/manage_account/forget_password");
+        goto("/forget_password");
     }
     const signup = () => {
         close();

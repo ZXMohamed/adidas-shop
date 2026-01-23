@@ -10,6 +10,7 @@ import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
 import Loved from "./components/pages/loved/loved";
+import ForgetPassword from "./components/pages/forgetPassword/forgetPassword";
 
 
 function App() {
@@ -37,8 +38,9 @@ function App() {
               <Route path="loved" element={<Loved/>}/>
             </Route>
             <Route path="about" element={<>about page</>}/>
-            <Route path="/" element={ <Outlet /> }> {/*?*/ }
-              <Route path="signup" element={<Signup/>}/>
+            <Route path="forget_password" element = {<ForgetPassword/>}/>
+            <Route path="/" element={ <Outlet /> }> {/*//$if signed*/ }
+              <Route path="signup" element={ <Signup /> } />
               {/*<Route path="manage_account/:pagefunction" element={<Manageaccount/>}/>*/}{/*get pass / verify(in require auth) */}
             </Route>
             <Route path="*" element={<Notfound/>}/> 

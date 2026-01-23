@@ -42,6 +42,16 @@
                 }
             }
         }
+   }, 
+    "forgetPassword":{
+        "title":"نسيت كلمة المرور",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"إرسال رابط إعادة تعيين كلمة المرور"
+                }
+            }
+        }
     },
     "formNavigateButtons":{
         "next":{
