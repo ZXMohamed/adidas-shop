@@ -7,6 +7,7 @@ import { auth } from "../../services/firebase";
 import { userActions } from "../../state/client/user";
 // import Manageaccount from "../pages/manageaccount/manageaccount";
 import { useTranslation } from "react-i18next";
+import VerifyEmail from "../pages/verifyEmail/verifyEmail";
 
 function AuthState() {
 
@@ -36,7 +37,7 @@ function AuthState() {
     //*prevent show pages unless user email is verified
     if (user.id && !user.isEmailVerified) {
         verifyAccountMessage(t);
-        // return (<Manageaccount />); //$change name - separate from forget pass*/
+        return (<VerifyEmail />);
     } else {
         return (<Outlet />);
     }

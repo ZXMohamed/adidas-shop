@@ -11,6 +11,7 @@ import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
 import Loved from "./components/pages/loved/loved";
 import ForgetPassword from "./components/pages/forgetPassword/forgetPassword";
+import VerifyEmail from "./components/pages/verifyEmail/verifyEmail";
 
 
 function App() {
@@ -19,7 +20,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <PageLayout>        
+      <PageLayout>
         <Routes>
           <Route path="/" element={ <AuthState/> }>
             <Route index element={ <Home /> } />
@@ -38,10 +39,9 @@ function App() {
               <Route path="loved" element={<Loved/>}/>
             </Route>
             <Route path="about" element={<>about page</>}/>
-            <Route path="forget_password" element = {<ForgetPassword/>}/>
-            <Route path="/" element={ <Outlet /> }> {/*//$if signed*/ }
+            <Route path="/" element={ <Outlet /> }> {/*//$if not signed*/ }
               <Route path="signup" element={ <Signup /> } />
-              {/*<Route path="manage_account/:pagefunction" element={<Manageaccount/>}/>*/}{/*get pass / verify(in require auth) */}
+              <Route path="forget_password" element = {<ForgetPassword/>}/>
             </Route>
             <Route path="*" element={<Notfound/>}/> 
           </Route>

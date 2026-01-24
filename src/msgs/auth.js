@@ -8,3 +8,7 @@ export const signUpFailedMessage = (t) => swal(t(`alerts.signUp.title`), t(`aler
 export const forgetPasswordFormDirtyInputMessage = (t, errorMessages) => swal(t(`alerts.forgetPassword.title`), errorMessages, "error", { button: "Close", dangerMode: true });
 export const forgetPasswordSuccessMessage = (t) => swal(t(`alerts.forgetPassword.title`), t(`alerts.forgetPassword.sendSuccess`), "success", { button: "Close" });
 export const forgetPasswordFailedMessage = (t) => swal(t(`alerts.forgetPassword.title`), t(`alerts.forgetPassword.sendFailed`), "error", { button: "Close", dangerMode: true });
+
+export const verifyEmailFormDirtyInputMessage = (t, errorMessages) => swal(t(`alerts.verifyEmail.title`), errorMessages, "error", { button: "Close", dangerMode: true });
+export const verifyEmailSuccessMessage = (t) => swal(t(`alerts.verifyEmail.title`), t(`alerts.verifyEmail.sendSuccess`), "success", { button: "Close" });
+export const verifyEmailFailedMessage = (t) => swal(t(`alerts.verifyEmail.title`), t(`alerts.verifyEmail.sendFailed`), "error", { button: "Close", dangerMode: true });

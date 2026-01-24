@@ -18,7 +18,7 @@ export const forgetPassword = (email) => {
     }
 }
 
-export const emailVerification = () => {
+export const verifyEmail = () => {
     try {
         return sendEmailVerification(auth.currentUser);
     }catch (error) {

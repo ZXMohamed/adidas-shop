@@ -36,6 +36,16 @@
             }
         }
     },
+    "verifyEmail":{
+        "title":"Verify Email",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"Send Verify Email Link"
+                }
+            }
+        }
+    },
     "form":{
         "inputs":{
             "firstName":"First Name",
