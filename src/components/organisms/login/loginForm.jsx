@@ -1,13 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { uiActions } from '../../../state/client/ui';
 import { loginSchema } from '../../../forms/schema/login';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Button, Spinner } from 'reactstrap';
 import { loginFailedMessage } from '../../../msgs/auth';
 import { useLoginMutation } from '../../../state/server/auth';
+import Button from '../../atoms/buttons/button';
+import Input from '../../atoms/inputs/input';
+import PasswordInput from '../../atoms/inputs/passwordInput';
+import Spinner from '../../atoms/spinner';
 
 function LoginForm() {
 
@@ -25,8 +28,6 @@ function LoginForm() {
         }
     });
 
-    const [showPassword, setShowPassword] = useState(true);
-
     const ui = useSelector(store => store.ui);
 
     const dispatch = useDispatch();
@@ -43,7 +44,6 @@ function LoginForm() {
     
     useEffect(() => {
         if (isSuccess) {
-            reset();
             dispatch(uiActions.showLoginForm({ value: false }));
         }
         else if (isError) {
@@ -56,23 +56,20 @@ function LoginForm() {
     }
     
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <input type="email" className="loginemail" placeholder={t(`home.login.form.inputs.email`)} autoComplete="email" { ...register('email') } disabled={ isSubmitting } />
-            {errors.email && <p className="text-danger mb-2">{ errors.email.message }</p>}
-            <section className="loginshowpass">{/*//$set as acomponent */ }
-                <i onClick={ () => { setShowPassword(!showPassword) } }>{ showPassword ? <>&#xf070;</> : <>&#xf06e;</> }</i>
-                <input type={ showPassword ? "password" : "text" } className="loginpassword" placeholder={t(`home.login.form.inputs.password`)} {...register('password')} disabled={isSubmitting}/>
-            </section>
-            {errors.password && <p className="text-danger mb-2">{ errors.password.message }</p>}
-            <section className="loginbuttoncon justify-content-between">
-                <label htmlFor="rememberme" className="text-white" style={ { fontSize: "16px" } }>
-                <input type="checkbox" className="me-2" id="rememberme" {...register('rememberMe')} disabled={isSubmitting} />
+        <form onSubmit={ handleSubmit(onSubmit) }>
+            <Input type="email" placeholder={t(`home.login.form.inputs.email`)} autoComplete="email" { ...register('email') } disabled={ isSubmitting } />
+            {errors.email && <p className="text-error mb-2">{ errors.email.message }</p>}
+            <PasswordInput placeholder={t(`home.login.form.inputs.password`)} {...register('password')} disabled={isSubmitting}/>
+            {errors.password && <p className="text-error mb-2">{ errors.password.message }</p>}
+            <section className="w-full h-[65px] flex justify-between items-center mb-[5%]">
+                <label htmlFor="rememberMe" className="text-white" style={ { fontSize: "16px" } }>
+                <input type="checkbox" className="me-2" id="rememberMe" {...register('rememberMe')} disabled={isSubmitting} />
                     {t(`home.login.form.inputs.rememberMe`)}
                 </label>
-                <Button className="loginbutton" type='submit' disabled={ isSubmitting || isLoading } color='light'>
+                <Button type='submit' disabled={ isSubmitting || isLoading }>
                     {
                         (isSubmitting || isLoading) ?
-                            <Spinner size={"sm"} color="secondary">Loading...</Spinner>
+                            <Spinner color="text-primary"/>
                             :
                             t(`home.login.form.submit.title`)
                     }

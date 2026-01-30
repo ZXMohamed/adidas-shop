@@ -6,9 +6,11 @@ import { convertCurrency } from "../../features/currency/actions";
 import ProductLoveButton from "../atoms/buttons/productLoveButton";
 import ProductCartButton from "../atoms/buttons/productCartButton";
 import CurrencyIcon from "../atoms/currencyIcon";
+import Rate from "../atoms/rate";
+import { Boxes, Heart } from "lucide-react";
 
 
-function Product({ id, data, applyfilter = false, onClick }) {
+function Product({ id, data, onClick }) {
 
     if (!id || !data) return <></>;
 
@@ -20,34 +22,6 @@ function Product({ id, data, applyfilter = false, onClick }) {
     const filter = useSelector(state => state.filter);
 
     const handle = useDispatch();
-    
-    const checkfilter=()=>{ 
-        if (applyfilter) {
-            if (!filter.gender[data["category"]]) {
-                return false;
-            }
-            if (filter.size.allsize) { 
-
-            }
-            else if(!Object.values(data["size"]).includes(parseInt(filter.size.value))) { 
-                return false;
-            }
-            if (!(data["price"] >= filter.price.min && data["price"] <= filter.price.max)) { 
-                return false;
-            }
-
-            let colorval = false;
-            for (const color of Object.values(data["color"])) { 
-                colorval = colorval || filter.colors[color];
-            }
-            if (!colorval) { 
-                return false;
-            }
-            return true;
-        } else { 
-            return true;
-        }
-    }//$improve logic
     
     
     const selectProduct = (e) => {
@@ -61,24 +35,34 @@ function Product({ id, data, applyfilter = false, onClick }) {
     }
     
     return (
-        <article onClick={ () => { (data !== true && data["stock"] >= 1) && selectProduct() } } className={ "productbox " + (data["stock"] < 1 || !checkfilter() || data === true ? "inactive":"")} >
-            <img width="100%" alt="" src={ data["photos"][0] } />
-            { data !== true ? <h5 className="ratebox">{ parseFloat(rateCalculator(data["sum-rate"], data["n-rate"])) }</h5> : <></>}
-            <section className="lovecartcon">
-                { data["stock"] >= 1 ?
-                    <>
-                        <ProductLoveButton id={ id } user={ user.id } />
-                        <ProductCartButton id={ id } user={ user.id } />
-                    </>
-                        :
-                    <>
-                    </>
-                }
+        <article onClick={() => { data !== true && data.stock >= 1 && selectProduct(); }} className={`relative w-full h-full flex flex-col justify-center items-center overflow-hidden cursor-pointer group ${ data.stock < 1 ? "contrast-50 opacity-70" : "" } `} >
+            <img src={data.photos[0]} alt="" className="w-full" />
+            <section className="absolute top-[5%] right-3 md:right-[-55px] w-[50px] h-[130px] gap-y-2 sm:gap-y-5 flex flex-col animateMid md:group-hover:right-[5%] " >
+                {data.stock >= 1 && (
+                <>
+                    <ProductLoveButton id={id} user={user.id} />
+                    <ProductCartButton id={id} user={user.id} />
+                </>
+                )}
             </section>
-            <section className="namepricecon">
-                <h4 className="namebox">{ data["name"] ? data["name"] : "Not Found"}</h4>
-                <h5 className="pricebox"><bdi>{ data["price"] ? <>{ convertCurrency(rates[selectedCurrency], data["price"]) } <CurrencyIcon currency={selectedCurrency}/></> : "!" }</bdi></h5>{ /** //$ if currency == selected then no convert */}
+            <section className=" w-full flex justify-between items-center bg-accent py-3 px-2 max-[380px]:px-8 sm:px-10" >
+            <section className="flex flex-col justify-center items-start">
+                    <h4 className="w-full max-[380px]:text-[20px] sm:text-[16px] lg:text-[20px] 2xl:text-[24px] font-regular text-primary-text capitalize" >{data.name || "Not Found"}</h4>
+                    <Rate rate={rateCalculator(data["sum-rate"], data["n-rate"])} />
+                    <h5 className="w-full text-price text-[14px] sm:text-[16px] md:text-[18px] 2xl:text-[20px]" >
+                        <bdi>{data.price? (<>{convertCurrency(rates[selectedCurrency], data.price)}{" "}<CurrencyIcon currency={selectedCurrency} /></>) : "!"}</bdi>
+                    </h5>
             </section>
+            <section className="flex gap-2 flex-col items-end ">
+                    <div className="text-loved flex max-sm:text-[14px]"><Heart className="max-sm:size-[20px]"/> { data.loved}</div>
+                    <div className="text-stock flex max-sm:text-[14px]"><Boxes className="max-sm:size-[20px]"/> { data.stock }</div>
+            </section>
+            </section>
+            { data.stock < 1 &&
+                <div className="flex justify-center items-center flex-col text-black pointer-events-none absolute inset-0 z-[100] " >
+                    <Boxes size={ "140px" } />
+                    <span className="text-[36px]">Out of stock</span>
+                </div> }
         </article>
     )
     

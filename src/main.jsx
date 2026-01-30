@@ -8,21 +8,18 @@ import store from './state/store';
 
 import './locales/i18n.js';
 
-import 'bootstrap/dist/css/bootstrap.min.css';
+import './styles/style.css';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
+import "swiper/css/autoplay";
 
-import "./styles/screens.css"
-import "./styles/index.css"
-import "./styles/store.css"
-import "./styles/view.css"
-import "./styles/signup.css"
-import "./styles/saves.css"
-import "./styles/range.css"
+import { applyTheme } from './theme/theme.js';
+
+applyTheme();
 
 createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
+  <Provider store={ store }>
     <App />
-  </Provider>,
+  </Provider>
 )

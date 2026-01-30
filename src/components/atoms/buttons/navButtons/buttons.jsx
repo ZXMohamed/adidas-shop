@@ -1,16 +1,11 @@
 import { Link } from "react-router";
-import { Ntheme } from "../../../../theme/theme";
 import { Heart, MessageCircleMore, Palette, ShoppingCart, Store } from "lucide-react";
+import { toggleTheme } from "../../../../theme/theme";
 
 export const buttons = {
-    mode: <div key="0" onClick={ () => Ntheme.next() }><Palette size={25} strokeWidth={2} /></div>,
-    love: <div key="1" ><Heart size={ 25 } strokeWidth={ 2 } /></div>,//$useNav
-    cart: <div key="2" ><ShoppingCart size={25} strokeWidth={2} /></div>,//$useNav
-    chat: <div key="3" ><MessageCircleMore size={25} strokeWidth={2} /></div>,//$useNav
-    store: <div key="4" ><Link to={ "/store" }><Store size={25} strokeWidth={2} /></Link></div>
-}
-
-export const buttonsStyle = {
-    small: "floatbuttons-small",
-    big: "floatbuttons-big"
+    mode: <div key="0" onClick={ () => toggleTheme() } className="navButton" ><Palette size={25} strokeWidth={2} /></div>,
+    love: <Link key="1" to={ "/loved" } className="navButton" ><Heart size={ 25 } strokeWidth={ 2 } /></Link>,
+    cart: <Link key="2" to={ "/cart" } className="navButton" ><ShoppingCart size={25} strokeWidth={2} /></Link>,
+    chat: <div key="3" className="navButton" ><MessageCircleMore size={25} strokeWidth={2} /></div>,
+    store: <Link key="4" to={ "/store" } className="navButton" ><Store size={25} strokeWidth={2} /></Link>
 }

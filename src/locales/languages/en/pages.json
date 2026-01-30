@@ -20,6 +20,12 @@
     },
     "home":{
         "login":{
+            "store":{
+                "title":"Online Store"
+            },
+            "newProduct":{
+                "title":"new model has been realized"
+            },
             "title":"login",
             "form":{
                 "inputs":{

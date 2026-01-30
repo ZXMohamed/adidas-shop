@@ -1,9 +1,9 @@
 import { memo, useEffect} from "react";
 import { Heart } from "lucide-react";
 import { useLazyIsLovedQuery, useLoveMutation, useRemoveLoveMutation } from "../../../state/server/loved";
-import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
+import Spinner from "../spinner";
 
 
 const ProductLoveButton = memo(({ id, user }) => {
@@ -36,10 +36,10 @@ const ProductLoveButton = memo(({ id, user }) => {
     }
     
     return (
-        <button onClick={ toggleLove } className={ "lovebox " + (loveStatus && "loved") }>
+        <button onClick={ toggleLove } className={ "bg-primary-opacity hover:text-loved rounded-2xl w-full h-[50px] flex items-center justify-center p-2 shadow-[5px_5px_10px_rgba(0,0,0,0.24)] animateFast cursor-pointer " + (loveStatus? "text-loved" : "text-primary-text") }>
             {
                 wait || loving || removingLove ?
-                    <Spinner color="danger" size="sm">Loading...</Spinner>
+                    <Spinner color="loved"/>
                     :
                     <Heart size={ 25 } strokeWidth={ 3 } />
             }

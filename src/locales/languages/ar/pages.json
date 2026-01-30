@@ -20,6 +20,12 @@
     },
     "home":{
         "login":{
+            "store":{
+                "title":"متجر اديدس"
+            },
+            "newProduct":{
+                "title":"تم إصدار الموديل الجديد"
+            },
             "title":"تسجيل الدخول",
             "form":{
                 "inputs":{

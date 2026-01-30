@@ -1,12 +1,12 @@
-* {
-    box-sizing: border-box;
-}
+/* * {
+    
+} */
 html {
-    background-color: var(--dark);
-    height: 100%;
+    /* background-color: var(--dark); */
+    /* height: 100%; */
 }
 body {
-    height: 100%;
+    /* height: 100%;
     overflow-x: hidden;
     width: 1920px;
     margin: auto;
@@ -14,19 +14,9 @@ body {
     scroll-behavior: smooth;
     position: relative;
     top: 0px;
-    overflow-y: scroll;
+    overflow-y: scroll; */
 }
-body::-webkit-scrollbar,
-.product::-webkit-scrollbar,
-.ourpartners::-webkit-scrollbar,
-.pool::-webkit-scrollbar,
-.msgpool::-webkit-scrollbar,
-.products::-webkit-scrollbar,
-.savesproducts::-webkit-scrollbar,
-.filtermenu::-webkit-scrollbar,
-.abouttxt::-webkit-scrollbar,
-.scrollstyle::-webkit-scrollbar,
-select::-webkit-scrollbar {
+/* *::-webkit-scrollbar{
     background-color: var(--scrollbar);
     border-radius: 0vw;
     width: 0.7vw;
@@ -40,58 +30,23 @@ select::-webkit-scrollbar {
     background-color: var(--scrollbar);
     width: 0.5vw;
 }
-body::-webkit-scrollbar-corner,
-.product::-webkit-scrollbar-corner,
-.ourpartners::-webkit-scrollbar-corner,
-.msgpool::-webkit-scrollbar-corner,
-.msgspool::-webkit-scrollbar-corner,
-.pool::-webkit-scrollbar-corner,
-.loginform::-webkit-scrollbar-corner,
-.productdiscription::-webkit-scrollbar-corner,
-.products::-webkit-scrollbar-corner,
-.savesproducts::-webkit-scrollbar-corner,
-.filtermenu::-webkit-scrollbar-corner,
-.abouttxt::-webkit-scrollbar-corner,
-.scrollstyle::-webkit-scrollbar-corner,
-select::-webkit-scrollbar-corner {
+*::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
     background-color: transparent;
 }
-body::-webkit-scrollbar-thumb,
-.product::-webkit-scrollbar-thumb,
-.ourpartners::-webkit-scrollbar-thumb,
-.msgpool::-webkit-scrollbar-thumb,
-.msgspool::-webkit-scrollbar-thumb,
-.loginform::-webkit-scrollbar-thumb,
-.pool::-webkit-scrollbar-thumb,
-.productdiscription::-webkit-scrollbar-thumb,
-.products::-webkit-scrollbar-thumb,
-.savesproducts::-webkit-scrollbar-thumb,
-.filtermenu::-webkit-scrollbar-thumb,
-.abouttxt::-webkit-scrollbar-thumb,
-.scrollstyle::-webkit-scrollbar-thumb,
-select::-webkit-scrollbar-thumb {
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
     background-color: var(--mid);
     border-radius: 0vw;
 }
-body::-webkit-scrollbar-thumb:hover,
-.product::-webkit-scrollbar-thumb:hover,
-.ourpartners::-webkit-scrollbar-thumb:hover,
-.msgpool::-webkit-scrollbar-thumb:hover,
-.msgspool::-webkit-scrollbar-thumb:hover,
-.loginform::-webkit-scrollbar-thumb:hover,
-.pool::-webkit-scrollbar-thumb:hover,
-.products::-webkit-scrollbar-thumb:hover,
-.savesproducts::-webkit-scrollbar-thumb:hover,
-.filtermenu::-webkit-scrollbar-thumb:hover,
-.abouttxt::-webkit-scrollbar-thumb:hover,
-.scrollstyle::-webkit-scrollbar-thumb:hover,
-select::-webkit-scrollbar-thumb:hover {
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
     border-radius: 1vw;
 }
 .productdiscription::-webkit-scrollbar-thumb:hover {
     border-radius: 1vw;
-}
-@font-face {
+} */
+/* @font-face {
     font-family: "logofont";
     src: url("../assets/font/brandishregular.ttf");
 }
@@ -106,8 +61,8 @@ select::-webkit-scrollbar-thumb:hover {
 @font-face {
     font-family: "numbers";
     src: url("../assets/font/blosterbold/Bolstbo_.ttf");
-}
-a:link,
+} */
+/* a:link,
 a:visited {
     color: var(--navlink);
     text-decoration: unset
@@ -117,17 +72,17 @@ a:active {
     color: var(--navlink);
     text-decoration: unset;
     font-weight: 900;
-}
-a.active{
+} */
+/* a.active{
     font-size: 20px;
     font-weight: 900;
-}
-.row
+} */
+/* .row
 {
     margin-left:0px !important;
     margin-right:0px !important;
-}
-.swiper
+} */
+/* .swiper
 {
     height: unset;
     width: 70%;
@@ -167,8 +122,8 @@ a.active{
     color: var(--title);
     justify-content: center;
     align-items: center;
-}
-.floatbuttons-big
+} */
+/* .floatbuttons-big
 {
     width: 400px;
     height: 60px;
@@ -193,8 +148,8 @@ a.active{
     display: inline-flex;
     font-size: 20px;
     box-shadow: 5px 5px 10px #343c4649 , inset 5px 5px 10px #343f50;
-}
-.navbar {
+} */
+/* .navbar {
     z-index: 100;
     font-family: "symbols";
     margin: auto;
@@ -244,8 +199,8 @@ a.active{
 }
 .nav-item-mode {
     min-width: 50px;
-}
-.navmode {
+} */
+/* .navmode {
     border-radius: 50%;
     width: 30px;
     height: 30px;
@@ -256,7 +211,7 @@ a.active{
     justify-content: center;
     align-items: center;
     color: var(--navlink);
-}
+} */
 .menusearchsec,
 .searchsec {
     display: flex;
@@ -601,9 +556,7 @@ a.active{
 }
 
 @media (max-width: 1920px) {
-    body,
-    .navbar,
-    .footersec {
+    body {
         width: 100%;
     }
 }
