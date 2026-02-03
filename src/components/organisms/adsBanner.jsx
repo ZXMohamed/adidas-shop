@@ -4,7 +4,7 @@ import Loading from "../atoms/loading";
 import { useGetAdsQuery } from "../../state/server/ads";
 
 
-const AddsBanner = ()=> {
+const AdsBanner = ()=> {
 
     const { data, isSuccess, isError, isLoading } = useGetAdsQuery();
     
@@ -25,4 +25,4 @@ const AddsBanner = ()=> {
     )
 }
 
-export default AddsBanner;
+export default AdsBanner;
