@@ -1,10 +1,10 @@
 import { memo, useEffect} from "react";
 import { Heart } from "lucide-react";
 import { useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation } from "../../../state/server/product";
-import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
 import { useOutletContext } from "react-router";
+import Spinner from "../spinner";
 
 
 const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
@@ -49,10 +49,10 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
         <>        
             {
                 size === "sm" &&
-                    <button onClick={ toggleLove } className={ "lovebox " + (loveStatus && "loved") } >
+                    <button onClick={ toggleLove } className={ "bg-primary-opacity hover:text-loved rounded-2xl w-full h-[50px] flex items-center justify-center p-2 shadow-[5px_5px_10px_rgba(0,0,0,0.24)] animateFast cursor-pointer " + (loveStatus? "text-loved" : "text-primary-text") } >
                         {
                             wait || loving || removingLove ?
-                                <Spinner color="danger" size="sm">Loading...</Spinner>
+                                <Spinner color="loved"/>
                                 :
                                 <Heart size={ 25 } strokeWidth={ 3 } />
                         }
@@ -61,10 +61,10 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
             }
             {
                 size === "lg" &&
-                    <button onClick={ toggleLove } className={ "sidebutton love " + (loveStatus && "loved") }>
+                    <button onClick={ toggleLove } className={ "outline-none border-none overflow-hidden bg-secondary rounded-[24px] w-[60px] p-[12.453px] mb-[12.453px] flex justify-center items-center text-primary-text shadow-[5px_5px_10px_#292e36d8, inset_5px_5px_10px_#99afcc75] cursor-pointer hover:text-loved " + (loveStatus? "text-loved" : "text-primary-text") }>
                         {
                             wait || loving || removingLove ?
-                                <Spinner color="danger" size="sm">Loading...</Spinner>
+                                <Spinner color="loved"/>
                                 :
                                 <Heart size={ 28 } strokeWidth={ 2 } />
                         }

@@ -1,4 +1,4 @@
-import { buttons, buttonsStyle} from "../atoms/buttons/navButtons/buttons";
+import { buttons} from "../atoms/buttons/navButtons/buttons";
 import NavButtons from "../atoms/buttons/navButtons/navButtons";
 import Product from "../molecules/product";
 import Loading from "../atoms/loading";
@@ -33,7 +33,7 @@ const LastProducts = () => {
                         <h2 className="productheader">{ t(`home.store.title`) }</h2>
                         <h3 className="productsubtxt">{ t(`home.store.subtitle`) }</h3>
                     </aside>
-                    <NavButtons appearance={ buttonsStyle.big } buttons={ [buttons.store, buttons.love, buttons.cart] } />
+                    {/* <NavButtons appearance={ buttonsStyle.big } buttons={ [buttons.store, buttons.love, buttons.cart] } /> */}
                 </section>
                 <section className="indexlastproducts w-100">
                     { isLoading && <Loading /> }

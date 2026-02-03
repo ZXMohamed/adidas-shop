@@ -81,20 +81,26 @@
     "store":{
         "filter":{
             "gender":{
-                "men":"men",
-                "women":"women"
+                "men":"Men",
+                "women":"Women"
             },
             "size":{
-                "title":"size (EU):"
+                "title":"Size (EU):"
             },
             "price":{
-                "title":"price : "
+                "title":"Price : "
             },
             "color":{
-                "title":"color : "
+                "title":"Color : "
             },
             "reset":{
-                "title":"reset"
+                "title":"Reset"
+            }
+        },
+        "pagination":{
+            "buttons":{
+                "next":"Next",
+                "end":"end"
             }
         }
     },

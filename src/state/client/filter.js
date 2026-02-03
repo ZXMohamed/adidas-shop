@@ -4,7 +4,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const filter = createSlice({
     name: "filter",
     initialState: {
-        gender: { men: true, women: true },
+        category: { men: true, women: true },
         size: { value: 30, allSize: true },
         price: { min: 0, max: 500 },
         colors: {
@@ -21,8 +21,8 @@ const filter = createSlice({
         }
     },
     reducers: {
-        SetGender: (state, action) => {
-            state.gender = action.payload;
+        SetCategory: (state, action) => {
+            state.category = action.payload;
         },
         SetSize: (state, action) => {
             state.size = action.payload;
@@ -36,7 +36,7 @@ const filter = createSlice({
             state.colors = { ...state.colors };
         },
         ResetFilter: () => ({
-            gender: { men: true, women: true },
+            category: { men: true, women: true },
             size: { value: 30, allSize: true },
             price: { min: 0, max: 500 },
             colors: {

@@ -96,6 +96,12 @@
             "reset":{
                 "title":"إعادة"
             }
+        },
+        "pagination":{
+            "buttons":{
+                "next":"التالي",
+                "end":"نهاية"
+            }
         }
     },
     "product":{

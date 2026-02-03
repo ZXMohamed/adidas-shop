@@ -1,0 +1,5 @@
+{
+    "size":{"min":16,"max":55,"default":30},
+    "price":{"min":0,"max":500},
+    "colors":["red","white","blue","green","violet","black","yellow","blueViolet","brown","orangered"]
+}

@@ -27,7 +27,7 @@ import auth, { authMiddleware, authReducers } from "./server/auth";
 import comments, { commentsMiddleware, commentsReducers } from "./server/comments";
 // import rate, { rateMiddleware, rateReducers } from "./server/rate";
 import users, { usersMiddleware, usersReducers } from "./server/user";
-import selectedPage, { selectedPageReducers } from "./client/selectedPage";
+import storePagination, { storePaginationReducers } from "./client/pagination";
 
 
 // const uistate = {
@@ -302,7 +302,7 @@ export default configureStore({
         [ui.name]: uiReducers,
         [selectedProduct.name]: selectedProductReducers,
         [user.name]: userReducers,
-        [selectedPage.name]: selectedPageReducers,
+        [storePagination.name]: storePaginationReducers,
         [filter.name]: filterReducers,
         [saves.name]: savesReducers,
         [currency.name]: currencyReducers,

@@ -31,6 +31,8 @@ function AuthState() {
         })
     }, []);
 
+    //$user currency by country
+
     //*prevent show pages unless user email is verified
     if (user.id && !user.isEmailVerified) {
         verifyAccountMessage(t);

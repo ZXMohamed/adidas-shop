@@ -1,5 +1,5 @@
 import { db } from "../../services/firebase";
-import { endAt, get, increment, orderByChild, ref, remove, startAt, update, query, orderByKey, limitToLast, equalTo } from "firebase/database";
+import { endAt, get, increment, orderByChild, ref, remove, startAt, update, query, orderByKey, limitToLast, equalTo, endBefore } from "firebase/database";
 import paths from "../../data/dbPaths.json";
 
 
@@ -23,7 +23,7 @@ export const getNextProducts = async (count, position) => {
     if (!position) {
         dataQuery = query(ref(db, paths.products), orderByKey(), limitToLast(count));
     } else {
-        dataQuery = query(ref(db, paths.products), orderByKey(), endAt(position), limitToLast(count));
+        dataQuery = query(ref(db, paths.products), orderByKey(), endBefore(position), limitToLast(count));
     }
     return await get(dataQuery);
 }
