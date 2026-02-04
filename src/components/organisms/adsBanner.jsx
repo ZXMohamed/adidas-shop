@@ -9,7 +9,7 @@ const AdsBanner = ()=> {
     const { data, isSuccess, isError, isLoading } = useGetAdsQuery();
     
     return (
-        <section className="bg-white mx-auto w-full h-[30vw] max-h-[600px] overflow-hidden flex justify-center items-start">
+        <section className="bg-white mx-auto w-full h-[30vw] max-h-[600px] overflow-hidden flex justify-center items-center">
             {(isSuccess && data?.banners?.length > 0) &&
                 <Swiper navigation={ true } loop={ data.banners.length >= 2 } autoplay={ data.banners.length >= 2 && { delay: 5000, disableOnInteraction: false } } cssMode={ true } keyboard={ true } modules={ [Navigation, Keyboard, Autoplay] } className="mySwiper h-full w-full">
                     {data.banners.map((url,inx) => 
@@ -19,7 +19,7 @@ const AdsBanner = ()=> {
                     )}
                 </Swiper> }
             { (isSuccess && !data) && <>empty</> }
-            {isLoading && <Loading className={"mt-10"} />}
+            {isLoading && <Loading className={"mt-5"} />}
             {isError && <>error</>}
         </section>
     )

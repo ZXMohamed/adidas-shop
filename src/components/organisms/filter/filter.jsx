@@ -37,7 +37,7 @@ function Filter() {
                     <SizeFilter init={ filter.size.value } min={ filterOptions.size.min } max={ filterOptions.size.max } />
                     <PriceFilter from={ filter.price.min } to={ filter.price.max } min={ filterOptions.price.min } max={ convertCurrency(rates[selected], filterOptions.price.max) } currencyIcon={ <CurrencyIcon currency={ selected } /> } />
                     <ColorFilter colors={ filter.colors  } />
-                    <section className="resetfilter">
+                    <section>
                         <Button className={"w-[100%] text-[14px] sm:text-[16px] lg:text-[20px]"} onClick={ () => { dispatch(filterActions.ResetFilter()) } } >{ t(`store.filter.reset.title`) }</Button>
                     </section>
                     <section className="flex justify-center w-full">

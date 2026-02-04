@@ -1,4 +1,4 @@
-import { BrowserRouter, Outlet, Route, Routes } from "react-router";
+import { BrowserRouter, Link, Route, Routes } from "react-router";
 import Notfound from "./components/pages/notfound/notfound";
 import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
@@ -41,7 +41,7 @@ function App() {
           </Route>
 
           </Routes>
-        </PageLayout>
+      </PageLayout>
     </BrowserRouter>
   );
 }
