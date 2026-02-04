@@ -1,38 +1,28 @@
-import { memo } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { Swiper,SwiperSlide } from "swiper/react";
 import { Autoplay, Keyboard, Navigation } from "swiper/modules";
 import Loading from "../atoms/loading";
-import { uiActions } from "../../state/client/ui";
 import { useGetAdsQuery } from "../../state/server/ads";
 
 
-const AdsBanner = memo(()=> {
+const AdsBanner = ()=> {
 
-    const { isSuccess, isLoading, isError, data } = useGetAdsQuery();
-
-    const ui = useSelector(state => state.ui);
-    const dispatch = useDispatch();
-
-    const togglemenu = () => { 
-        dispatch(uiActions.ToggleFilterMenu({ value: !ui.filtermenu }));
-    }
-
+    const { data, isSuccess, isError, isLoading } = useGetAdsQuery();
+    
     return (
-        <section className="storeheadersec">
-            <button className="btn menubtn" onClick={togglemenu}>&#xf0c9;</button>
-            { isSuccess && <Swiper navigation={ true } loop={ data?.banners.length > 1 ? true : false } autoplay={ data?.banners.length > 1 ? { delay: 5000, disableOnInteraction: false } : {} } cssMode={ true } keyboard={ true } modules={ [Navigation, Keyboard, Autoplay] } className="mySwiper h-100 w-100">
-                    { data?.banners.map((url, inx) =>
+        <section className="bg-white mx-auto w-full h-[30vw] max-h-[600px] overflow-hidden flex justify-center items-start">
+            {(isSuccess && data?.banners?.length > 0) &&
+                <Swiper navigation={ true } loop={ data.banners.length >= 2 } autoplay={ data.banners.length >= 2 && { delay: 5000, disableOnInteraction: false } } cssMode={ true } keyboard={ true } modules={ [Navigation, Keyboard, Autoplay] } className="mySwiper h-full w-full">
+                    {data.banners.map((url,inx) => 
                         <SwiperSlide key={ inx }>
-                            <img src={ url } alt={ "ads" } className="w-100" />
+                            <img src={ url } alt={ "adidas ads" } className="w-full" />
                         </SwiperSlide>
                     )}
-                </Swiper>}
-            {(isSuccess && !(data?.banners)) && <>empty</>}
-            { isLoading && <Loading /> }
+                </Swiper> }
+            { (isSuccess && !data) && <>empty</> }
+            {isLoading && <Loading className={"mt-10"} />}
             {isError && <>error</>}
         </section>
     )
-})
+}
 
 export default AdsBanner;

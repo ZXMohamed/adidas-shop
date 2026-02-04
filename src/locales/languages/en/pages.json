@@ -81,8 +81,8 @@
     "store":{
         "filter":{
             "gender":{
-                "men":"men",
-                "women":"women"
+                "men":"Men",
+                "women":"Women"
             },
             "size":{
                 "title":"size (EU):"
@@ -122,8 +122,9 @@
         }
     },
     "loved":{
+        "title":"Wish List",
         "buttons":{
-            "loadMore":"Load More"
+            "end":"end"
         }
     },
     "footer":{

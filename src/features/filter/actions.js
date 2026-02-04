@@ -1,26 +1,16 @@
-export const checkFilter = (filter, data) => {
+export const checkFilter = (filter, { category, size, price, colors }) => {
 
-    if (!filter.gender[data["category"]]) {
-        return false;
-    }
-    if (filter.size.allsize) {
-
-    }
-    else if (!Object.values(data["size"]).includes(parseInt(filter.size.value))) {
-        return false;
-    }
-    if (!(data["price"] >= filter.price.min && data["price"] <= filter.price.max)) {
-        return false;
+    if (checkCategory(filter, category) && checkSize(filter, size) && checkPrice(filter, price) && checkColor(filter, colors)) {
+        return true;
     }
 
-    let colorval = false;
-    for (const color of Object.values(data["color"])) {
-        colorval = colorval || filter.colors[color];
-    }
-    if (!colorval) {
-        return false;
-    }
+    return false;
+}
 
-    return true;
+const checkCategory = (filter, category) => Object.hasOwn(filter.category, category) && filter.category[category];
 
-}//$improve logic
+const checkSize = (filter, size) => filter.size.allSize || size.includes(parseInt(filter.size.value));
+
+const checkPrice = (filter, price) => !isNaN(price) && !isNaN(filter.price.min) && !isNaN(filter.price.min) && (price >= filter.price.min && price <= filter.price.max);
+
+const checkColor = (filter, colors) => colors.some(color => filter.colors[color]);

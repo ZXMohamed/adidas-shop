@@ -1,10 +1,15 @@
 import { memo } from "react";
 
 
-const NavButtons = memo(({ appearance, buttons }) =>{
+const NavButtons = memo(({ variant = "small", buttons, className }) =>{
+
+    const variants = {
+        small: "navButtons-small",
+        big: "navButtons-big"
+    }
 
     return (
-        <section className={ "floatbuttons " + appearance }>
+        <section className={ variants[variant] + " " + className }>
             {buttons.map((button) => button)}
         </section>
     )

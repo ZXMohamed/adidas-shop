@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { Link, useOutletContext } from "react-router";
 import rateCalculator from "../../utils/rateCalculate";
-import { Ntheme } from "../../theme/theme";
+import { toggleTheme } from "../../theme/theme";
 import Loading from "../atoms/loading";
 import { convertCurrency } from "../../features/currency/actions";
 import CurrencyIcon from "../atoms/currencyIcon";
@@ -132,7 +132,7 @@ function ProductSize({product}) {
 function ProductButtons({product, user}) {
   return (
     <section className="sidebuttonscon">
-        <button className="sidebutton mode" onClick={ () => Ntheme.next() }><Palette size={28} strokeWidth={2}/></button>
+        <button className="sidebutton mode" onClick={ () => toggleTheme() }><Palette size={28} strokeWidth={2}/></button>
         { product.data?.stock > 0 && 
             <>
                 <ProductLoveButton id={ product.id } user={ user.id } size="lg"/>

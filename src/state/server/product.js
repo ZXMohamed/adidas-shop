@@ -137,7 +137,7 @@ const product = createApi({
             async onQueryStarted({ id, user }, { dispatch, queryFulfilled }) {
                 try {
                     await queryFulfilled;
-
+                    //*remove product from lovedProducts cash
                     dispatch(
                         product.util.updateQueryData('getNextLovedProducts', { user: user, count: 6 }, (draft) => {
                             console.log(draft.pageParams);

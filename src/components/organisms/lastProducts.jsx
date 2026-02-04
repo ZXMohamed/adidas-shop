@@ -1,4 +1,4 @@
-import { buttons, buttonsStyle} from "../atoms/buttons/navButtons/buttons";
+import { buttons} from "../atoms/buttons/navButtons/buttons";
 import NavButtons from "../atoms/buttons/navButtons/navButtons";
 import Product from "../molecules/product";
 import Loading from "../atoms/loading";

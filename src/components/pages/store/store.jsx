@@ -1,5 +1,5 @@
 import { Fragment, memo } from "react";
-import Filter from "../../organisms/filter";
+import Filter from "../../organisms/filter/filter";
 import AdsBanner from "../../organisms/adsBanner";
 import ProductsViewer from "../../organisms/productsViewer";
 

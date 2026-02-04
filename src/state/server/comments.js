@@ -100,7 +100,7 @@ const comments = createApi({
             async onQueryStarted({ id, user, product },{ dispatch, queryFulfilled }) {
                 try {
                     await queryFulfilled;
-
+                    //*remove deleted comment from comments cash
                     dispatch(
                         comments.util.updateQueryData('getNextComments', { id: product, count: 7 }, (draft) => {
                             console.log(product, draft.pageParams);
