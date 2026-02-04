@@ -1,6 +1,6 @@
 import React from 'react'
-import { Dialog as DialogComponent, DialogPanel, DialogTitle } from '@headlessui/react'
-import { Button } from '@material-tailwind/react'
+import { Button, Dialog as DialogComponent, DialogPanel, DialogTitle } from '@headlessui/react'
+
 
 function Dialog({ open, onClose, title, children }) {
   return (
