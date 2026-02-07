@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
+import Button from '../atoms/buttons/button';
 
-function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, disabled, submitTitle }) {
+function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, disabled, submitTitle, className }) {
 
   const { t } = useTranslation();
 
@@ -18,10 +19,10 @@ function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, d
   }
 
   return (
-    <section className="controlbuttoncon">
-      { <button className="controlbutton" onClick={ prevStep } disabled={disabled}>{ t(`formNavigateButtons.previous.title`) }</button> }
-      { !showSubmit && <button className="controlbutton" onClick={ nextStep } disabled={ disabled }>{ t(`formNavigateButtons.next.title`) }</button> }
-      { showSubmit && <button type="submit" className="controlbutton" form={ form } disabled={ disabled }>{ submitTitle }</button> }
+    <section className={ "w-full gap-x-5 flex justify-end " + (className ?? "") }>
+      { <Button onClick={ prevStep } disabled={disabled}>{ t(`formNavigateButtons.previous.title`) }</Button> }
+      { !showSubmit && <Button onClick={ nextStep } disabled={ disabled }>{ t(`formNavigateButtons.next.title`) }</Button> }
+      { showSubmit && <Button type="submit" form={ form } disabled={ disabled }>{ submitTitle }</Button> }
     </section>
   )
 }

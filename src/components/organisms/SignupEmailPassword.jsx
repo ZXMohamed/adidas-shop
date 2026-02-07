@@ -21,9 +21,9 @@ export const SignupEmailPassword = ({ children }) => {
 
     const totalSteps = (children && Array.isArray(children)) ? children.length : 1;
 
-    const formId = useId();
-
     const [step, setStep] = useState(1);
+
+    const formId = useId();
     
     const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm({
         resolver: zodResolver(signupSchema(t)),
@@ -51,7 +51,7 @@ export const SignupEmailPassword = ({ children }) => {
     },[isSuccess, isError]);
 
     const onInvalid = () => {     
-        const errorMessages = Object.keys(errors).map((input) => t(`signUp.form.inputs.${input}`) + " " + errors[input].message).join("\n");
+        const errorMessages = Object.keys(errors).map((input) => t(`form.inputs.${input}`) + " " + errors[input].message).join("\n");
         signUpFormDirtyInputMessage(t, errorMessages);
     }
 
@@ -61,21 +61,22 @@ export const SignupEmailPassword = ({ children }) => {
 
     return (
         <>
-            { isLoading && <Wait/> }
-            <Steps current={ step } count={ totalSteps } />
-            <section className="datainputcon w-100">
-                <form id={formId} className="datainput" autoComplete="on" onSubmit={handleSubmit(onSubmit,onInvalid)}>
+            { isLoading && <Wait /> }
+            <section className="w-full px-2 lg:px-10 pt-8 lg:pt-15 pb-10 flex flex-col gap-5 lg:gap-10">
+                <Steps current={ step } count={ totalSteps } />
+                <form id={formId} className="relative flex items-center flex-col w-full min-h-[300px] lg:min-h-[400px] 2xl:px-10 overflow-hidden " autoComplete="on" onSubmit={handleSubmit(onSubmit, onInvalid)}>
                     {
                         React.Children.map(children, (child, inx) =>{
                             return React.isValidElement(child) ?
-                                React.cloneElement(child, { key: inx, show: inx == step - 1 ? true : false, register: register, errors: errors, setFormValue:setValue })
+                                React.cloneElement(child, { key: inx, show: (inx == step - 1 ? true : false), register: register, errors: errors, setFormValue: setValue })
                                 :
                                 child;
                         })
                     }
                 </form>
-                <FormNavigateButtons form={ formId } step={ step } totalSteps={ totalSteps } onNavigate={ setStep } disabled={ isSubmitting } submitTitle={t(`signUp.form.buttons.submit.title`)} />
+                <FormNavigateButtons form={ formId } step={ step } totalSteps={ totalSteps } onNavigate={ setStep } disabled={ isSubmitting } submitTitle={ t(`signUp.form.buttons.submit.title`) } className={"xl:px-[20px] 2xl:px-[50px]"}/>
             </section>
+                
         </>
     )
 };

@@ -26,7 +26,7 @@ export const signupSchema = (t) => zod.object(
         email: zod.string().email(t(`formMsgs.invalid`)),
         
         password: zod.string()
-            .regex(rules.passwordPattern, { message: t(`formMsgs.invalidPassword`) }),//the password length shouldn't be less than 6 letters contains at last 1 upper case character and number
+            .regex(rules.passwordPattern, { message: t(`formMsgs.invalidPassword`) }),
         
         confirmPassword: zod.string(),
         

@@ -5,14 +5,14 @@ const ui = createSlice({
     name: "ui",
     initialState: {
         showLoginForm: false,
-        filterMenu: true
+        showSignupUserInfo: false
     },
     reducers: {
         showLoginForm: (state, action) => {
             state.showLoginForm = action.payload.value;
         },
-        ToggleFilterMenu: (state, action) => { 
-            state.filterMenu = action.payload.value;
+        showSignupUserInfo: (state, action) => {
+            state.showSignupUserInfo = action.payload.value;
         }
     }
 });

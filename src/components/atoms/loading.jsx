@@ -1,19 +1,17 @@
 import React from 'react'
-import { Spinner } from "reactstrap";
+import Spinner from './spinner'
 
 
-function Loading() {
+function Loading(props) {
   return (
-    <section className=" mb-auto">
-        <Spinner color="primary" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="secondary" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="success" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="danger" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="warning" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="info" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="light" className="m-5" type="grow">Loading...</Spinner>
-        <Spinner color="dark" className="m-5" type="grow">Loading...</Spinner>
-    </section>
+    <div {...props} className={"flex items-center justify-center gap-4 flex-wrap "+ (props.className ?? "")} >
+      <Spinner size={40} stroke={5} color="info"/>
+      <Spinner size={40} stroke={5} color="success" />
+      <Spinner size={40} stroke={5} color="error" />
+      <Spinner size={40} stroke={5} color="rate" />
+      <Spinner size={40} stroke={5} color="secondary" />
+      <Spinner size={40} stroke={5} color="stock" />
+    </div>
   )
 }
 

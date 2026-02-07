@@ -27,7 +27,6 @@ export const emailVerification = () => {
 }
 
 export const emailPasswordSignUp = async (email, password, firstName, lastName, age, gender, country, state, photo) => {
-    console.log(email, password, firstName, lastName, age, gender, country, state, photo);
     if (!email || !password || !firstName || !lastName) return null;
     try {    
         const credential = await createUserWithEmailAndPassword(auth, email, password);

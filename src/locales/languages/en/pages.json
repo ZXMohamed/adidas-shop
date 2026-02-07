@@ -6,7 +6,7 @@
                 "empty":"No things here"
             },
             "filter":{
-                "title":"search by : ",
+                "title":"Search by : ",
                 "methods":{
                     "name":"Name"
                 }
@@ -20,12 +20,20 @@
     },
     "signUp":{
         "title":"Sign Up",
+        "description":"SignUp with your email",
+        "haveAccount":{
+            "description":"If you have an account click the link below to login to your account",
+            "button":"I have an account"
+        },
         "form":{
             "buttons":{
                 "submit":{
                     "title":"Sign Up"
                 }
             }
+        },
+        "wait":{
+            "title":"please wait..."
         }
     },
     "form":{
@@ -35,7 +43,7 @@
             "age":"Age (optional)",
             "gender":"Gender (optional)",
             "country":"Country (optional)",
-            "state":"State (optional)",
+            "state":"State _chose country first_ (optional)",
             "email":"Email",
             "password":"Password",
             "confirmPassword":"Confirm Password",
