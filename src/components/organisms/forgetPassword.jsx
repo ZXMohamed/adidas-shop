@@ -21,11 +21,11 @@ const ForgetPasswordForm = ({ children }) => {
 
     const totalSteps = (children && Array.isArray(children)) ? children.length : 1;
 
+    const [step, setStep] = useState(1);
+
     const formId = useId();
 
     const [openTimer, setOpenTimer] = useState(false);
-
-    const [step, setStep] = useState(1);
     
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: zodResolver(forgetPasswordSchema(t)),
@@ -55,9 +55,9 @@ const ForgetPasswordForm = ({ children }) => {
 
     return (
         <>
+            <section className="w-full px-2 lg:px-10 pt-8 lg:pt-15 pb-10 flex flex-col gap-5 lg:gap-10">
             <Steps current={ step } count={ totalSteps } />
-            <section className="datainputcon w-100">
-                <form id={formId} className="datainput" autoComplete="on" onSubmit={handleSubmit(onSubmit,onInvalid)}>
+                <form id={formId} className="relative flex items-center flex-col w-full min-h-[300px] lg:min-h-[400px] 2xl:px-10 overflow-hidden " autoComplete="on" onSubmit={handleSubmit(onSubmit,onInvalid)}>
                     {
                         React.Children.map(children, (child, inx) =>{
                             return React.isValidElement(child) ?
@@ -67,8 +67,13 @@ const ForgetPasswordForm = ({ children }) => {
                         })
                     }
                 </form>
-                { isSuccess && <><span>Send Password Reset Link After : </span><TimerLock count={ 30 } start={openTimer} onTimeOut={()=>setOpenTimer(false)} /><span>S</span></> }
-                <FormNavigateButtons form={ formId } step={ step } totalSteps={ totalSteps } onNavigate={ setStep } disabled={ isSubmitting || openTimer } submitTitle={t(`forgetPassword.form.buttons.submit.title`)} />
+                <FormNavigateButtons form={ formId } step={ step } totalSteps={ totalSteps } onNavigate={ setStep } disabled={ isSubmitting || openTimer } submitTitle={
+                    !openTimer ?
+                        t(`forgetPassword.form.buttons.submit.title`)
+                        : 
+                        <><span>{t(`forgetPassword.form.buttons.submit.wait.title`)}</span><TimerLock count={ 30 } start={openTimer} onTimeOut={()=>setOpenTimer(false)} /> <span>{t(`forgetPassword.form.buttons.submit.wait.unit`)}</span></>
+                    }
+                />
             </section>
         </>
     )

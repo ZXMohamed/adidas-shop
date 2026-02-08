@@ -1,15 +1,15 @@
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
-import Home from "./components/pages/home/home";
-import Store from "./components/pages/store/store";
-import Signup from "./components/pages/signup/signup";
+// import Home from "./components/pages/home/home";
+// import Store from "./components/pages/store/store";
+// import Signup from "./components/pages/signup/signup";
 import Notfound from "./components/pages/notfound/notfound";
-import Product from "./components/pages/product/product";
-import ProductDetails from "./components/organisms/productDetails";
-import ProductComments from "./components/organisms/productComments";
+// import Product from "./components/pages/product/product";
+// import ProductDetails from "./components/organisms/productDetails";
+// import ProductComments from "./components/organisms/productComments";
 import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
-import Loved from "./components/pages/loved/loved";
+// import Loved from "./components/pages/loved/loved";
 import ForgetPassword from "./components/pages/forgetPassword/forgetPassword";
 
 
@@ -22,27 +22,25 @@ function App() {
       <PageLayout>        
         <Routes>
           <Route path="/" element={ <AuthState/> }>
-            <Route index element={ <Home /> } />
-            <Route path="store" element={ <Outlet /> }>
+            {/* <Route index element={ <Home /> } /> */}
+            {/* <Route path="store" element={ <Outlet /> }>
               <Route index element={<Store/>}/>
               <Route path=":slug?/:id" element={ <Product /> }>
                 <Route index path="details" element={<ProductDetails/>}/>
                 <Route path="comments" element={<ProductComments/>}/>
               </Route>
               <Route path="search" element={<>search page</>}/>
-            </Route>
-            <Route path="/" element={ <Outlet /> }> {/*require auth*/ }
-              {/* <Route path="" element={<>profile</>}/> */}
+            </Route> */}
+            {/* <Route path="/" element={ <Outlet /> }>
               <Route path="" element={<>order</>}/>
               <Route path="" element={<>cart</>}/>
               <Route path="loved" element={<Loved/>}/>
-            </Route>
+            </Route> */}
             <Route path="about" element={<>about page</>}/>
             <Route path="forget_password" element = {<ForgetPassword/>}/>
-            <Route path="/" element={ <Outlet /> }> {/*//$if signed*/ }
+            {/* <Route path="/" element={ <Outlet /> }> 
               <Route path="signup" element={ <Signup /> } />
-              {/*<Route path="manage_account/:pagefunction" element={<Manageaccount/>}/>*/}{/*get pass / verify(in require auth) */}
-            </Route>
+            </Route> */}
             <Route path="*" element={<Notfound/>}/> 
           </Route>
         </Routes>

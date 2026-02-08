@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  
+  --color-primary: #eaeaea;
+  --color-primary-opacity: #eaeaeaaa;
+  --color-secondary: #dddddd;
+  --color-accent: #f1f1f1;
+  --color-muted: #b1b1b1;
+  --color-muted-opacity: #b1b1b1ee;
+  
+  --color-info: #0095c2;
+  --color-success: #00aa00;
+  --color-error: #cc0000;
+
+  --color-loved: #aa0000;
+  --color-rate: #eeb500;
+  --color-stock: #000000;
+  --color-cart: #101010;
+  --color-price: #000000;
+
+  --color-bg: #ffffff;
+
+  --color-primary-text: #404040;
+  --color-muted-text: #b1b1b1;
+
+  --color-primary-border: #A6A6A6;
+
+  --color-opacityDark:#222a358f;
+  --color-opacityLowDark:#ffffffaa;
+
+  --glass-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #99afcc;
+  --solid-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #99afcc;
+
+  --font-brand: "brand", sans-serif;
+  --font-header: "header", Arial, sans-serif;
+  --font-regular: "regular", Arial, sans-serif;
+  --font-number: "number", monospace;
+
+  --breakpoint-xs: 400px;
+  --breakpoint-3xl: 1600px;
+
+  --glassHover : inset 0px 0px 5px var(--color-primary);
+
+  --serviceHeaderStyle1: linear-gradient( 191.5deg, transparent 0% 26%, var(--color-primary) 26.5% 70%, transparent 70.5% ), linear-gradient( 182deg, transparent 0% 60%, var(--color-primary) 60% 93%, transparent 93.5% );
+  --serviceBodyStyle1: linear-gradient(182deg, transparent 0% 35%, #00000080 35.5%, #00000073 37%, #00000017 38%, transparent 40%), linear-gradient(180deg, transparent 0% 25%, var(--color-secondary) 25% 80%, transparent 80%),linear-gradient(184.5deg, transparent 0% 60%, var(--color-secondary) 60% 94.5%, transparent 94.9%);
+  --serviceHeaderStyle2: linear-gradient(184deg, transparent 0% 11%, var(--color-primary) 11.5% 75%, transparent 75.5%), linear-gradient(183.5deg, transparent 0% 60%, var(--color-primary) 60% 89.5%, transparent 90%);
+  --serviceBodyStyle2:  linear-gradient(183.5deg, transparent 0% 36%, #00000080 36.5%, #00000073 36.5%, #00000017 37.5%, transparent 38%),linear-gradient(180deg, transparent 0% 25%, var(--color-secondary) 25% 80%, transparent 80%),linear-gradient(188deg, transparent 0% 60%, var(--color-secondary) 60% 91%, transparent 91.4%);
+  --serviceHeaderStyle3: linear-gradient(174deg, transparent 0% 16%, var(--color-primary) 16.5% 65%, transparent 65.5%), linear-gradient(186deg, transparent 0% 40%, var(--color-primary) 40% 83.5%, transparent 84%);
+  --serviceBodyStyle3:  linear-gradient(186deg, transparent 0% 34%, #00000080 35%, #00000073 35.5%, #00000017 36.5%, transparent 38%), linear-gradient(180deg, transparent 0% 25%, var(--color-secondary) 25% 60%, transparent 60%), linear-gradient(199deg, transparent 0% 40%, var(--color-secondary) 40% 81%, transparent 81.4%);
+}
+
+
+@font-face {
+  font-family: "brand";
+  src: url("../assets/font/brand/brandishregular.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "header";
+  src: url("../assets/font/Rubik/Rubik-VariableFont_wght.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "regular";
+  src: url("../assets/font/Rubik/Rubik-VariableFont_wght.woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "number";
+  src: url("../assets/font/blosterbold/Bolstbo_.woff2");
+  font-display: swap;
+}
+
+@layer base {
+  #root{
+    --color-success: #00aa00;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-header);
+  }
+  h1{
+    font-size: 36px;
+  }
+  h2{
+    font-size: 24px;
+  }
+  h3{
+    font-size: 18px;
+  }
+  h4{
+    font-size: 16px;
+  }
+  h5{
+    font-size: 14px;
+  }
+  h6{
+    font-size: 12px;
+  }
+  span, p, a, li, div, section, input, button,
+  textarea, label, select, option, th, td, aside,
+  footer, header, nav, article {
+    font-family: var(--font-regular);
+    font-size: 16px;
+  }
+  input:focus, button:focus{
+    outline: none;
+  }
+
+  *::-webkit-scrollbar{
+    border-radius: 0vw;
+    width: 10px;
+  }
+  *::-webkit-scrollbar-corner,
+  *::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+  *::-webkit-scrollbar-thumb,
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-muted);
+    border-radius: 0vw;
+  }
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:hover {
+    border-radius: 1vw;
+  }
+
+  html{
+
+  }
+
+  html.dark {
+    background-color: var(--color-bg);
+  }
+  body {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    width: 1920px;
+    margin: auto;
+    position: relative;
+    top: 0px;
+  }
+  body.dark{
+    background-color: var(--color-bg);
+  }
+  a:link,
+  a:visited {
+    text-decoration: unset
+  }
+  a:hover,
+  a:active {
+    text-decoration: unset;
+    font-weight: 900;
+  }
+  a.active{/*//$react router active link class */
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .dark{
+    --color-primary: #404040;
+    --color-primary-opacity: #404040aa;
+    --color-secondary: #363636;
+    --color-accent: #707070;
+    --color-muted: #363636;
+    --color-muted-opacity: #404040ee;
+
+    --color-info: #0095c2;
+    --color-success: #00aa00;
+    --color-error: #cc0000;
+
+    --color-loved: #cc0000;
+    --color-rate: #eeb500;
+    --color-stock: #ffffff;
+    --color-cart: #101010;
+    --color-price: #ffffff;
+
+    --color-bg: #202020;
+
+    --color-primary-text: #f1f1f1;
+    --color-muted-text: #aaaaaa;
+
+    --color-primary-border: #A6A6A6;
+
+    --color-opacityDark:#222a358f;
+    --color-opacityLowDark:#404040aa;
+
+    --glass-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #f1f1f1;
+    --solid-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #f1f1f1;
+  }
+
+  .swiper
+  {
+    height: unset;
+    width: 70%;
+  }
+  .swiper::selection{
+    background-color: #00000000;
+    color: #000000;
+  }
+  .swiper-wrapper
+  {
+    overflow: hidden !important;
+    height: 100%;
+    display: flex;
+    align-items: center !important;
+  }
+  .swiper-slide{
+    display: flex !important;
+    justify-content: center;
+    align-items: center !important;
+  }
+  .swiper-button-prev{
+    margin-left: 5%;
+  }
+  .swiper-button-next{
+    margin-right: 5%;
+  }
+  .swiper-button-next,
+  .swiper-button-prev{
+    color: var(--color-primary) !important;
+  }
+
+  .storePriceRange{
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    margin: 10px 0px 5px 0px;
+  }
+  .storePriceRange div{
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .thumb::before{
+    content: "";
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .min-caption,
+  .max-caption
+  {
+    background-color: var(--bs-offcanvas-bg) !important;
+    color: var(--menucolor) !important;
+    box-shadow: none !important;
+  }
+  .min-caption::after,
+  .max-caption::after{
+    font-family: "symbols";
+    content: "^";
+    position: absolute;
+    left: 30%;
+    bottom: 8px;
+    height: 10px;
+    font-size: 10px;
+    color: var(--menucolor);
+  }
+
+}
+
+@layer components{/*variants*/
+  .navButton{
+    cursor: pointer;
+    border-radius: 20px;
+    padding: 10px;
+    color: var(--color-primary-text);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .navButtons-big
+  {
+    width: 400px;
+    height: 60px;
+    display: flex;
+    justify-content: end;
+    gap: 30px;
+  }
+  .navButtons-small{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .navButtons-big>div,.navButtons-big>a
+  {
+    background-color: var(--colors-accent);
+    height: 60px;
+    width: 60px;
+    display: flex;
+    font-size: 24px;
+    box-shadow: var(--glass-button);
+  }
+  .navButtons-small>div,.navButtons-small>a
+  { 
+    width: 50px;
+    height: 50px;
+    background-color: var(--colors-primary);
+    margin: 7px 7px;
+    display: inline-flex;
+    font-size: 20px;
+    box-shadow: var(--solid-button);
+  }
+}
+
+
+@media (max-width: 1920px) {
+  body {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  @layer components{
+    .navButtons-big>div, .navButtons-big>a{
+      width: 50px;
+      height: 50px;
+    }
+    .navButtons-small>div, .navButtons-small>a{
+      width: 45px;
+      height: 45px;
+    }
+  }
+}
+
+@layer utilities {
+  .font-brand {
+    font-family: var(--font-brand);
+  }
+
+  .font-header {
+    font-family: var(--font-header);
+  }
+
+  .font-regular {
+    font-family: var(--font-regular);
+  }
+
+  .font-number {
+    font-family: var(--font-number);
+  }
+
+  .glassHover:hover{
+    box-shadow: var(--glassHover);
+  }
+
+  .serviceHeaderStyle1{
+    background: var(--serviceHeaderStyle1);
+  }
+  .serviceBodyStyle1{
+    background: var(--serviceBodyStyle1);
+  }
+  .serviceHeaderStyle2{
+    background: var(--serviceHeaderStyle2);
+  }
+  .serviceBodyStyle2{
+    background: var(--serviceBodyStyle2);
+  }
+  .serviceHeaderStyle3{
+    background: var(--serviceHeaderStyle3);
+  }
+  .serviceBodyStyle3{
+    background: var(--serviceBodyStyle3);
+  }
+
+  .animateFast{
+    transition-duration: 0.3s;
+  }
+  .animateMid{
+    transition-duration: 0.5s;
+  }
+  .animateSlow{
+    transition-duration: 1s;
+  }
+}

@@ -1,26 +1,17 @@
-import { CircleX, Eye, EyeClosed } from "lucide-react";
-import { useState } from "react";
+import { CircleX } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import PasswordInput from "../../../atoms/inputs/passwordInput";
 
 function Password({ show, register, errors }) {
 
     const { t } = useTranslation();
-    
-    const [showPassword, setShowPassword] = useState(true);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(true);
 
     return (
-        <main className="formpassword" style={ { display: show ? "flex" : "none" } } >
-            <div className="formshowpass">
-                <i onClick={ () => { setShowPassword(!showPassword) } }>{ showPassword ? <EyeClosed size={20}/> : <Eye size={20}/> }</i>
-                <input type={ showPassword ? "password" : "text" } className="form-control" placeholder={t(`form.inputs.password`)} autoComplete="new-password" { ...register("password") } />
-                { errors?.password && <span style={ { color: "#ff0000" } }><CircleX /> { errors?.password?.message }</span>}
-            </div>
-            <div className="formshowpass">
-                <i onClick={ () => { setShowConfirmPassword(!showConfirmPassword) } }>{ showConfirmPassword ? <EyeClosed size={20}/> : <Eye size={20}/> }</i>
-                <input type={ showConfirmPassword ? "password" : "text" } className="form-control" placeholder={t(`form.inputs.confirmPassword`)} {...register("confirmPassword")}/>
-                {errors?.confirmPassword && <span style={{color:"#ff0000"}}><CircleX /> {errors?.confirmPassword?.message}</span>}
-            </div>
+        <main className={`w-full flex flex-col ${show ? "flex" : "hidden"}`} style={ { display: show ? "flex" : "none" } } >
+            <PasswordInput placeholder={t(`form.inputs.password`)} autoComplete="new-password" { ...register("password") }  className="my-[15px]"/>
+            { errors?.password && <span className={"flex gap-1 text-error text-[14px]"}><CircleX size={20}/> { errors?.password?.message }</span>}
+            <PasswordInput placeholder={t(`form.inputs.confirmPassword`)} autoComplete="new-password" {...register("confirmPassword")} className="my-[15px]"/>
+            {errors?.confirmPassword && <span className={"flex gap-1 text-error text-[14px]"}><CircleX size={20}/> {errors?.confirmPassword?.message}</span>}
         </main>
     )
 }

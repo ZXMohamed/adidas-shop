@@ -1,15 +1,16 @@
 import { CircleX } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Input from "../../../atoms/inputs/input";
 
 function AccountInfo({ value, show, register, errors }) {
 
     const { t } = useTranslation();
 
     return (
-        <main className="formaccount" style={ { display: show ? "flex" : "none" } }>
-            <input defaultValue={ value } type="email" className="form-control" placeholder={t(`form.inputs.email`)} autoComplete="email" { ...register("email") } />
-            { errors?.email && <span style={ { color: "#ff0000" } }><CircleX /> { errors?.email?.message }</span> }
-        </main>
+        <section className={`w-full flex flex-col ${show ? "flex" : "hidden"}`}>
+            <Input defaultValue={ value } type="email" placeholder={t(`form.inputs.email`)} autoComplete="email" { ...register("email") } className="my-[15px]"/>
+            { errors?.email && <span className="flex gap-1 text-error text-[14px]" ><CircleX size={20}/> { errors?.email?.message }</span> }
+        </section>
     )
 }
 
