@@ -15,15 +15,9 @@ function VerifyEmail() {
     return (
         <FormCard title={ t(`verifyEmail.title`) }
             side1={
-                <>
-                    <span id="signupwith" className="signupwith">
-                        Please verify your <br />
-                        email address :
-                        <i><u>{ user.email }</u></i> <br />
-                        by clicking Verify then click the link sent to your <br />
-                        email address.
-                    </span>
-                </>
+                <section className="w-full flex flex-col justify-start items-center pt-10 lg:pt-30 pb-8 lg:pb-10 lg:px-10" >
+                    <span className="text-white text-[20px] sm:text-[24px] lg:text-[30px] w-[80%]">{ t(`verifyEmail.description`) }</span>
+                </section>
             }
             side2={
                 <VerifyEmailForm>

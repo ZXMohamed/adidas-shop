@@ -5,7 +5,6 @@ import { verifyAccountMessage } from "../../msgs/account";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../services/firebase";
 import { userActions } from "../../state/client/user";
-// import Manageaccount from "../pages/manageaccount/manageaccount";
 import { useTranslation } from "react-i18next";
 import VerifyEmail from "../pages/verifyEmail/verifyEmail";
 
