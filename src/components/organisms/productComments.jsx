@@ -10,7 +10,8 @@ import { needAccountMessage } from "../../msgs/account";
 import { commentFailedMessage } from "../../msgs/comment";
 import { useSendCommentMutation } from "../../state/server/comments";
 import { useTranslation } from "react-i18next";
-import { Spinner } from "reactstrap";
+import Spinner from "../atoms/spinner";
+// import { Spinner } from "reactstrap";
 
 
 function ProductComments() {
@@ -109,7 +110,7 @@ function SendComment({ onCommentSuccess = () => { } }) {
             <button type="submit" className="btn" disabled={isLoading || isSubmitting}>
                 {
                     isLoading || isSubmitting ?
-                        <Spinner color="secondary">Loading...</Spinner>
+                        <Spinner color="secondary"/>
                         :
                         <Send size={ 32 } strokeWidth={ 1 } />
                 }

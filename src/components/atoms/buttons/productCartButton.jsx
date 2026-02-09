@@ -1,7 +1,7 @@
 import { memo, useEffect } from "react";
 import { ShoppingCart } from "lucide-react";
 import { useAddToCartMutation, useLazyIsInCartQuery, useRemoveFromCartMutation } from "../../../state/server/cart";
-import { Spinner } from "reactstrap";
+// import { Spinner } from "reactstrap";
 import { needAccountMessage } from "../../../msgs/account";
 import { useTranslation } from "react-i18next";
 
@@ -42,7 +42,7 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
                     <button onClick={ toggleCart } className={ "cartbox " + (inCartStatus && "carted") }>
                         {
                             loadingStatus || addingToCart || removingFromCart ?
-                                <Spinner color="secondary" size="sm">Loading...</Spinner>
+                                <Spinner color="secondary"/>
                                 :
                                 <ShoppingCart size={ 25 } strokeWidth={ 3 } />
                         }
@@ -54,7 +54,7 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
                     <button onClick = { toggleCart } className = { "sidebutton cart " + (inCartStatus && "carted") } >
                         {
                             loadingStatus || addingToCart || removingFromCart ?
-                                <Spinner color="secondary" size="sm">Loading...</Spinner>
+                                <Spinner color="secondary"/>
                                 :
                                 <ShoppingCart size={ 28 } strokeWidth={ 2 } />
                         }

@@ -1,5 +1,5 @@
 import { memo, useState } from "react";
-import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Spinner } from "reactstrap";
+// import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Spinner } from "reactstrap";
 import { CircleOff, Delete, EllipsisVertical, Trash2 } from "lucide-react";
 import { needAccountMessage } from "../../../msgs/account";
 import { useTranslation } from "react-i18next";
@@ -40,16 +40,16 @@ const MenuDeleteItem = ({id, user, product, comment}) => {
         }
     }
 
-    return (
-        <DropdownItem onClick={ remove }>
-            {
-                isLoading?
-                    <Spinner color="secondary" size="sm">Loading...</Spinner>
-                    :
-                    <><Trash2 size={ 20 } strokeWidth={ 2 } /> {t(`product.comments.comment.menu.items.delete`)}</>
-            }
-            {isError && <>error</>}
-        </DropdownItem>
+    return (<></>
+        // <DropdownItem onClick={ remove }>
+        //     {
+        //         isLoading?
+        //             <Spinner color="secondary" size="sm">Loading...</Spinner>
+        //             :
+        //             <><Trash2 size={ 20 } strokeWidth={ 2 } /> {t(`product.comments.comment.menu.items.delete`)}</>
+        //     }
+        //     {isError && <>error</>}
+        // </DropdownItem>
     )
 }
 

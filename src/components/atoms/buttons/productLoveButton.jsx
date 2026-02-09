@@ -1,7 +1,7 @@
 import { memo, useEffect} from "react";
 import { Heart } from "lucide-react";
 import { useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation } from "../../../state/server/product";
-import { Spinner } from "reactstrap";
+// import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
 import { useOutletContext } from "react-router";
@@ -52,7 +52,7 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
                     <button onClick={ toggleLove } className={ "lovebox " + (loveStatus && "loved") } >
                         {
                             wait || loving || removingLove ?
-                                <Spinner color="danger" size="sm">Loading...</Spinner>
+                                <Spinner color="loved"/>
                                 :
                                 <Heart size={ 25 } strokeWidth={ 3 } />
                         }
@@ -64,7 +64,7 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
                     <button onClick={ toggleLove } className={ "sidebutton love " + (loveStatus && "loved") }>
                         {
                             wait || loving || removingLove ?
-                                <Spinner color="danger" size="sm">Loading...</Spinner>
+                                <Spinner color="loved"/>
                                 :
                                 <Heart size={ 28 } strokeWidth={ 2 } />
                         }

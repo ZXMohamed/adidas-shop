@@ -3,8 +3,9 @@ import { useLazyIsProductRatedQuery, useRateProductMutation, useRemoveProductRat
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
 import { Star, Eraser, CircleX } from "lucide-react";
-import { Spinner } from "reactstrap";
+// import { Spinner } from "reactstrap";
 import { useOutletContext } from "react-router";
+import Spinner from "../spinner";
 
 const ProductRateButton = memo(({ id, user }) => {
 
@@ -67,11 +68,11 @@ const ProductRateButton = memo(({ id, user }) => {
     return (
         <div className={ "sidebutton " + (openRate && "openrate") } onClick={ !openRate ? open : (e) => rateProduct(e) }>{/*//$when select remove color */ }
             {
-                ((rateLoading || rating || updating || removing) && openRate) && <Spinner color="warning" size="sm">Loading...</Spinner>
+                ((rateLoading || rating || updating || removing) && openRate) && <Spinner color="rate"/>
             }
             {
                 rateLoading && !openRate ?
-                    <Spinner color="warning" size="sm">Loading...</Spinner>
+                    <Spinner color="rate"/>
                     :
                     <span key={5} value={5} className={ "rate " + (((rate && !openRate) || (rate === 5 && openRate)) && "rated") }><Star value={5} size={ 28 } strokeWidth={ 2 } /></span>
             }

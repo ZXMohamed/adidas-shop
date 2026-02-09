@@ -1,68 +1,63 @@
-import logo from "../../assets/photo/logo/adidaslogo.png";
-import twiticon from "../../assets/photo/sociallogo/twit.png";
-import pinicon from "../../assets/photo/sociallogo/pin.png";
-import instaicon from "../../assets/photo/sociallogo/insta.png";
-import faceicon from "../../assets/photo/sociallogo/face.png";
-
 import { useTranslation } from "react-i18next";
+import { adidasLogo, faceBook, instagram, pinterest, twitter } from "../../assets/photo/images";
 
 
 function Footer() { 
     const { t } = useTranslation();
 
     return (
-        <footer className="footersec">
-            <section className="row footerprandsocialrow">
-                <section className="col-12 col-xl-3 footerprandsocial">
-                    <div className="footerbrand w-100 d-flex justify-content-center align-items-center">
-                        <img src={ logo } width="45%" alt="adidas logo"/>
+        <footer className="mx-auto overflow-hidden bg-[url('../assets/photo/bg/secondaryBG.webp')] bg-center bg-cover bg-fixed">
+            <section className="flex items-center max-xl:flex-wrap pt-10 pb-5 px-5 bg-muted-opacity">
+                <section className="w-[25%] ltr:xl:border-r rtl:xl:border-l xl:border-primary xl:border-solid max-xl:w-full max-xl:pb-20 max-xl:pt-10">
+                    <div className=" w-full flex justify-center items-center mb-2">
+                        <img src={ adidasLogo } className="w-60" alt="adidas logo"/>
                     </div>
-                    <div
-                        className="footersocial w-100 d-flex justify-content-center align-items-center">
-                        <img src={ twiticon } width="5%" alt="twitter"/>
-                        <img src={ pinicon } width="5%" alt="pinterest"/>
-                        <img src={ instaicon } width="5%" alt="instagram"/>
-                        <img src={ faceicon } width="5%" alt="facebook"/>
-                    </div>
-                </section>
-                <section className="col-12 col-xl-9 order-xl-0" style={ { height: "100%", padding: "0px"} }>
-                    <div className="row">
-                        <article className="col-12 col-md-4 footerlinks h-100 ">
-                            <h2>{ t(`footer.shop.title`)}</h2>
-                            <ul type="none">
-                                <li>{ t(`footer.shop.links.giftGuides`)}</li>
-                                <li>{ t(`footer.shop.links.fanArt`) }</li>
-                                <li>{ t(`footer.shop.links.blog`) }</li>
-                                <li>{ t(`footer.shop.links.login`) }</li>
-                                <li>{ t(`footer.shop.links.signUp`) }</li>
-                                <li>{ t(`footer.shop.links.aboutUs`) }</li>
-                            </ul>
-                        </article>
-                        <article className="col-12 col-md-4 footerlinks h-100">
-                            <h2>{ t(`footer.business.title`)}</h2>
-                            <ul type="none">
-                                <li>{ t(`footer.business.links.delivery`) }</li>
-                                <li>{ t(`footer.business.links.returns`) }</li>
-                                <li>{ t(`footer.business.links.helpCenter`) }</li>
-                                <li>{ t(`footer.business.links.guidelines`) }</li>
-                                <li>{ t(`footer.business.links.copyright`) }</li>
-                                <li>{ t(`footer.business.links.investorCenter`) }</li>
-                                <li>{ t(`footer.business.links.contactUs`) }</li>
-                            </ul>
-                        </article>
-                        <article className="col-12 col-md-4 footerlinks h-100">
-                            <h2>{ t(`footer.onlineStore.title`)}</h2>
-                            <ul type="none">
-                                <li>{ t(`footer.onlineStore.links.sellOnline`) }</li>
-                                <li>{ t(`footer.onlineStore.links.features`) }</li>
-                                <li>{ t(`footer.onlineStore.links.examples`) }</li>
-                                <li>{ t(`footer.onlineStore.links.websiteEditor`) }</li>
-                                <li>{ t(`footer.onlineStore.links.onlineRetail`) }</li>
-                                <li>{ t(`footer.onlineStore.links.e-commerceWebsite`) }</li>
-                            </ul>
-                        </article>
+                    <div className="flex justify-center items-center gap-[5%] xl:gap-[10%]">
+                        <a href=""><img src={ twitter } className="w-8" alt="twitter"/></a>
+                        <a href=""><img src={ pinterest } className="w-8" alt="pinterest"/></a>
+                        <a href=""><img src={ instagram } className="w-8" alt="instagram"/></a>
+                        <a href=""><img src={ faceBook } className="w-8" alt="facebook"/></a>
                     </div>
                 </section>
+                <section className="w-full grid xl:grid-cols-12 gap-4 sm:px-10">
+                    <article className="col-span-4">
+                        <h2 className="bg-accent text-primary-text px-3  mb-3">{ t(`footer.shop.title`)}</h2>
+                        <ul type="none" className="flex flex-col gap-y-2 mx-6 text-primary-text">
+                            <a href=""><li>{ t(`footer.shop.links.giftGuides`)}</li></a>
+                            <a href=""><li>{ t(`footer.shop.links.fanArt`) }</li></a>
+                            <a href=""><li>{ t(`footer.shop.links.blog`) }</li></a>
+                            <a href=""><li>{ t(`footer.shop.links.login`) }</li></a>
+                            <a href=""><li>{ t(`footer.shop.links.signUp`) }</li></a>
+                            <a href=""><li>{ t(`footer.shop.links.aboutUs`) }</li></a>
+                        </ul>
+                    </article>
+                    <article className="col-span-4">
+                        <h2 className="bg-accent text-primary-text px-3  mb-3">{ t(`footer.business.title`)}</h2>
+                        <ul type="none" className="flex flex-col gap-y-2 mx-6 text-primary-text">
+                            <a href=""><li>{ t(`footer.business.links.delivery`) }</li></a>
+                            <a href=""><li>{ t(`footer.business.links.returns`) }</li></a>
+                            <a href=""><li>{ t(`footer.business.links.helpCenter`) }</li></a>
+                            <a href=""><li>{ t(`footer.business.links.guidelines`) }</li></a>
+                            <a href=""><li>{ t(`footer.business.links.copyright`) }</li></a>
+                            <a href=""><li>{ t(`footer.business.links.investorCenter`) }</li></a>
+                            <a href=""><li>{ t(`footer.business.links.contactUs`) }</li></a>
+                        </ul>
+                    </article>
+                    <article className="col-span-4">
+                        <h2 className="bg-accent text-primary-text px-3  mb-3">{ t(`footer.onlineStore.title`)}</h2>
+                        <ul type="none" className="flex flex-col gap-y-2 mx-6 text-primary-text">
+                            <a href=""><li>{ t(`footer.onlineStore.links.sellOnline`) }</li></a>
+                            <a href=""><li>{ t(`footer.onlineStore.links.features`) }</li></a>
+                            <a href=""><li>{ t(`footer.onlineStore.links.examples`) }</li></a>
+                            <a href=""><li>{ t(`footer.onlineStore.links.websiteEditor`) }</li></a>
+                            <a href=""><li>{ t(`footer.onlineStore.links.onlineRetail`) }</li></a>
+                            <a href=""><li>{ t(`footer.onlineStore.links.e-commerceWebsite`) }</li></a>
+                        </ul>
+                    </article>
+                </section>
+            </section>
+            <section className="text-center text-primary-text py-1 bg-accent">
+                &copy; 2024 Adidas. { t(`footer.rightsReserved`) }
             </section>
         </footer>
     )

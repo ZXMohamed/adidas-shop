@@ -2,8 +2,9 @@ import { memo, useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { useLazyIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation } from "../../../state/server/comments";
 import { needAccountMessage } from "../../../msgs/account";
-import { Spinner } from "reactstrap";
+// import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
+import Spinner from "../spinner";
 
 
 
@@ -52,7 +53,7 @@ const CommentLoveButton = memo(({ id, user, product, count: loveCount }) => {
         <section onClick={ toggleLove } className={ "commentlove " + (loveStatus && "loved") + " me-3" } style={ { cursor: "pointer" } }>
             {
                 wait || loving || removingLove ?
-                    <Spinner color="danger" size="sm">Loading...</Spinner>
+                    <Spinner color="loved"/>
                     :
                     <>
                         <Heart size={ 25 } strokeWidth={ 1 } /> <span>{ count }</span>

@@ -1,7 +1,6 @@
 import { useSelector } from "react-redux";
 import { Link, useOutletContext } from "react-router";
 import rateCalculator from "../../utils/rateCalculate";
-import { Ntheme } from "../../theme/theme";
 import Loading from "../atoms/loading";
 import { convertCurrency } from "../../features/currency/actions";
 import CurrencyIcon from "../atoms/currencyIcon";
@@ -10,8 +9,10 @@ import ProductRateButton from "../atoms/buttons/productRateButton";
 import ProductLoveButton from "../atoms/buttons/productLoveButton";
 import ProductCartButton from "../atoms/buttons/productCartButton";
 import { Heart, MessageSquareText, Palette, Star } from "lucide-react";
-import { Spinner } from "reactstrap";
+// import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
+import Spinner from "../atoms/spinner";
+import { toggleTheme } from "../../theme/theme";
 
 
 function ProductDetails() {
@@ -79,7 +80,7 @@ function ProductValues({ product }) {
             <h2 className="productrate">
                 {
                     updateValueRate ?
-                        <Spinner color="secondary" size="sm">Loading...</Spinner>
+                        <Spinner color="secondary"/>
                         :
                         <><Star size={ 25 } /> x { (rateValueLastArgs?.id == product.id && rateValueChanged) ? parseFloat(rateCalculator(rateValue["sum-rate"], rateValue["n-rate"])) : parseFloat(rateCalculator(product.data["sum-rate"], product.data["n-rate"])) }</>
                     //*if update or set or remove rate => get rate value from useLazyGetRateQuery() (RTK query) 
@@ -132,7 +133,7 @@ function ProductSize({product}) {
 function ProductButtons({product, user}) {
   return (
     <section className="sidebuttonscon">
-        <button className="sidebutton mode" onClick={ () => Ntheme.next() }><Palette size={28} strokeWidth={2}/></button>
+        <button className="sidebutton mode" onClick={ () => toggleTheme() }><Palette size={28} strokeWidth={2}/></button>
         { product.data?.stock > 0 && 
             <>
                 <ProductLoveButton id={ product.id } user={ user.id } size="lg"/>
