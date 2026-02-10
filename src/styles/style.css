@@ -3,7 +3,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  
   --color-primary: #eaeaea;
   --color-primary-opacity: #eaeaeaaa;
   --color-secondary: #dddddd;
@@ -18,7 +17,7 @@
   --color-loved: #aa0000;
   --color-rate: #eeb500;
   --color-stock: #000000;
-  --color-cart: #101010;
+  --color-cart: #018101;
   --color-price: #000000;
 
   --color-bg: #ffffff;
@@ -176,8 +175,8 @@
     --color-loved: #cc0000;
     --color-rate: #eeb500;
     --color-stock: #ffffff;
-    --color-cart: #101010;
-    --color-price: #ffffff;
+    --color-cart: #018101;
+    --color-price: #ffc400;
 
     --color-bg: #202020;
 
@@ -222,7 +221,7 @@
   }
   .swiper-button-next,
   .swiper-button-prev{
-    color: var(--color-primary) !important;
+    color:  #404040 !important;
   }
 
   .storePriceRange{
@@ -257,6 +256,12 @@
     height: 10px;
     font-size: 10px;
     color: var(--menucolor);
+  }
+
+  .openRate>span:hover~span:not(.delRate,.closeRate){ color: var(--color-rate); }
+
+  .productMoveUp{
+    animation: moveUp 2s ease forwards;
   }
 
 }
@@ -373,5 +378,20 @@
   }
   .animateSlow{
     transition-duration: 1s;
+  }
+}
+
+
+
+@keyframes moveUp {
+  from {
+    margin-top: 10%;
+    filter: opacity(0%);
+    background-size: 120% 140%;
+  }
+  to {
+    margin-top: 0%;
+    filter: opacity(100%);
+    background-size: 100% 180%;
   }
 }

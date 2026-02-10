@@ -5,6 +5,7 @@ import { needAccountMessage } from "../../../msgs/account";
 // import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
 import Spinner from "../spinner";
+import { normalize } from "../../../utils/normalizeNumbers";
 
 
 
@@ -50,13 +51,13 @@ const CommentLoveButton = memo(({ id, user, product, count: loveCount }) => {
     }
     
     return (
-        <section onClick={ toggleLove } className={ "commentlove " + (loveStatus && "loved") + " me-3" } style={ { cursor: "pointer" } }>
+        <section onClick={ toggleLove } className={ "hover:text-loved " + (loveStatus && "text-loved") } style={ { cursor: "pointer" } }>
             {
                 wait || loving || removingLove ?
                     <Spinner color="loved"/>
                     :
                     <>
-                        <Heart size={ 25 } strokeWidth={ 1 } /> <span>{ count }</span>
+                        <Heart size={ 25 } strokeWidth={ 1 } /> <span>{ normalize(count) }</span>
                     </>
             }
             { (cantKnow || brothers || cantForget) && <>error</> }

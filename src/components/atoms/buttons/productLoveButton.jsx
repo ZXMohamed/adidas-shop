@@ -5,6 +5,7 @@ import { useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLov
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
 import { useOutletContext } from "react-router";
+import Spinner from "../spinner";
 
 
 const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
@@ -49,7 +50,7 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
         <>        
             {
                 size === "sm" &&
-                    <button onClick={ toggleLove } className={ "lovebox " + (loveStatus && "loved") } >
+                    <button onClick={ toggleLove } className={ "lovebox " + (loveStatus && "text-loved") } >
                         {
                             wait || loving || removingLove ?
                                 <Spinner color="loved"/>
@@ -61,12 +62,12 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
             }
             {
                 size === "lg" &&
-                    <button onClick={ toggleLove } className={ "sidebutton love " + (loveStatus && "loved") }>
+                    <button onClick={ toggleLove } className={ "outline-none border-none overflow-hidden rounded-[24px] w-[45px] xs:w-[55px] py-[15px] sm:w-[60px] sm:py-[15px]  px-[12.453px] flex items-center justify-center bg-muted dark:bg-transparent dark:shadow-[5px_5px_20px_#292e3600,_inset_1px_1px_10px_#99afcc55] cursor-pointer  hover:text-loved " + (loveStatus ? "text-loved" : "text-primary-text") }>
                         {
                             wait || loving || removingLove ?
                                 <Spinner color="loved"/>
                                 :
-                                <Heart size={ 28 } strokeWidth={ 2 } />
+                                <Heart  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } />
                         }
                         { (cantKnow || brothers || cantForget) && <>error</> }
                     </button >
