@@ -55,8 +55,8 @@ const ProductsViewer = () => {
 
     return (
         <section className="h-full pb-[70px] order-3 animateSlow">
-            {(isSuccess && !data) && <>empty</>}
-            {isError && <>error</>}
+            {(isSuccess && !data) && <span className="text-error"><ListX size={ 50} /></span>}
+            {isError && <span className="text-error"><ListX size={ 50} /></span>}
             { isFetching && <Loading className="justify-center my-10"/> }
             {(isSuccess && data) && <Viewer items={ data } selectedPage={ storePagination.selected } />}
             <Pagination count={ 4 } pagesNum={ data?.pages?.length } pos={ storePagination.pos} selected={storePagination.selected} hasNext={ hasNextPage } getNextPage={ getNextPage } onIndexing={onIndexing} onSelectPage={onSelectPage} />
