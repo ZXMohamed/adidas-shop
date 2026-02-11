@@ -23,9 +23,9 @@ const LovedProductViewer = () => {
         <section className="h-full pb-[70px] order-3 animateSlow">
             <h1 className="text-[40px] sm:text-[60px] lg:text-[80px] 2xl:text-[100px] text-primary-text max-lg:w-full max-lg:text-center">{t(`loved.title`)}</h1>
             {(isSuccess && data?.pages[0]) && <Viewer items={ Object.assign({}, ...data?.pages || []) }/>}
-            {(isSuccess && !data?.pages[0]) && <>empty</>}
+            {(isSuccess && !data?.pages[0]) && <span className="text-error"><ListX size={ 50} /></span>}
             { isFetching && <Loading className="py-5"/> }
-            { isError && <>error</> }
+            { isError && <span className="text-error"><ListX size={ 50} /></span> }
             { !isFetching && <section className="w-full flex justify-center items-center">
                 <button className={ "cursor-pointer selection:bg-transparent selection:text-auto rounded-full border-1 border-muted sm:w-[70px] sm:h-[70px] w-[65px] h-[65px] flex justify-center items-center font-bold hover:bg-primary text-muted-text hover:text-primary-text active:scale-[0.8] text-[14px]" } onClick={ fetchNextPage } disabled={ !hasNextPage } >
                     {
