@@ -19,7 +19,7 @@ const comments = createApi({
                     const res = await getNextComment(id, count, position);
                     if (res.exists()) {console.log("ss");
                         return { data: res.val() }
-                    } else {console.log("aa");
+                    } else {
                         return { data: null }
                     }
                 } catch (error) {
@@ -102,7 +102,7 @@ const comments = createApi({
                     await queryFulfilled;
 
                     dispatch(
-                        comments.util.updateQueryData('getNext', { id: product, count: 7 }, (draft) => {
+                        comments.util.updateQueryData('getNextComment', { id: product, count: 7 }, (draft) => {
                             console.log(product, draft.pageParams);
                             for (const page of draft.pages) {
                                 if (page[id]) {
@@ -113,8 +113,7 @@ const comments = createApi({
                         )
                     );
                 } catch(e) {console.log(e);
-                    // deletion failed → do nothing
-                    // optimistic updates would rollback here if you had them
+                    
                 }
             },
         })

@@ -54,7 +54,7 @@ function Product() {
                         },
                         comments: {
                         ...comments,
-                        list: Object.assign({}, ...(comments.data?.pages || [])),
+                        list: Object.assign({}, ...(comments.data?.pages || []).reverse()),
                         },
                         user,
                     }

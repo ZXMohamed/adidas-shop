@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router";
-import Comment from "../molecules/comment/comment";
+import Comment from "../molecules/comment";
 import Loading from "../atoms/loading";
 import { ChevronLeft, Send } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -12,7 +12,6 @@ import { useSendCommentMutation } from "../../state/server/comments";
 import { useTranslation } from "react-i18next";
 import Spinner from "../atoms/spinner";
 import TextArea from "../atoms/inputs/textArea";
-// import { Spinner } from "reactstrap";
 
 
 function ProductComments() {
@@ -21,7 +20,7 @@ function ProductComments() {
 
     const commentsPool = useRef();
 
-    const { product: { product }, comments: { fetchNextPage, hasNextPage, isError, isFetching, isSuccess, list } } = useOutletContext(); console.log(hasNextPage);
+    const { product: { product }, comments: { fetchNextPage, hasNextPage, isError, isFetching, isSuccess, list } } = useOutletContext();;
 
     const fetchOnScrollDown = (e) => {
         const reachDown = (e.target.scrollHeight - e.target.clientHeight - e.target.scrollTop) < 5;
@@ -45,17 +44,17 @@ function ProductComments() {
                     <ChevronLeft className="size-[18px] xs:size-[24px] sm:size-[28px] rtl:rotate-[180deg]" strokeWidth={2} />
                 </Link>
             </section>
+            <section ref={commentsPool} onScroll={fetchOnScrollDown} className=" w-full h-[435px] text-primary-text flex flex-col items-center justify-start overflow-y-scroll overflow-x-hidden sm:px-[20px] " >
+                {userComments}
+                {isSuccess && Object.keys(list).map((id) => ( <Comment key={id} id={id} data={list[id]} product={product.id} />))}
+            </section>
+            <section className="w-[100%] flex justify-center">
+                {(!isFetching && !hasNextPage) && <div>No more comments !</div>}
+            </section>
             <section>
                 {isFetching && <Loading />}
                 {(isSuccess && Object.keys(list).length === 0) && (<span>No one commented here yet !</span>)}
                 {isError && <>error</>}
-            </section>
-            <section ref={commentsPool} onScroll={fetchOnScrollDown} className=" w-full h-[460px] text-primary-text flex flex-col items-center justify-start overflow-y-scroll overflow-x-hidden sm:px-[20px] " >
-                {userComments}
-                {isSuccess && Object.keys(list).map((id) => ( <Comment key={id} id={id} data={list[id]} product={product.id} />))}
-                <section>
-                    {(!isFetching && !hasNextPage) && <div>No more comments !</div>}
-                </section>
             </section>
             <section className="flex justify-center items-center w-full absolute bottom-2">
                 <SendComment onCommentSuccess={onCommentSuccess} />
@@ -76,7 +75,7 @@ function SendComment({ onCommentSuccess = () => { } }) {
 
     const { product: { product }, user } = useOutletContext();
 
-    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty }, reset, trigger } = useForm({
+    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty }, trigger,resetField } = useForm({
         resolver: zodResolver(commentSchema(t)),
         mode: 'onChange',
         defaultValues: {
@@ -90,8 +89,8 @@ function SendComment({ onCommentSuccess = () => { } }) {
 
     useEffect(() => {
         if (isSuccess) {
-            reset();
             onCommentSuccess({ ...data });
+            resetField("comment")
         }
         else if (isError) {
             commentFailedMessage(t);
@@ -108,7 +107,7 @@ function SendComment({ onCommentSuccess = () => { } }) {
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col w-[100%] md:w-[80%]">
-            <span>{ errors?.comment?.message }</span>
+            <span className="text-error">{ errors?.comment?.message }</span>
             <div className="flex items-end gap-5">
                 <TextArea placeholder={ t(`product.comments.form.inputs.comment`) } className="" { ...register('comment') } disabled={ isSubmitting } />
                 <button type="submit" disabled={ isLoading || isSubmitting } className="mb-4 cursor-pointer">
