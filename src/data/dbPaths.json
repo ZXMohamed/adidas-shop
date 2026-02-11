@@ -3,6 +3,7 @@
     "ads":"/adds",
     "products":"/Products",
     "love":"/love",
+    "users":"/users",
     "userLove":"/users/%user%/love",
     "userCart":"/users/%user%/cart",
     "productLove":"/Products/%id%"
