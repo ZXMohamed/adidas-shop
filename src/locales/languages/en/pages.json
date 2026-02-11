@@ -16,6 +16,15 @@
             "home":"Home",
             "store":"Store",
             "about":"About"
+        },
+        "contentOption":{
+            "title":"Content Option",
+            "buttons":{
+                "close":"Close"
+            },
+            "errors":{
+                "currency":"can't change currency"
+            }
         }
     },
     "home":{

@@ -2,10 +2,10 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 const currencyInfo = createApi({
     reducerPath: "currencyInfo",
-    baseQuery: fetchBaseQuery({ baseUrl: "https://api.exchangerate-api.com/v4/latest/" }),//*env
+    baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_CURRENCY_API }),
     endpoints: (builder) => ({
         getCurrencyRates: builder.query({
-            query: (params) => "/"+params.base,//*env defaultCurrency
+            query: (params) => "/"+params.base,
         })
     })
 })

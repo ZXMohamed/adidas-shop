@@ -12,8 +12,6 @@ import { Boxes, Heart } from "lucide-react";
 
 function Product({ id, data, onClick }) {
 
-    if (!id || !data) return <></>;
-
     const {rates, selected:selectedCurrency} = useSelector(state => state.currency);
 
     const goto = useNavigate();
@@ -50,7 +48,7 @@ function Product({ id, data, onClick }) {
                     <h4 className="w-full max-[380px]:text-[20px] sm:text-[16px] lg:text-[20px] 2xl:text-[24px] font-regular text-primary-text capitalize" >{data.name || "Not Found"}</h4>
                     <Rate rate={rateCalculator(data["sum-rate"], data["n-rate"])} />
                     <h5 className="w-full text-price text-[14px] sm:text-[16px] md:text-[18px] 2xl:text-[20px]" >
-                        <bdi>{data.price? (<>{convertCurrency(rates[selectedCurrency], data.price)}{" "}<CurrencyIcon currency={selectedCurrency} /></>) : "!"}</bdi>
+                        <bdi>{data.currency != selectedCurrency? convertCurrency(rates[selectedCurrency], data.price) : data.price}{" "}<CurrencyIcon currency={selectedCurrency} /></bdi>
                     </h5>
             </section>
             <section className="flex gap-2 flex-col items-end ">

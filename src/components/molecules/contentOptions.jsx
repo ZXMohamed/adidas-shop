@@ -9,14 +9,14 @@ import availableCurrencies from '../../data/availableCurrencies.json';
 import Dialog from '../atoms/dialog';
 
 function ContentOptions({ open, onClose }) {
-  const { i18n } = useTranslation();
-  const { selected } = useSelector(state => state.currency);
+  const { t, i18n } = useTranslation();
+  const { selected: selectedCurrency, status: { isSuccess } } = useSelector(state => state.currency);
   const dispatch = useDispatch();
 
   setDocumentLanguageAttributes(i18n.language);
   
   return (
-    <Dialog open={ open } onClose={ onClose } title={"Content Options"}>
+    <Dialog open={ open } onClose={ onClose } title={t(`nav.contentOption.title`)} closeButtonTitle={t(`nav.contentOption.buttons.close`)}>
       <section className='flex gap-2 px-2 items-center text-primary-text'>
         <div className='w-7 h-7 flex items-center'>
           <Languages size={ 20 } strokeWidth={ 2 } />
@@ -27,7 +27,12 @@ function ContentOptions({ open, onClose }) {
         <div className='w-7 h-7 flex items-center'>
           <Coins size={20} strokeWidth={2} /> {/*//$currency error send msg */}
         </div>
-        <ListBox value={selected } onChange={(selected) => dispatch(currencyActions.SetCurrency({ currency: selected })) } items={ availableCurrencies } />
+        {
+          isSuccess ? 
+            <ListBox value={ selectedCurrency } onChange={ (selected) => dispatch(currencyActions.SetCurrency({ currency: selected })) } items={ availableCurrencies } />
+            :
+            <span className='text-error'>{t(`nav.contentOption.errors.currency`)}</span>
+        }
       </section>
     </Dialog>
   )

@@ -13,7 +13,7 @@ import PageLayout from "./components/templates/pageLayout";
 
 function App() {
 
-  const { isSuccess, isError, isLoading} = useGetCurrencyRatesQuery({ base: "USD" });//$env defaultCurrency //$msgs
+  const { isSuccess, isError, isLoading} = useGetCurrencyRatesQuery({ base: import.meta.env.VITE_CURRENCY });//$msgs
 
   return (
     <BrowserRouter>

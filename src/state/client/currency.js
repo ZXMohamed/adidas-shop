@@ -10,7 +10,7 @@ const currency = createSlice({
             isError: false,
             isSuccess: false
         },
-        selected: "USD",//*env defaultCurrency
+        selected: import.meta.env.VITE_CURRENCY,
         info: {},
         rates: {}
     },

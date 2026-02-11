@@ -16,6 +16,15 @@
             "home":"الرئيسية",
             "store":"المتجر",
             "about":"عنا"
+        },
+        "contentOption":{
+            "title":"إعدادات المحتوي",
+            "buttons":{
+                "close":"إغلاق"
+            },
+            "errors":{
+                "currency":"لا يمكن تغيير العملة"
+            }
         }
     },
     "home":{
