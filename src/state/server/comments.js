@@ -1,6 +1,8 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { getNextComment, isCommentLoved, loveComment, removeComment, removeCommentLove, sendComment } from "../../features/comments/actions";
+import { reverseObject } from "../../utils/objectMethods";
+
 
 const comments = createApi({
     reducerPath: "comments",
@@ -10,15 +12,15 @@ const comments = createApi({
             infiniteQueryOptions: {
                 initialPageParam: null,
                 getNextPageParam: (lastPage, allPages, lastPageParam, allPageParams) => {
-                    const lastId = lastPage ? Object.keys(lastPage).at(0) : null
+                    const lastId = lastPage ? Object.keys(lastPage).at(-1) : null
                     return lastId !== lastPageParam ? lastId : undefined;
                 }
             },
             async queryFn({ queryArg: { id, count }, pageParam: position }) {
                 try {
                     const res = await getNextComment(id, count, position);
-                    if (res.exists()) {console.log("ss");
-                        return { data: res.val() }
+                    if (res.exists()) {
+                        return { data: reverseObject(res.val()) }
                     } else {
                         return { data: null }
                     }
