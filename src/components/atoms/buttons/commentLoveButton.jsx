@@ -10,12 +10,8 @@ const db = getDatabase();
 
 const CommentLove = memo(({ id, user, product, count }) => { 
 
-    if(!id) return <></>
-
     const [loved, setloved] = useState(false);
     const [countvalue, setcountvalue] = useState(count);
-
-    const handle = useDispatch();
 
     useEffect(() => {
         if (user) {

@@ -5,7 +5,7 @@ import { useGetUserByIdQuery } from '../../state/server/user';
 
 const UserProfileButton = ({ user }) => {console.log(user);
     const { isSuccess: userDataSuccess, isError: userDataError, isLoading: userDataLoading, data: commentOwner } = useGetUserByIdQuery({ id: user.id });
-    console.log(commentOwner);
+
     return (
         <CircleButton>
             { commentOwner?.photo && userDataSuccess ?

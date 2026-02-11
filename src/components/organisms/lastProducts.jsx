@@ -4,6 +4,7 @@ import Product from "../molecules/product";
 import Loading from "../atoms/loading";
 import { useTranslation } from "react-i18next";
 import { useGetByLimitQuery } from "../../state/server/product";
+import { ListX } from "lucide-react";
 
 
 const LastProducts = () => {
@@ -29,9 +30,9 @@ const LastProducts = () => {
                                 <Product key={ id } data={ data[id] } id={ id } applyfilter={ false } />
                             </div>)
                             :    
-                            <>empty</>
+                            <span className="text-error"><ListX size={ 50} /></span>
                     }
-                    {isError && <>error</>}
+                    {isError && <span className="text-error"><ListX size={ 50} /></span>}
                 </section>
             </section>
         </article>

@@ -5,5 +5,8 @@
     "account":{
         "needAccount":"You Need to Login or SignUp.",
         "verifyAccount":"Please verify your account email."
+    },
+    "actions":{
+        "failed":"action failed, please try again"
     }
 }

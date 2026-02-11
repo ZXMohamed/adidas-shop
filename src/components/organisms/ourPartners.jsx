@@ -2,6 +2,7 @@ import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useGetPartnersQuery } from "../../state/server/partners";
 import Loading from "../atoms/loading";
+import { ListX } from "lucide-react";
 
 
 const OurPartners = memo(() => {
@@ -25,8 +26,8 @@ const OurPartners = memo(() => {
                             <img src={item.photo} alt={item.name} className="w-full" />
                         </div>
                     )) }
-                    {(isSuccess && !data) && <>empty</>}
-                    {isError && <>error</>}
+                    {(isSuccess && !data) && <span className="text-error"><ListX size={ 50} /></span>}
+                    {isError && <span className="text-error"><ListX size={ 50} /></span>}
                 </section>
             </section>
         </article>

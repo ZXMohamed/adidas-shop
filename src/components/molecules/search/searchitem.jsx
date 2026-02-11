@@ -10,8 +10,6 @@ import CurrencyIcon from "../../atoms/currencyIcon";
 
 function SearchItem({ id, name, price, photo, sumRate, nRate }) { 
 
-    if(!id || !name) return <></>;
-
     const {selected: selectedCurrency , rates} = useSelector((state)=>state.currency)
     const dispatch = useDispatch();
 
