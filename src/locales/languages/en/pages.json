@@ -86,6 +86,8 @@
             }
         },
         "comments":{
+            "empty":"No one commented here yet !",
+            "scrollEnd":"No more comments !", 
             "form":{
                 "inputs":{
                     "comment":"Comment"

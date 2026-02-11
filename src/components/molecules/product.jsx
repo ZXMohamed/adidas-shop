@@ -9,8 +9,6 @@ import CurrencyIcon from "../atoms/currencyIcon";
 
 function Product({ id, data, applyfilter = false, onClick }) {
 
-    if (!id || !data) return <></>;
-
     const {rates, selected:selectedCurrency} = useSelector(state => state.currency);
     
     const user = useSelector(state => state.user);

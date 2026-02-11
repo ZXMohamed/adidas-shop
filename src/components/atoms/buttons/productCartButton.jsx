@@ -18,9 +18,7 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
     const [removeFromCart, { isSuccess: removedFromCart, isLoading: removingFromCart, isError: cantRemoveFromCart }] = useRemoveFromCartMutation();
 
     useEffect(() => {
-        // if (user) {
-            isInCart({ id, user });
-        // }
+        isInCart({ id, user });
     }, [id, user])
 
     const toggleCart = (e) => {
@@ -37,8 +35,8 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
     }
 
     return (
-        <>
-            {
+        (statusSuccess || loadingStatus) && <>
+           {
                 size === "sm" &&
                     <button onClick={ toggleCart } className={ "cartbox " + (inCartStatus ? "text-cart" :"text-primary-text") }>
                         {
@@ -47,7 +45,6 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
                                 :
                                 <ShoppingCart size={ 25 } strokeWidth={ 3 } />
                         }
-                        { (statusError || cantAddToCart || cantRemoveFromCart) && <>error</> }
                     </button>
             }
             {
@@ -59,7 +56,6 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
                                 :
                                 <ShoppingCart  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } />
                         }
-                        { (statusError || cantAddToCart || cantRemoveFromCart) && <>error</> }
                     </button>
             }
         </>

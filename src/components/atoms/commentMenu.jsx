@@ -54,7 +54,6 @@ const MenuDeleteItem = ({id, user, product, comment, hideComment}) => {
                     :
                     <><Trash2 size={ 20 } strokeWidth={ 2 } /> {t(`product.comments.comment.menu.items.delete`)}</>
             }
-            {isError && <>error</>}
         </button>
     )
 }

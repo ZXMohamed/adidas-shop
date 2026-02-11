@@ -21,9 +21,7 @@ const ProductRateButton = memo(({ id, user }) => {
     const [openRate, setOpenRate] = useState(false);
 
     useEffect(() => {
-        // if (user) {
-            isRated({ id, user });
-        // }
+        isRated({ id, user });
     }, [id, user]);
 
     const open = (e) => {
@@ -42,10 +40,11 @@ const ProductRateButton = memo(({ id, user }) => {
         }
     }, [rated, updated, removed]);
 
-    const rateProduct = (e) => {console.log(e.target.getAttribute("value"));
+    const rateProduct = (e) => {
+        console.log(e.target.getAttribute("value"));
         if (user) {
             const value = parseInt(e.target.getAttribute("value"));
-            if (!isNaN(value)) {                
+            if (!isNaN(value)) {
                 if (!rate) {
                     setRate({ id, user, rate: value });
                 } else {
@@ -66,22 +65,23 @@ const ProductRateButton = memo(({ id, user }) => {
     }
 
     return (
-        <div className={ "gap-x-2 outline-none border-none overflow-hidden rounded-[24px] py-[15px] sm:py-[15px] px-[12.453px] flex items-center justify-center text-primary-text dark:shadow-[5px_5px_20px_#292e3600,_inset_1px_1px_10px_#99afcc55] cursor-pointer bg-muted " + (openRate ? "w-[200px] xs:w-[280px] justify-center rounded-[30px] openRate":"w-[45px] xs:w-[55px] py-[15px] sm:w-[60px] dark:bg-transparent ") } onClick={ !openRate ? open : (e) => rateProduct(e) }>{/*//$when select remove color */ }
+        (rateSuccess || rateLoading) &&
+        <div className={ "gap-x-2 outline-none border-none overflow-hidden rounded-[24px] py-[15px] sm:py-[15px] px-[12.453px] flex items-center justify-center text-primary-text dark:shadow-[5px_5px_20px_#292e3600,_inset_1px_1px_10px_#99afcc55] cursor-pointer bg-muted " + (openRate ? "w-[200px] xs:w-[280px] justify-center rounded-[30px] openRate" : "w-[45px] xs:w-[55px] py-[15px] sm:w-[60px] dark:bg-transparent ") } onClick={ !openRate ? open : (e) => rateProduct(e) }>{/*//$when select remove color */ }
             {
-                ((rateLoading || rating || updating || removing) && openRate) && <Spinner color="rate"/>
+                ((rateLoading || rating || updating || removing) && openRate) && <Spinner color="rate" />
             }
             {
                 rateLoading && !openRate ?
-                    <Spinner color="rate"/>
+                    <Spinner color="rate" />
                     :
-                    <span key={5} value={5} className={ "hover:text-rate " + (((rate && !openRate) || (rate === 5 && openRate)) && "text-rate") }><Star value={5}  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+                    <span key={ 5 } value={ 5 } className={ "hover:text-rate " + (((rate && !openRate) || (rate === 5 && openRate)) && "text-rate") }><Star value={ 5 } className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
             }
-            <span key={4} value={4} className={ "hover:text-rate " + ((rate >= 4) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={4}  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
-            <span key={3} value={3} className={ "hover:text-rate " + ((rate >= 3) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={3}  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={2}/></span>
-            <span key={2} value={2} className={ "hover:text-rate " + ((rate >= 2) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={2}  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={2}/></span>
-            <span key={1} value={1} className={ "hover:text-rate " + ((rate >= 1) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={1}  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={2}/></span>
-            <span key={0} className="hover:text-error delRate" onClick={ removeRateProduct } style={ { display: openRate ? "inline" : "none" } }><Eraser className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={2}/></span>
-            <span key={-1} className="hover:text-error closeRate" onClick={ close } style={ { display: openRate ? "inline" : "none" } }><CircleX className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+            <span key={ 4 } value={ 4 } className={ "hover:text-rate " + ((rate >= 4) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={ 4 } className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+            <span key={ 3 } value={ 3 } className={ "hover:text-rate " + ((rate >= 3) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={ 3 } className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+            <span key={ 2 } value={ 2 } className={ "hover:text-rate " + ((rate >= 2) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={ 2 } className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+            <span key={ 1 } value={ 1 } className={ "hover:text-rate " + ((rate >= 1) && "text-rate") } style={ { display: openRate ? "inline" : "none" } }><Star value={ 1 } className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+            <span key={ 0 } className="hover:text-error delRate" onClick={ removeRateProduct } style={ { display: openRate ? "inline" : "none" } }><Eraser className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
+            <span key={ -1 } className="hover:text-error closeRate" onClick={ close } style={ { display: openRate ? "inline" : "none" } }><CircleX className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></span>
         </div>
     )
 });

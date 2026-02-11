@@ -86,6 +86,8 @@
             }
         },
         "comments":{
+            "empty":"لم يعلق احد حتي الأن",
+            "scrollEnd":"لا يوجد تعليقات اخري", 
             "form":{
                 "inputs":{
                     "comment":"تعليق"

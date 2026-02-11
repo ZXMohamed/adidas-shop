@@ -8,7 +8,7 @@ import PhotoViewer from "../molecules/photoViewer";
 import ProductRateButton from "../atoms/buttons/productRateButton";
 import ProductLoveButton from "../atoms/buttons/productLoveButton";
 import ProductCartButton from "../atoms/buttons/productCartButton";
-import { Heart, MessageSquareText, Palette, Star } from "lucide-react";
+import { Heart, ListX, MessageSquareText, Palette, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Spinner from "../atoms/spinner";
 import { toggleTheme } from "../../theme/theme";
@@ -23,8 +23,8 @@ function ProductDetails() {
     return (
         <>
             { isLoading && <Loading /> }
-            { isError && <>error</> }
-            {(isSuccess && !product.data) && <>empty</>}
+            { isError && <span className="text-error"><ListX size={ 50} /></span> }
+            {(isSuccess && !product.data) && <span className="text-error"><ListX size={ 50} /></span>}
             { product.data &&
                 <section className="w-full h-full grid grid-cols-1 xl:grid-cols-[40%_60%] py-2 xs:py-20 xl:py-0  ">
                     <aside className="flex items-center justify-center">
@@ -97,7 +97,6 @@ function ProductValues({ product }) {
                     //*else get product object from (props)
                     //*so when navigate to comments and back again the updated value still updated from db (not fake update)
                 }
-                {cantUpdateRateValue && <>error</>}
             </h2>
             <h2 className="text-primary-text text-[16px] xs:text-[18px] sm:text-[20px] flex gap-x-1">
                 {
@@ -109,7 +108,6 @@ function ProductValues({ product }) {
                     //*else get love value from product object from (props)
                     //*so when navigate to comments and back again the updated value still updated from db (not fake update)
                 }
-                {cantUpdateLoveCount && <>error</>}
             </h2>
         </section>
     )

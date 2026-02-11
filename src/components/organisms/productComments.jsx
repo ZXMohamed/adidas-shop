@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router";
 import Comment from "../molecules/comment";
 import Loading from "../atoms/loading";
-import { ChevronLeft, Send } from "lucide-react";
+import { ChevronLeft, ListX, Send } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { commentSchema } from "../../forms/schema/comment";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +15,8 @@ import TextArea from "../atoms/inputs/textArea";
 
 
 function ProductComments() {
+
+    const { t } = useTranslation();
 
     const [userComments, setUserComments] = useState([]);
 
@@ -44,17 +46,17 @@ function ProductComments() {
                     <ChevronLeft className="size-[18px] xs:size-[24px] sm:size-[28px] rtl:rotate-[180deg]" strokeWidth={2} />
                 </Link>
             </section>
-            <section ref={commentsPool} onScroll={fetchOnScrollDown} className=" w-full h-[435px] text-primary-text flex flex-col items-center justify-start overflow-y-scroll overflow-x-hidden sm:px-[20px] " >
+            <section className="w-[100%] flex justify-center">
+                {isFetching && <Loading />}
+                { (isSuccess && Object.keys(list).length === 0) && (<div>{ t(`product.comments.empty`) }</div>)}
+                { isError && <span className="text-error"><ListX size={ 50} /></span>}
+            </section>
+            <section ref={commentsPool} onScroll={fetchOnScrollDown} className=" w-full h-[430px] text-primary-text flex flex-col items-center justify-start overflow-y-scroll overflow-x-hidden sm:px-[20px] " >
                 {userComments}
                 {isSuccess && Object.keys(list).map((id) => ( <Comment key={id} id={id} data={list[id]} product={product.id} />))}
             </section>
             <section className="w-[100%] flex justify-center">
-                {(!isFetching && !hasNextPage) && <div>No more comments !</div>}
-            </section>
-            <section>
-                {isFetching && <Loading />}
-                {(isSuccess && Object.keys(list).length === 0) && (<span>No one commented here yet !</span>)}
-                {isError && <>error</>}
+                {(!isFetching && !hasNextPage) && <div>{ t(`product.comments.scrollEnd`) }</div>}
             </section>
             <section className="flex justify-center items-center w-full absolute bottom-2">
                 <SendComment onCommentSuccess={onCommentSuccess} />
