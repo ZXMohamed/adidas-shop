@@ -75,7 +75,7 @@ const cart = createApi({
                     await queryFulfilled;
 
                     dispatch(
-                        cart.util.updateQueryData('getNextCartProducts', { user: user, count: 6 }, (draft) => {
+                        cart.util.updateQueryData('getNextCartProducts', { user: user, count: 7 }, (draft) => {
                             console.log(draft.pageParams);
                             for (const page of draft.pages) {
                                 if (page[id]) {

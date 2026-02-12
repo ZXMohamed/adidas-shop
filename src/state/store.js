@@ -28,6 +28,7 @@ import comments, { commentsMiddleware, commentsReducers } from "./server/comment
 // import rate, { rateMiddleware, rateReducers } from "./server/rate";
 import users, { usersMiddleware, usersReducers } from "./server/user";
 import selectedPage, { selectedPageReducers } from "./client/selectedPage";
+import order, { orderReducers } from "./client/order";
 
 
 // const uistate = {
@@ -316,6 +317,7 @@ export default configureStore({
         [auth.reducerPath]:authReducers,
         [comments.reducerPath]: commentsReducers,
         [users.reducerPath]: usersReducers,
+        [order.name]:orderReducers,
     },
     middleware: (defaultMiddleware) => { 
         return defaultMiddleware().concat(
