@@ -1,12 +1,33 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { addToCart, isInCart, removeFromCart } from "../../features/products/actions";
+import { addToCart, getNextCartProducts, isInCart, removeFromCart } from "../../features/products/actions";
 
 
 const cart = createApi({
     reducerPath: "cart",
     baseQuery: fakeBaseQuery(),
     endpoints: (builder) => ({
+        getNextCartProducts: builder.infiniteQuery({
+            infiniteQueryOptions: {
+                initialPageParam: null,
+                getNextPageParam: (lastPage, allPages, lastPageParam, allPageParams) => {
+                    const lastId = lastPage ? Object.keys(lastPage).at(0) : null
+                    return lastId !== lastPageParam ? lastId : undefined;
+                }
+            },
+            async queryFn({ queryArg: { user, count }, pageParam: position }) {
+                try {
+                    const res = await getNextCartProducts(user, count, position);
+                    if (res) {
+                        return { data: res }
+                    } else {
+                        return { data: null }
+                    }
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            }
+        }),
         isInCart: builder.query({
             async queryFn({ id, user }) {
                 try {
@@ -49,12 +70,33 @@ const cart = createApi({
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'cart', id: path }],
+            async onQueryStarted({ id, user }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(
+                        cart.util.updateQueryData('getNextCartProducts', { user: user, count: 6 }, (draft) => {
+                            console.log(draft.pageParams);
+                            for (const page of draft.pages) {
+                                if (page[id]) {
+                                    delete page[id];
+                                }
+                            }
+                        }
+                        )
+                    );
+                } catch (e) {
+                    console.log(e);
+                    // deletion failed → do nothing
+                    // optimistic updates would rollback here if you had them
+                }
+            }
         })
     })
 });
 
 
-export const { useLazyIsInCartQuery, useAddToCartMutation, useRemoveFromCartMutation } = cart;
+export const { useLazyIsInCartQuery, useAddToCartMutation, useRemoveFromCartMutation, useGetNextCartProductsInfiniteQuery } = cart;
 export const cartReducers = cart.reducer;
 export const cartMiddleware = cart.middleware;
 export default cart;

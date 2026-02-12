@@ -11,6 +11,7 @@ import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
 // import Loved from "./components/pages/loved/loved";
 import ForgetPassword from "./components/pages/forgetPassword/forgetPassword";
+import Cart from "./components/pages/cart/cart";
 
 
 function App() {
@@ -31,11 +32,11 @@ function App() {
               </Route>
               <Route path="search" element={<>search page</>}/>
             </Route> */}
-            {/* <Route path="/" element={ <Outlet /> }>
-              <Route path="" element={<>order</>}/>
-              <Route path="" element={<>cart</>}/>
-              <Route path="loved" element={<Loved/>}/>
-            </Route> */}
+            <Route path="/" element={ <Outlet /> }>
+              <Route path="order" element={<>order</>}/>
+              <Route path="cart" element={<Cart/>}/>
+              <Route path="loved" element={<>loved</>}/>
+            </Route>
             <Route path="about" element={<>about page</>}/>
             <Route path="forget_password" element = {<ForgetPassword/>}/>
             {/* <Route path="/" element={ <Outlet /> }> 

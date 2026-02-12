@@ -44,9 +44,9 @@ export const getNextLovedProducts = async (user, count, position) => {
     if (!count) return null;
     let dataQuery;
     if (!position) {
-        dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), limitToLast(count));
+        dataQuery = query(ref(db, paths.userLove.replace("%user%", user)), orderByKey(), limitToLast(count));
     } else {
-        dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), endAt(position), limitToLast(count));
+        dataQuery = query(ref(db, paths.userLove.replace("%user%", user)), orderByKey(), endAt(position), limitToLast(count));
     }
     const ids = await get(dataQuery);
     const data = {};
@@ -54,7 +54,7 @@ export const getNextLovedProducts = async (user, count, position) => {
         for (let id in ids.val()) {
             const product = await getProductById(id);
             if (product.exists()) {
-                Object.assign(data,product.val());
+                Object.assign(data, product.val());
             }
         }
         return data;
@@ -91,6 +91,28 @@ export const getProductLoveCount = async (id) => {
 }
 
 //*cart
+export const getNextCartProducts = async (user, count, position) => {
+    if (!count) return null;
+    let dataQuery;
+    if (!position) {
+        dataQuery = query(ref(db, paths.userCart.replace("%user%", user)), orderByKey(), limitToLast(count));
+    } else {
+        dataQuery = query(ref(db, paths.userCart.replace("%user%", user)), orderByKey(), endAt(position), limitToLast(count));
+    }
+    const ids = await get(dataQuery);
+    const data = {};
+    if (ids.exists()) {
+        for (let id in ids.val()) {
+            const product = await getProductById(id);
+            if (product.exists()) {
+                Object.assign(data, product.val());
+            }
+        }
+        return data;
+    }
+
+    return null;
+}
 export const isInCart = async (id, user) => {
     if (!id || !user) return null;
     return await get(ref(db, paths.userCart.replace("%user%", user) + "/" + id));
