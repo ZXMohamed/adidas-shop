@@ -12,6 +12,7 @@ import PageLayout from "./components/templates/pageLayout";
 // import Loved from "./components/pages/loved/loved";
 import ForgetPassword from "./components/pages/forgetPassword/forgetPassword";
 import Cart from "./components/pages/cart/cart";
+import Orders from "./components/pages/orders/orders";
 
 
 function App() {
@@ -33,7 +34,7 @@ function App() {
               <Route path="search" element={<>search page</>}/>
             </Route> */}
             <Route path="/" element={ <Outlet /> }>
-              <Route path="order" element={<>order</>}/>
+              <Route path="orders" element={<Orders/>}/>
               <Route path="cart" element={<Cart/>}/>
               <Route path="loved" element={<>loved</>}/>
             </Route>
