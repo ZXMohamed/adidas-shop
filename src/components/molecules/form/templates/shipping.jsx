@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Country, State } from "country-state-city";
 import { CircleX } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -8,8 +8,8 @@ import Select from "../../../atoms/inputs/select";
 function Shipping({ show, register, errors }) {
 
     const { t } = useTranslation();
-    
-    const [countryIsoCode, setCountryIsoCode] = useState('');
+
+    const [countryIsoCode, setCountryIsoCode] = useState("");
 
     const selectCountry = (e) => {
         setCountryIsoCode(e.target.value);
@@ -17,13 +17,13 @@ function Shipping({ show, register, errors }) {
 
     return (
         <section className={`w-full flex flex-col ${show ? "flex" : "hidden"}`} >
-            <Input type="text" placeholder={t(`form.inputs.pinCode`)} autoComplete="pinCode" { ...register("pinCode") } className="my-[10px]"/>
+            <Input type="text" placeholder={t(`form.inputs.pinCode`)} autoComplete="postal-code" { ...register("pinCode") } className="my-[10px]"/>
             { errors?.pinCode && <span className="flex gap-1 text-error text-[14px]"><CircleX size={20} /> { errors?.pinCode?.message }</span> }
             
-            <Input type="text" placeholder={t(`form.inputs.phone`)} autoComplete="phone" {...register("phone")} className="my-[10px]"/>
+            <Input type="text" placeholder={t(`form.inputs.phone`)} autoComplete="tel" {...register("phone")} className="my-[10px]"/>
             { errors?.phone && <span className="flex gap-1 text-error text-[14px]"><CircleX size={20} /> { errors?.phone?.message }</span> }
             
-            <Input type="text" placeholder={t(`form.inputs.address`)} autoComplete="address" {...register("address")} className="my-[10px]"/>
+            <Input type="text" placeholder={t(`form.inputs.address`)} autoComplete="address-line1" {...register("address")} className="my-[10px]"/>
             { errors?.address && <span className="flex gap-1 text-error text-[14px]"><CircleX size={20} /> { errors?.address?.message }</span> }
             
             <Select defaultValue={ "0" } autoComplete="country-name" {...register("country", { onChange:selectCountry, setValueAs: (value) => (value === "0" ? undefined : value)})} className="my-[10px]">

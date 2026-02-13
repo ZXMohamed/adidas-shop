@@ -48,10 +48,10 @@
         "inputs":{
             "firstName":"First Name",
             "lastName":"Last Name",
-            "age":"Age (optional)",
-            "gender":"Gender (optional)",
-            "country":"Country (optional)",
-            "state":"State (optional)",
+            "age":"Age",
+            "gender":"Gender",
+            "country":"Country",
+            "state":"State",
             "address" : "Address",
             "pinCode":"Pin Code",
             "phone":"Phone",
@@ -59,9 +59,14 @@
             "password":"Password",
             "confirmPassword":"Confirm Password",
             "photo":{
-                "title":"choose your personal photo (optional)",
+                "title":"choose your personal photo",
                 "toDo":"click here to peek a photo"
-            }
+            },
+            "selected":"Selected : ",
+            "price":"Price : ",
+            "shipping":"Shipping : ",
+            "total":"Total : ",
+            "paymentMethod":"Payment Method : "
         }
     },
     "formNavigateButtons":{
@@ -178,6 +183,18 @@
     "loved":{
         "buttons":{
             "loadMore":"Load More"
+        }
+    },
+    "cart":{
+        "title":"Cart",
+        "noMore":"No more products !",
+        "empty":"No products here yet !",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"Order"
+                }
+            }
         }
     },
     "footer":{

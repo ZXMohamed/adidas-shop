@@ -21,6 +21,11 @@
         "comment":{
             "title":"comments",
             "commentFailed":"Sending comment failed."
+        },
+        "cart":{
+            "title":"Cart",
+            "sendFailed":"Order failed, Please try again.",
+            "sendSuccess":"Order has been sent."
         }
     }
 }

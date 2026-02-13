@@ -18,11 +18,15 @@ export const cartSchema = (t) => zod.object(
         
         state: zod.string(t(`formMsgs.outOfOptions`)),
 
-        price: zod.number().gt(0, t(`formMsgs.cartItemsNotSelected`)),
-
         selected: zod.number().gt(0, t(`formMsgs.cartItemsNotSelected`)),
+        
+        price: zod.number().gt(0, t(`formMsgs.cartItemsNotSelected`)),
 
         shipping: zod.number().gt(0, t(`formMsgs.cartItemsNotSelected`)),
 
         total: zod.number().gt(cart.shipping, t(`formMsgs.cartItemsNotSelected`)),
+
+        currency: zod.string(),
+
+        paymentMethod: zod.string(),
     });

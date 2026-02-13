@@ -29,6 +29,7 @@ import comments, { commentsMiddleware, commentsReducers } from "./server/comment
 import users, { usersMiddleware, usersReducers } from "./server/user";
 import selectedPage, { selectedPageReducers } from "./client/selectedPage";
 import order, { orderReducers } from "./client/order";
+import orders, { ordersMiddleware, ordersReducers } from "./server/order";
 
 
 // const uistate = {
@@ -317,7 +318,8 @@ export default configureStore({
         [auth.reducerPath]:authReducers,
         [comments.reducerPath]: commentsReducers,
         [users.reducerPath]: usersReducers,
-        [order.name]:orderReducers,
+        [order.name]: orderReducers,
+        [orders.reducerPath]:ordersReducers
     },
     middleware: (defaultMiddleware) => { 
         return defaultMiddleware().concat(
@@ -327,7 +329,7 @@ export default configureStore({
             cartMiddleware,
             authMiddleware, commentsMiddleware,
             // rateMiddleware,
-            usersMiddleware
+            usersMiddleware, ordersMiddleware
         );
     }
 });

@@ -1,3 +1,4 @@
 {
-    "shipping":10
+    "shipping":10,
+    "paymentMethod":"Cash on Delivery"
 }

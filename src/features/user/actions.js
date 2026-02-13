@@ -9,6 +9,11 @@ export const getUserPublicDataById = async (id) => {
     return await get(ref(db, dbPaths.users + "/" + id + "/" + "public"));
 }
 
+export const getUserPrivateDataById = async (id) => {
+    if (!id) return null;
+    return await get(ref(db, dbPaths.users + "/" + id ));
+}
+
 export const createUser = async (id, data) => { 
     if (!id || !data) return null;
     

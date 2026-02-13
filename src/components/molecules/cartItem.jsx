@@ -1,31 +1,23 @@
-import { SquarePlus, X } from 'lucide-react'
+import { SquareCheckBig, SquarePlus, X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import ProductCartButton from '../atoms/buttons/productCartButton'
 
-function CartItem({ user, id, name = "", photos = "", price = 0, currency=<></>, colors = [], sizes = [], stock = 0, onAddToCart = () => { }, onRemoveFromCart = () => { } }) {
+function CartItem({ user, id, name = "", photos = "", price = 0, currency=<></>, colors = [], sizes = [], stock = 0, isInCart=false, onChange = () => { } }) {
 
 
     const [selectedAmount, setAmount] = useState(1);
     const [selectedColor, setColor] = useState(null);
     const [selectedSize, setSize] = useState(null);
 
-    const [inCart, setIsInCart] = useState(false);
-
 
     useEffect(() => {
-        if (stock > 0 && selectedAmount > 0 && selectedAmount <= stock && selectedColor && selectedSize) {
-            setIsInCart(true);
-            onAddToCart({ id, selectedAmount, selectedColor, selectedSize, price });
-        } else {
-            setIsInCart(false);
-            onRemoveFromCart(id)
-        }
+        onChange( id, price, stock, selectedAmount, selectedColor, selectedSize );
     }, [selectedAmount, selectedColor, selectedSize]);
 
 
     return (
-        <section className="w-full min-h-[120px] flex gap-1 flex-wrap justify-between items-center p-5 text-white border-b-1">
-            { inCart && <SquarePlus /> }
+        <section className="w-full min-h-[120px] flex gap-1 max-sm:flex-wrap justify-between items-center p-5 text-white border-b-1">
+            { isInCart && <SquareCheckBig /> }
             <section className="h-full flex gap-2 items-center shrink-0 w-70">
                 <img src={photos[0]} className="w-[100px] h-full"/>
                 <section className="text-white">
