@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getNextOrders, sendOrder } from "../../features/orders/action";
+import { getNextOrders, getOrderProducts, sendOrder } from "../../features/orders/action";
 
 const orders = createApi({
     reducerPath: "orders",
@@ -14,9 +14,9 @@ const orders = createApi({
                     return lastId !== lastPageParam ? lastId : undefined;
                 }
             },
-            async queryFn({ queryArg: { id, count }, pageParam: position }) {
+            async queryFn({ queryArg: { user, count }, pageParam: position }) {
                 try {
-                    const res = await getNextOrders(id, count, position);console.log(res);
+                    const res = await getNextOrders(user, count, position);console.log(res);
                     if (res.exists()) {
                         return { data: res.val() }
                     } else {console.log("aa");
@@ -42,10 +42,22 @@ const orders = createApi({
                 }
             }
         }),
+        getOrderProducts: builder.query({
+            async queryFn({ ids }) {
+                try {
+                    const res = await getOrderProducts(ids); 
+                    if (res) {
+                        return { data: res }
+                    }
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            }
+        })
     })
 });
 
-export const {useSendOrderMutation, useGetNextOrdersInfiniteQuery } = orders;
+export const {useSendOrderMutation, useGetNextOrdersInfiniteQuery, useGetOrderProductsQuery } = orders;
 export const ordersReducers = orders.reducer;
 export const ordersMiddleware = orders.middleware;
 export default orders;

@@ -197,6 +197,37 @@
             }
         }
     },
+    "orders":{
+        "title":"طلب",
+        "orderItem":{
+            "id":"الطلب Id : ",
+            "items":"عناصر : ",
+            "total":"الإجمالي : "
+        },
+        "orderDetails":{
+            "orderTitle":"طلب",
+            "id":"Id : ",
+            "selected":"عناصر : ",
+            "paymentMethod":"طريقة الدفع : ",
+            "pricingTitle":"التسعير",
+            "price":"السعر : ",
+            "shipping":"التوصيل : ",
+            "total":"الإجمالي : ",
+            "currency":"العملة : ",
+            "dateTitle":"التاريخ",
+            "dateTime":"تاريخ وقت : ",
+            "connectionTitle":"التواصل",
+            "phone":"الهاتف : ",
+            "addressTitle":"العنوان",
+            "pinCode":"رمز بريدي : ",
+            "address":"العنوان : ",
+            "state":"المحافظة : ",
+            "country":"الدولة : ",
+            "items":"العناصر"
+        },
+        "noMore":"لا يوجد المذيد",
+        "empty":"لم يتم إضافة طلبات حتي الان"
+    },
     "footer":{
         "shop":{
             "title":"المتجر",

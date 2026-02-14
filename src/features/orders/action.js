@@ -2,6 +2,7 @@ import { child, endAt, get, limitToLast, orderByKey, push, query, ref, serverTim
 import { db } from "../../services/firebase";
 import paths from "../../data/dbPaths"; 
 import { promise } from "zod";
+import { getProductById } from "../products/actions";
 
 export const sendOrder = async (user, order, orderInfo) => {
 
@@ -27,8 +28,7 @@ export const sendOrder = async (user, order, orderInfo) => {
 }
 
 export const getNextOrders = async (user, count, position) => {
-    console.log(paths.userOrders.replace("%user%", user));
-    if (!count) return null;
+    if (!count,!user) return null;
     let dataQuery;
     if (!position) {
         dataQuery = query(ref(db, paths.userOrders.replace("%user%", user)), orderByKey(), limitToLast(count));
@@ -36,16 +36,18 @@ export const getNextOrders = async (user, count, position) => {
         dataQuery = query(ref(db, paths.userOrders.replace("%user%", user)), orderByKey(), endAt(position), limitToLast(count));
     } console.log(get(dataQuery));
     return await get(dataQuery);
-    // const data = {};
-    // if (ids.exists()) {
-    //     for (let id in ids.val()) {
-    //         const product = await getProductById(id);
-    //         if (product.exists()) {
-    //             Object.assign(data, product.val());
-    //         }
-    //     }
-    //     return data;
-    // }
+}
 
-    // return null;
+export const getOrderProducts = async (ids) => {
+
+    const data = {};
+
+    for (let id of ids) {
+        const product = await getProductById(id);
+        if (product.exists()) {
+            Object.assign(data, product.val());
+        }
+    }
+
+    return Object.keys(data).length > 0 ? data : null;
 }

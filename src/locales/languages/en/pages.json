@@ -197,6 +197,37 @@
             }
         }
     },
+    "orders":{
+        "title":"Orders",
+        "orderItem":{
+            "id":"order Id : ",
+            "items":"Items : ",
+            "total":"Total : "
+        },
+        "orderDetails":{
+            "orderTitle":"Order",
+            "id":"Id : ",
+            "selected":"Selected : ",
+            "paymentMethod":"Payment Method : ",
+            "pricingTitle":"Pricing",
+            "price":"Price : ",
+            "shipping":"Shipping : ",
+            "total":"Total : ",
+            "currency":"Currency : ",
+            "dateTitle":"Date",
+            "dateTime":"Date Time : ",
+            "connectionTitle":"Connection",
+            "phone":"Phone : ",
+            "addressTitle":"Address",
+            "pinCode":"Pin Code : ",
+            "address":"Address : ",
+            "state":"State : ",
+            "country":"Country : ",
+            "items":"Items"
+        },
+        "noMore":"No more orders !",
+        "empty":"No orders here yet !"
+    },
     "footer":{
         "shop":{
             "title":"Shop",
