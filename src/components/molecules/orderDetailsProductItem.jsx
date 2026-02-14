@@ -5,7 +5,7 @@ function OrderDetailsProductItem({ id="", name = "", photos = "", price = 0, cur
 
 
     return (
-        <section className="w-full min-h-[120px] flex gap-1 max-sm:flex-wrap justify-between items-center text-white border-b-1 cursor-pointer" onClick={()=>onClick(id,{})}>
+        <section className="w-full min-h-[120px] flex gap-1 max-sm:flex-wrap justify-between items-center text-white border-b-1 cursor-pointer" onClick={onClick}>
             <section className="h-full flex gap-5 items-center shrink-0 w-70">
                 <img src={photos[0]} className="w-[70px] sm:w-[100px] h-full"/>
                 <section className="text-white">
@@ -14,10 +14,10 @@ function OrderDetailsProductItem({ id="", name = "", photos = "", price = 0, cur
                 </section>
             </section>
             <section className="flex flex-wrap gap-2 m-2 sm:w-20">
-                <div style={ { backgroundColor: color } } title={color} className={"border w-5 h-5 rounded-2xl"}></div>
+                <div style={ { backgroundColor: color } } title={color} className={"print border w-5 h-5 rounded-2xl"}></div>
             </section>
             <section className="flex flex-wrap gap-2 m-2 sm:w-31">
-                <div title={ "size : " + size } className={ "border py-1 px-2 text-[14px]"}>{ size }</div>
+                <div title={ "size : " + size } className={ "print border py-1 px-2 text-[14px]"}>{ size }</div>
             </section>
             <section className="flex items-center">
                 <X/><span>{amount}</span>

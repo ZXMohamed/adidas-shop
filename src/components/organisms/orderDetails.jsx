@@ -4,11 +4,13 @@ import { secondsToData } from '../../utils/date';
 import { useDispatch, useSelector } from 'react-redux';
 import { convertCurrency } from '../../features/currency/actions';
 import CurrencyIcon from '../atoms/currencyIcon';
-import OrderDetailsProductItem from '../molecules/search/orderDetailsProductItem';
+import OrderDetailsProductItem from '../molecules/orderDetailsProductItem';
 import { useNavigate } from 'react-router';
 import { selectedProductActions } from '../../state/client/selectedProduct';
 import { useGetOrderProductsQuery } from '../../state/server/order';
 import { Country, State } from 'country-state-city';
+import Loading from '../atoms/loading';
+import { ListX } from 'lucide-react';
 
 function OrderDetails({ selectedOrder }) {
     
@@ -28,7 +30,7 @@ function OrderDetails({ selectedOrder }) {
     }, [goto, dispatch]);
 
     return (
-        <section className={ `w-full flex flex-col gap-2 lg:mt-25 p-5 text-white h-[580px] overflow-y-scroll` } >
+        <section className={ `orderDetails w-full flex flex-col gap-2 lg:mt-25 p-5 text-white h-[580px] overflow-y-scroll` } >
                         
             <section className="flex justify-center flex-wrap pt-5">
                 <h2 className="max-sm:text-[18px]">{t(`orders.orderDetails.orderTitle`)}</h2>
@@ -112,7 +114,9 @@ function OrderDetails({ selectedOrder }) {
             </section>
 
             <section>
-                { isSuccess && Object.keys(data).map((id) => <OrderDetailsProductItem key={ id } name={ data[id].name } photos={ data[id].photos } price={ convertCurrency(rates[selectedCurrency], selectedOrder.order[id]?.price) } currency={<CurrencyIcon currency={ selectedCurrency } />} color={ selectedOrder.order[id]?.selectedColor } size={ selectedOrder.order[id]?.selectedSize } amount={ selectedOrder.order[id]?.selectedAmount } onClick={ viewProduct } />)}
+                {isLoading && <Loading/>}
+                {isError && <ListX/>}
+                { isSuccess && Object.keys(data).map((id) => <OrderDetailsProductItem key={ id } name={ data[id].name } photos={ data[id].photos } price={ convertCurrency(rates[selectedCurrency], selectedOrder.order[id]?.price) } currency={<CurrencyIcon currency={ selectedCurrency } />} color={ selectedOrder.order[id]?.selectedColor } size={ selectedOrder.order[id]?.selectedSize } amount={ selectedOrder.order[id]?.selectedAmount } onClick={ ()=>viewProduct(id,data[id]) } />)}
             </section>
 
         </section>

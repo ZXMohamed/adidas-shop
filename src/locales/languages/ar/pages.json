@@ -198,7 +198,7 @@
         }
     },
     "orders":{
-        "title":"طلب",
+        "title":"الطلبات",
         "orderItem":{
             "id":"الطلب Id : ",
             "items":"عناصر : ",

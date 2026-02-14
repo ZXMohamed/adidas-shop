@@ -34,7 +34,7 @@ function UserOrders({selectOrder}) {
     }
 
     return (
-        <section className="flex flex-col gap-y-5 h-[580px]">
+        <section className="orders flex flex-col gap-y-5 h-[580px]">
             <section className="p-2 text-white flex justify-center">
                 { isFetching && <Loading /> }
                 { (isSuccess && Object.keys(items).length == 0) && <span >{ t(`orders.empty`) }</span> }
