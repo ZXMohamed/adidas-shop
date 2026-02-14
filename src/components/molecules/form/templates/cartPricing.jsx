@@ -33,26 +33,26 @@ function CartPricing({ show, errors, setValue}) {
     }, [order.order]);
 
     return (
-        <section className={`w-full flex flex-col gap-10 text-white ${show ? "flex" : "hidden"}`} >
+        <section className={`w-full flex flex-col gap-5 sm:gap-10 text-white ${show ? "flex" : "hidden"}`} >
             <section className="flex justify-between items-center flex-wrap border-b-1">
-                <h2>{t(`form.inputs.selected`)}</h2>
-                <h3>{ Object.keys(order.order).length}</h3>
+                <h2 className="max-sm:text-[16px]">{t(`form.inputs.selected`)}</h2>
+                <h3 className="max-sm:text-[14px]">{ Object.keys(order.order).length}</h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b-1">
-                <h2>{t(`form.inputs.price`)}</h2>
-                <h3>{convertCurrency(rates[selectedCurrency], price)} <CurrencyIcon currency={selectedCurrency}/></h3>
+                <h2 className="max-sm:text-[16px]">{t(`form.inputs.price`)}</h2>
+                <h3 className="max-sm:text-[14px]">{convertCurrency(rates[selectedCurrency], price)} <CurrencyIcon currency={selectedCurrency}/></h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b-1">
-                <h2>{t(`form.inputs.shipping`)}</h2>
-                <h3>{convertCurrency(rates[selectedCurrency],cart.shipping)} <CurrencyIcon currency={selectedCurrency}/></h3>
+                <h2 className="max-sm:text-[16px]">{t(`form.inputs.shipping`)}</h2>
+                <h3 className="max-sm:text-[14px]">{convertCurrency(rates[selectedCurrency],cart.shipping)} <CurrencyIcon currency={selectedCurrency}/></h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b-1">
-                <h2>{t(`form.inputs.total`)}</h2>
-                <h3>{convertCurrency(rates[selectedCurrency],cart.shipping + price)} <CurrencyIcon currency={selectedCurrency}/></h3>
+                <h2 className="max-sm:text-[16px]">{t(`form.inputs.total`)}</h2>
+                <h3 className="max-sm:text-[14px]">{convertCurrency(rates[selectedCurrency],cart.shipping + price)} <CurrencyIcon currency={selectedCurrency}/></h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b-1">
-                <h2>{t(`form.inputs.paymentMethod`)}</h2>
-                <h3>{cart.paymentMethod}</h3>
+                <h2 className="max-sm:text-[16px]">{t(`form.inputs.paymentMethod`)}</h2>
+                <h3 className="max-sm:text-[14px]">{cart.paymentMethod}</h3>
             </section>
         </section>
     )

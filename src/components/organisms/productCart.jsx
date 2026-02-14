@@ -50,7 +50,7 @@ function ProductCart() {
                 { (isSuccess && Object.keys(items).length == 0) && <span >{ t(`cart.empty`) }</span> }
                 { isError && <ListX size={50}/>}
             </section>
-            <section ref={ cartPool } className="h-[500px] overflow-y-scroll" onScroll={fetchOnScrollDown}>
+            <section ref={ cartPool } className="h-[500px] overflow-y-scroll overflow-x-hidden" onScroll={fetchOnScrollDown}>
                 { isSuccess && Object.keys(items).reverse().map((id) => <CartItem key={id} user={user.id} id={ id} name={items[id].name} colors={items[id].color} sizes={items[id].size} stock={items[id].stock} photos={items[id].photos} price={ convertCurrency(rates[selectedCurrency], items[id].price) } currency={<CurrencyIcon currency={selectedCurrency}/> } isInCart={Object.hasOwn(order.order,id)} onChange={onChange} />)}
             </section>
             <section className="flex justify-center w-full text-white">

@@ -45,6 +45,7 @@ const CartForm = ({ children }) => {
     useEffect(() => {
         if (isSuccess) {
             cartSuccessMessage(t);
+            goto("/orders");
         } else if (isError) {
             cartFailedMessage(t);
         }
@@ -60,8 +61,8 @@ const CartForm = ({ children }) => {
     }
     return (
         <>
-            <section className="w-full px-2 lg:px-10 pt-8 lg:pt-15 pb-10 flex flex-col gap-5 lg:gap-10">
-            <Steps current={ step } count={ totalSteps } />
+            <section className="w-full px-2 lg:px-10 pt-8 lg:pt-15 pb-10 flex flex-col items-center gap-5 lg:gap-10">
+                <Steps current={ step } count={ totalSteps } />
                 <form id={formId} className="relative flex items-center flex-col w-full min-h-[300px] lg:min-h-[400px] 2xl:px-10 overflow-hidden " autoComplete="on" onSubmit={handleSubmit(onSubmit,onInvalid)}>
                     {
                         React.Children.map(children, (child, inx) =>{

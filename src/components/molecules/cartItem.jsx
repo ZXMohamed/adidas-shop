@@ -16,13 +16,13 @@ function CartItem({ user, id, name = "", photos = "", price = 0, currency=<></>,
 
 
     return (
-        <section className="w-full min-h-[120px] flex gap-1 max-sm:flex-wrap justify-between items-center p-5 text-white border-b-1">
+        <section className="w-full min-h-[120px] flex gap-y-3 gap-x-1 sm:gap-1 max-sm:flex-wrap justify-between items-center p-5 text-white border-b-1">
             { isInCart && <SquareCheckBig /> }
             <section className="h-full flex gap-2 items-center shrink-0 w-70">
-                <img src={photos[0]} className="w-[100px] h-full"/>
+                <img src={photos[0]} className="w-[80px] sm:w-[100px] h-full"/>
                 <section className="text-white">
-                    <h2 className="">{name}</h2>
-                    <h3>{ price } { currency }</h3>
+                    <h2 className="max-sm:text-[16px]">{name}</h2>
+                    <h3 className="max-sm:text-[14px]">{ price } { currency }</h3>
                 </section>
             </section>
             <section className="flex flex-wrap gap-2 w-20">
