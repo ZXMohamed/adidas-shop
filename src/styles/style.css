@@ -326,6 +326,9 @@
 }
 
 @media print {
+  *{
+    color: #000000;
+  }
   nav,footer,.orders{
     display: none;
   }
@@ -339,7 +342,6 @@
   .print{
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    color: #000000;
   }
   .font-brand {
     font-family: var(--font-brand);
