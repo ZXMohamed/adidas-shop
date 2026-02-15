@@ -10,6 +10,7 @@ import { useGetUserPrivateDataByIdQuery } from "../../state/server/user";
 import { useSelector } from "react-redux";
 import { cartFailedMessage, cartFormDirtyInputMessage, cartSuccessMessage } from "../../msgs/cart";
 import { useSendOrderMutation } from "../../state/server/order";
+import Wait from "./wait";
 
 
 const CartForm = ({ children }) => {
@@ -61,6 +62,7 @@ const CartForm = ({ children }) => {
     }
     return (
         <>
+            {isLoading && <Wait/>}
             <section className="w-full px-2 lg:px-10 pt-8 lg:pt-15 pb-10 flex flex-col items-center gap-5 lg:gap-10">
                 <Steps current={ step } count={ totalSteps } />
                 <form id={formId} className="relative flex items-center flex-col w-full min-h-[300px] lg:min-h-[400px] 2xl:px-10 overflow-hidden " autoComplete="on" onSubmit={handleSubmit(onSubmit,onInvalid)}>
@@ -73,7 +75,7 @@ const CartForm = ({ children }) => {
                         })
                     }
                 </form>
-                <FormNavigateButtons form={ formId } step={ step } totalSteps={ totalSteps } onNavigate={ setStep } disabled={ isSubmitting } submitTitle={ t(`cart.form.buttons.submit.title`) }/>
+                <FormNavigateButtons form={ formId } step={ step } totalSteps={ totalSteps } onNavigate={ setStep } disabled={ isSubmitting || isLoading } submitTitle={ t(`cart.form.buttons.submit.title`) }/>
             </section>
         </>
     )

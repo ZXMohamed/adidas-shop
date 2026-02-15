@@ -6,6 +6,7 @@ import { addToCart, getNextCartProducts, isInCart, removeFromCart } from "../../
 const cart = createApi({
     reducerPath: "cart",
     baseQuery: fakeBaseQuery(),
+    tagTypes: ['update'],
     endpoints: (builder) => ({
         getNextCartProducts: builder.infiniteQuery({
             infiniteQueryOptions: {
@@ -26,7 +27,9 @@ const cart = createApi({
                 } catch (error) {
                     return { error: error.messages }
                 }
-            }
+            },
+            //*when send order the cart products stock value should be updated
+            providesTags: ['update'] 
         }),
         isInCart: builder.query({
             async queryFn({ id, user }) {

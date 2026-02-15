@@ -1,6 +1,7 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { sendOrder } from "../../features/orders/action";
+import cart from "./cart";
 
 const orders = createApi({
     reducerPath: "orders",
@@ -19,7 +20,16 @@ const orders = createApi({
                 } catch (error) {
                     return { error: error.messages }
                 }
-            }
+            },
+            async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+                try {
+                    //*when send order the cart products stock value should be updated
+                    await queryFulfilled;
+                    dispatch(cart.util.invalidateTags(['update']));
+                } catch { 
+
+                }
+            },
         }),
     })
 });
