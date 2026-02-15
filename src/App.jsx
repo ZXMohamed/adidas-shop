@@ -1,11 +1,11 @@
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
-import Home from "./components/pages/home/home";
+// import Home from "./components/pages/home/home";
 import Store from "./components/pages/store/store";
-import Signup from "./components/pages/signup/signup";
+// import Signup from "./components/pages/signup/signup";
 import Notfound from "./components/pages/notfound/notfound";
-import Product from "./components/pages/product/product";
-import ProductDetails from "./components/organisms/productDetails";
-import ProductComments from "./components/organisms/productComments";
+// import Product from "./components/pages/product/product";
+// import ProductDetails from "./components/organisms/productDetails";
+// import ProductComments from "./components/organisms/productComments";
 import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
