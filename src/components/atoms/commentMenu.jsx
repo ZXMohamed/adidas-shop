@@ -14,7 +14,7 @@ const CommentMenu = memo(({ id, user, product, comment, hideComment }) => {
 
     return (
         <Popover className="relative">
-            <PopoverButton><EllipsisVertical size={ 25 } strokeWidth={ 2 } /></PopoverButton>
+            <PopoverButton className="cursor-pointer"><EllipsisVertical size={ 25 } strokeWidth={ 2 } /></PopoverButton>
             <PopoverPanel anchor="bottom" className="flex flex-col bg-secondary p-3 rounded-2xl w-[150px] shadow-2xl">
                 { comment.uid == user && <MenuDeleteItem id={ id } user={ user } product={ product } comment={ comment } hideComment={hideComment} /> }
                 <MenuReportItem id={ id } user={ user } product={ product } comment={ comment } />
@@ -50,7 +50,7 @@ const MenuDeleteItem = ({id, user, product, comment, hideComment}) => {
         <button className="flex gap-2 hover:bg-muted dark:hover:bg-accent p-2 rounded-xl cursor-pointer text-primary-text" onClick={ remove }>
             {
                 isLoading?
-                    <Spinner color="secondary" size="sm">Loading...</Spinner>
+                    <><Spinner color="primary-text"/> {t(`product.comments.comment.menu.items.delete`)}</>
                     :
                     <><Trash2 size={ 20 } strokeWidth={ 2 } /> {t(`product.comments.comment.menu.items.delete`)}</>
             }

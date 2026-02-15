@@ -47,7 +47,6 @@ function ProductComments() {
                 </Link>
             </section>
             <section className="w-[100%] flex justify-center">
-                {isFetching && <Loading />}
                 { (isSuccess && Object.keys(list).length === 0) && (<div>{ t(`product.comments.empty`) }</div>)}
                 { isError && <span className="text-error"><ListX size={ 50} /></span>}
             </section>
@@ -56,6 +55,7 @@ function ProductComments() {
                 {isSuccess && Object.keys(list).map((id) => ( <Comment key={id} id={id} data={list[id]} product={product.id} />))}
             </section>
             <section className="w-[100%] flex justify-center">
+                {isFetching && <Loading />}
                 {(!isFetching && !hasNextPage) && <div>{ t(`product.comments.scrollEnd`) }</div>}
             </section>
             <section className="flex justify-center items-center w-full absolute bottom-2">
@@ -91,7 +91,7 @@ function SendComment({ onCommentSuccess = () => { } }) {
 
     useEffect(() => {
         if (isSuccess) {
-            onCommentSuccess({ ...data });
+            onCommentSuccess({ id: data.id, comment: { ...data.comment, date: "now" } });
             resetField("comment")
         }
         else if (isError) {

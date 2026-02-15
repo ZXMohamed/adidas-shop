@@ -1,5 +1,5 @@
 import { db } from "../../services/firebase";
-import { child, endAt, get, increment, limitToLast, orderByKey, push, query, ref, remove, set, update } from "firebase/database"
+import { child, endAt, get, increment, limitToLast, orderByKey, push, query, ref, remove, serverTimestamp, set, update } from "firebase/database"
 import paths from "../../data/dbPaths"; 
 
 
@@ -25,8 +25,8 @@ export const sendComment = async (user, product, text) => {
         pid: product,
         loved: 0,
         text: text,
+        date: serverTimestamp()
     }
-
     return {
         id: cid,
         comment: data,

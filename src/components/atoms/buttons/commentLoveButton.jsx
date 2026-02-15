@@ -57,7 +57,7 @@ const CommentLoveButton = memo(({ id, user, product, count: loveCount }) => {
                     <Spinner color="loved"/>
                     :
                     <>
-                        <Heart size={ 25 } strokeWidth={ 1 } /> <span>{ normalize(count) }</span>
+                        <Heart size={ 25 } strokeWidth={ 1 } /> <span className="text-[14px]">{ normalize(count) }</span>
                     </>
             }
             { (cantKnow || brothers || cantForget) && <>error</> }

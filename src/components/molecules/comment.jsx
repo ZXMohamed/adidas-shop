@@ -3,7 +3,8 @@ import CommentLoveButton from "../atoms/buttons/commentLoveButton";
 import CommentMenu from "../atoms/commentMenu";
 import { useGetUserByIdQuery } from "../../state/server/user";
 import { useOutletContext } from "react-router";
-import { CircleUser } from "lucide-react";
+import { CircleUser, Timer } from "lucide-react";
+import { secondsToData } from "../../utils/date";
 
 
 
@@ -24,10 +25,11 @@ function Comment({ id, data, product }) {
           <CircleUser size={ 30 } className="mx-3" />
           }
         <section className="flex-1 text-[14px]">
-          <h6>{commentOwner.name}</h6>
+          <h2 className="text-[14px] flex flex-row">{ commentOwner.name }</h2>{/*//$time date */}
           <p className="text-[14px] sm:text-[16px]">
             {data.text}
           </p>
+          <section className="text-[12px] mx-2 flex items-center gap-x-1"> <Timer size={ 15 } /> { data.date === "now" ? "now" : secondsToData(data.date).dateTime }</section>
           <section className=" w-full flex justify-end items-center gap-5 pr-[10px] text-primary-text " >
             <CommentLoveButton id={id} user={user.id} product={product} count={data.loved} />
             <CommentMenu id={ id } user={ user.id } product={ product } comment={ data } hideComment={setHidden} />
