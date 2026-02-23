@@ -16,9 +16,13 @@ function LoginForm() {
 
     const { t, i18n } = useTranslation();
 
-    const [login, { isSuccess, isLoading, isError, data }] = useLoginMutation();
+    const ui = useSelector(store => store.ui);
 
-    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty, dirtyFields }, reset, trigger, resetField } = useForm({
+    const dispatch = useDispatch();
+
+    const [login, { isSuccess: loginSuccess, isLoading: loginLoading, isError: loginError }] = useLoginMutation();
+
+    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty, dirtyFields }, trigger, resetField } = useForm({
         resolver: zodResolver(loginSchema(t)),
         mode: 'onChange',
         defaultValues: {
@@ -28,14 +32,10 @@ function LoginForm() {
         }
     });
 
-    const ui = useSelector(store => store.ui);
-
-    const dispatch = useDispatch();
-
     useEffect(() => {
-        !ui.showLoginForm && resetField("email")
-        !ui.showLoginForm && resetField("password")
-        !ui.showLoginForm && resetField("rememberMe")
+        !ui.showLoginForm && resetField("email");
+        !ui.showLoginForm && resetField("password");
+        !ui.showLoginForm && resetField("rememberMe");
     }, [ui.showLoginForm]);
     
     useEffect(() => {
@@ -43,38 +43,45 @@ function LoginForm() {
     }, [i18n.language]);
     
     useEffect(() => {
-        if (isSuccess) {
+        if (loginSuccess) {
             dispatch(uiActions.showLoginForm({ value: false }));
         }
-        else if (isError) {
+        else if (loginError) {
             loginFailedMessage(t);
         }
-    }, [isSuccess, isError]);
+    }, [loginSuccess, loginError]);
     
     const onSubmit = (data) => {
-        login({ email: data.email, password: data.password, remember: data.rememberMe }).unwrap();
+        login({ email: data.email, password: data.password, remember: data.rememberMe });
     }
     
     return (
         <form onSubmit={ handleSubmit(onSubmit) }>
-            <Input type="email" placeholder={t(`home.login.form.inputs.email`)} autoComplete="email" { ...register('email') } disabled={ isSubmitting } />
-            {errors.email && <p className="text-error mb-2">{ errors.email.message }</p>}
-            <PasswordInput placeholder={t(`home.login.form.inputs.password`)} {...register('password')} disabled={isSubmitting}/>
-            {errors.password && <p className="text-error mb-2">{ errors.password.message }</p>}
+            
+            <Input type="email" placeholder={ t(`home.hero.login.form.inputs.email`) } autoComplete="email" { ...register('email') } disabled={ isSubmitting } />
+            { errors.email && <p className="text-error mb-2">{ errors.email.message }</p> }
+            
+            <PasswordInput placeholder={t(`home.hero.login.form.inputs.password`)} autoComplete="current-password" {...register('password')} disabled={isSubmitting}/>
+            { errors.password && <p className="text-error mb-2">{ errors.password.message }</p> }
+            
             <section className="w-full h-[65px] flex justify-between items-center mb-[5%]">
-                <label htmlFor="rememberMe" className="text-white" style={ { fontSize: "16px" } }>
-                <input type="checkbox" className="me-2" id="rememberMe" {...register('rememberMe')} disabled={isSubmitting} />
-                    {t(`home.login.form.inputs.rememberMe`)}
+
+                <label htmlFor="rememberMe" className="text-white text-[16px]">
+                    <input type="checkbox" className="me-2" id="rememberMe" {...register('rememberMe')} disabled={isSubmitting} />
+                    {t(`home.hero.login.form.inputs.rememberMe`)}
                 </label>
-                <Button type='submit' disabled={ isSubmitting || isLoading }>
+                
+                <Button type='submit' disabled={ isSubmitting || loginLoading }>
                     {
-                        (isSubmitting || isLoading) ?
+                        (isSubmitting || loginLoading) ?
                             <Spinner color="text-primary"/>
                             :
-                            t(`home.login.form.submit.title`)
+                            t(`home.hero.login.form.submit.title`)
                     }
                 </Button>
+            
             </section>
+
         </form>
     )
 }

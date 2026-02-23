@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 
 const Rate = ({ rate }) => {
 
-    if (!rate) return <></>;
-
     const [stars, setStars] = useState(null);
 
     useEffect(() => {        

@@ -28,6 +28,8 @@
 
   --color-primary-border: #A6A6A6;
 
+  --color-backLight:#66666633;
+
   --color-opacityDark:#222a358f;
   --color-opacityLowDark:#ffffffaa;
 
@@ -43,6 +45,9 @@
   --breakpoint-3xl: 1600px;
 
   --glassHover : inset 0px 0px 5px var(--color-primary);
+
+  --backLightLow : drop-shadow(0px 0px 40px var(--color-backLight));
+  --backLightHigh : drop-shadow(0px 0px 60px var(--color-backLight));
 
   --serviceHeaderStyle1: linear-gradient( 191.5deg, transparent 0% 26%, var(--color-primary) 26.5% 70%, transparent 70.5% ), linear-gradient( 182deg, transparent 0% 60%, var(--color-primary) 60% 93%, transparent 93.5% );
   --serviceBodyStyle1: linear-gradient(182deg, transparent 0% 35%, #00000080 35.5%, #00000073 37%, #00000017 38%, transparent 40%), linear-gradient(180deg, transparent 0% 25%, var(--color-secondary) 25% 80%, transparent 80%),linear-gradient(184.5deg, transparent 0% 60%, var(--color-secondary) 60% 94.5%, transparent 94.9%);
@@ -79,6 +84,39 @@
 @layer base {
   #root{
     --color-success: #00aa00;
+  }
+  .dark{
+    --color-primary: #404040;
+    --color-primary-opacity: #404040aa;
+    --color-secondary: #363636;
+    --color-accent: #707070;
+    --color-muted: #363636;
+    --color-muted-opacity: #404040ee;
+  
+    --color-info: #0095c2;
+    --color-success: #00aa00;
+    --color-error: #cc0000;
+  
+    --color-loved: #cc0000;
+    --color-rate: #eeb500;
+    --color-stock: #ffffff;
+    --color-cart: #101010;
+    --color-price: #ffffff;
+  
+    --color-bg: #202020;
+  
+    --color-primary-text: #f1f1f1;
+    --color-muted-text: #aaaaaa;
+  
+    --color-primary-border: #A6A6A6;
+  
+    --color-backLight:#ffffffbb;
+
+    --color-opacityDark:#222a358f;
+    --color-opacityLowDark:#40404055;
+  
+    --glass-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #f1f1f1;
+    --solid-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #f1f1f1;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-header);
@@ -128,9 +166,9 @@
   *::-webkit-scrollbar-thumb:hover {
     border-radius: 1vw;
   }
-
+  
   html.dark {
-    background-color: var(--colors-primary);
+    background-color: var(--color-primary);
   }
   body {
     overflow-x: hidden;
@@ -142,7 +180,7 @@
     overflow-y: scroll;
   }
   body.dark{
-    background-color: var(--colors-primary);
+    background-color: var(--color-primary);
   }
 
   a:link,
@@ -154,82 +192,47 @@
     text-decoration: unset;
     font-weight: 900;
   }
-  a.active{/*//$react router active link class */
+  a.active{
     font-size: 20px;
     font-weight: 900;
-  }
-
-  .dark{
-    --color-primary: #404040;
-    --color-primary-opacity: #404040aa;
-    --color-secondary: #363636;
-    --color-accent: #707070;
-    --color-muted: #363636;
-    --color-muted-opacity: #404040ee;
-
-    --color-info: #0095c2;
-    --color-success: #00aa00;
-    --color-error: #cc0000;
-
-    --color-loved: #cc0000;
-    --color-rate: #eeb500;
-    --color-stock: #ffffff;
-    --color-cart: #101010;
-    --color-price: #ffffff;
-
-    --color-bg: #202020;
-
-    --color-primary-text: #f1f1f1;
-    --color-muted-text: #aaaaaa;
-
-    --color-primary-border: #A6A6A6;
-
-    --color-opacityDark:#222a358f;
-    --color-opacityLowDark:#404040aa;
-
-    --glass-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #f1f1f1;
-    --solid-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #f1f1f1;
   }
 }
 
 @layer components{
+  .navBarLink{
+    @apply px-3 xl:px-5 text-primary-text text-[18px] min-[1100px]:text-[14px] flex min-[1100px]:flex-col items-center gap-x-3 min-[1100px]:justify-center min-[1100px]:items-center;
+  }
+  .navBarSearchButton{
+    @apply p-0 text-primary-text bg-primary;
+  }
+  .navBarSearchState{
+    @apply bg-accent text-primary-text mb-1 rounded-lg px-5 py-3;
+  }
+  .navBarLink>svg{
+    @apply size-[24px] min-[1100px]:size-[18px];
+  }
+  .contentOption{
+    @apply flex gap-2 px-2 items-center text-primary-text;
+  }
+  .contentOptionIcon{
+    @apply w-7 h-7 flex items-center;
+  }
+  .contentOptionButton{
+    @apply flex items-center gap-2 bg-accent p-1 px-2 min-[1100px]:px-1.5 rounded-md text-[16px] min-[1100px]:text-[14px];
+  }
+  .contentOptionButton>svg{
+    @apply size-[18px] min-[1100px]:size-[14px];
+  }
+  .navBarAuthButton{
+    @apply bg-muted p-0 max-[1100px]:w-10 max-[1100px]:h-10;
+  }
   .navButton{
-    cursor: pointer;
-    border-radius: 20px;
-    padding: 10px;
-    color: var(--color-primary-text);
-    justify-content: center;
-    align-items: center;
+    @apply cursor-pointer rounded-[20px] p-[10px] text-primary-text flex justify-center items-center;
   }
-
-  .navButtons-big
-  {
-    width: 400px;
-    height: 60px;
-    display: flex;
-    gap: 30px;
-    justify-content: end;
+  .aboutParagraph{
+    @apply w-[90%] [&>div]:text-[18px] [&>div]:sm:text-[24px] [&>div]:text-primary-text flex flex-wrap;
   }
-  .navButtons-big>div,.navButtons-big>a
-  {
-    background-color: var(--colors-accent);
-    height: 60px;
-    width: 60px;
-    display: flex;
-    font-size: 24px;
-    box-shadow: var(--glass-button);
-  }
-  .navButtons-small>div,.navButtons-small>a
-  { 
-    width: 50px;
-    height: 50px;
-    background-color: var(--colors-primary);
-    margin: 0px 7px;
-    display: inline-flex;
-    font-size: 20px;
-    box-shadow: var(--solid-button);
-  }
-}
+} 
 
 
 @media (max-width: 1920px) {
@@ -268,6 +271,13 @@
     box-shadow: var(--glassHover);
   }
 
+  .animate-backLightGlow{
+    animation-name: backLightGlow;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
   .serviceHeaderStyle1{
     background: var(--serviceHeaderStyle1);
   }
@@ -288,12 +298,27 @@
   }
 
   .animateFast{
+    transition-timing-function: unset;
     transition-duration: 0.3s;
   }
   .animateMid{
+    transition-timing-function: unset;
     transition-duration: 0.5s;
   }
   .animateSlow{
+    transition-timing-function: unset;
     transition-duration: 1s;
+  }
+}
+
+@keyframes backLightGlow {
+  0%{
+    filter:var(--backLightLow);
+  }
+  50%{
+    filter:var(--backLightHigh);
+  }
+  100%{
+    filter:var(--backLightLow);
   }
 }

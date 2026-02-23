@@ -14,12 +14,17 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import "swiper/css/autoplay";
 
+import "./config/aos.js"
+
 import { applyTheme } from './theme/theme.js';
+import UserProvider from './contexts/userProvider.jsx';
 
 applyTheme();
 
 createRoot(document.getElementById('root')).render(
   <Provider store={ store }>
-    <App />
+    <UserProvider>
+      <App />
+    </UserProvider>
   </Provider>
 )

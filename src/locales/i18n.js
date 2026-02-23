@@ -7,6 +7,7 @@ import AR_FormMsgs from "./languages/ar/formMsgs.json";
 import EN_Pages from "./languages/en/Pages.json";
 import EN_Alert from "./languages/en/alert.json";
 import EN_FormMsgs from "./languages/en/formMsgs.json";
+import { setDocumentLanguageAttributes } from '../utils/documentLanguage';
 
 const resources = {
     en: {
@@ -17,12 +18,11 @@ const resources = {
     }
 };
 
-i18n
-    .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-        resources,
-        fallbackLng: "en",
-    });
+
+i18n.on('initialized', (options) => { setDocumentLanguageAttributes(i18n.resolvedLanguage); });
+
+i18n.use(LanguageDetector).use(initReactI18next).init({ resources, fallbackLng: "en" });
+
+i18n.on('languageChanged', (language) => { setDocumentLanguageAttributes(language); });
 
 export default i18n;

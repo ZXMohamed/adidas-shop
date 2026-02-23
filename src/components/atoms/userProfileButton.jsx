@@ -1,18 +1,22 @@
 import React from 'react';
-import { CircleUser } from 'lucide-react';
+import { AlertCircleIcon, CircleUser } from 'lucide-react';
 import CircleButton from './buttons/circleButton';
-import { useGetUserByIdQuery } from '../../state/server/user';
+import { useGetUserPublicDataByIdQuery } from '../../state/server/user';
+import Spinner from './spinner';
 
-const UserProfileButton = ({ user }) => {console.log(user);
-    const { isSuccess: userDataSuccess, isError: userDataError, isLoading: userDataLoading, data: commentOwner } = useGetUserByIdQuery({ id: user.id });
+const UserProfileButton = ({ user }) => {
+
+    const { isSuccess: userDataSuccess, isError: userDataError, isLoading: userDataLoading, data: userData } = useGetUserPublicDataByIdQuery({ id: user.id });
 
     return (
-        <CircleButton>
-            { commentOwner?.photo && userDataSuccess ?
-                <img src={ commentOwner?.photo } className='rounded-2xl object-cover w-full h-full'/>
+        <CircleButton className="max-[1100px]:w-12 max-[1100px]:h-12">
+            { userData?.photo && userDataSuccess ?
+                <img src={ userData.photo } className='rounded-full object-cover w-full h-full'/>
                 :
                 <CircleUser size={ 20 } strokeWidth={ 3 } className='text-primary-text' />
             }
+            {userDataLoading && <Spinner color='text-primary'/>}
+            {userDataError && <AlertCircleIcon/>}
         </CircleButton>
     )
 };

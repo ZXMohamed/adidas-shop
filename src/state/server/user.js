@@ -1,20 +1,24 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getPublicDataById } from "../../features/user/action";
+import { getUserPublicDataById } from "../../features/user/action";
 
 
 const users = createApi({
     reducerPath: "users",
     baseQuery: fakeBaseQuery(),
     endpoints: (builder) => ({
-        getUserById: builder.query({
+        getUserPublicDataById: builder.query({
             async queryFn({ id }) {
                 try {
-                    const res = await getPublicDataById(id);
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {
-                        return { data: null }
+                    const res = await getUserPublicDataById(id);
+                    if (res.error) {
+                        throw res.error
+                    } else {           
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -26,7 +30,7 @@ const users = createApi({
 
 
 
-export const { useGetUserByIdQuery } = users;
+export const { useGetUserPublicDataByIdQuery } = users;
 export const usersReducers = users.reducer;
 export const usersMiddleware = users.middleware;
 export default users;

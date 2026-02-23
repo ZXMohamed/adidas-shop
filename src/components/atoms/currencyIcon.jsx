@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import icons from 'currency-icons'
 
-function CurrencyIcon({ currency }) {//$currency error send msg (?)
+function CurrencyIcon({ currency }) {
 
   const [symbol, setSymbol] = useState(icons[currency]?.symbol);
   

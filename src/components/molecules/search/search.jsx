@@ -1,79 +1,97 @@
-import React, { memo, useDeferredValue, useState } from 'react';
-import SearchItem from './searchItem';
-import { useTranslation } from 'react-i18next';
-import { Search as SearchIcon, SlidersHorizontal } from 'lucide-react';
-import { useSearchQuery } from '../../../state/server/product';
-import Loading from '../../atoms/loading';
-import CircleButton from '../../atoms/buttons/circleButton';
-import { Listbox, ListboxButton, ListboxOption, ListboxOptions} from '@headlessui/react';
+import React, { useCallback, useDeferredValue, useState } from "react";
+import SearchItem from "./searchItem";
+import { useTranslation } from "react-i18next";
+import { Search as SearchIcon } from "lucide-react";
+import { useSearchQuery } from "../../../state/server/product";
+import Loading from "../../atoms/loading";
+import CircleButton from "../../atoms/buttons/circleButton";
+import useConvertCurrency from "../../../hooks/useConvertCurrency";
+import Label from "../../atoms/label";
+import search from "../../../data/search.json";
+import SearchFilterSelect from "./searchFilterSelect";
 
+const Search = () => {
+  const { t } = useTranslation();
 
-const Search = memo(() => {
+  const convertCurrency = useConvertCurrency();
 
-    const { t } = useTranslation();
-    
-    const [searchQuery, setSearchQuery] = useState('');
-    const deferredSearchQuery = useDeferredValue(searchQuery);
-    
-    const [filter, setFilter] = useState("name");
+  const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
 
-    const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
-    const toggleSearchResult = () => setSearchDropdownOpen(!searchDropdownOpen);
+  const [filter, setFilter] = useState(search.filter[0]);
 
-    const { data, isSuccess, isError, isLoading } = useSearchQuery({ searchString: deferredSearchQuery, filter: filter });
+  const { data: searchResults, isSuccess: searchResultsSuccess, isError: searchResultsError, isLoading: searchResultsLoading, error: searchResultsErrorMessage } = useSearchQuery({ searchString: deferredSearchQuery, filter: filter });
 
-    return (
-        <section className="flex lg:flex-nowrap flex-wrap gap-3 items-center" onBlur={ (e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) {
-                setSearchDropdownOpen(false)
-            }
-        } }>
+  const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
+  const toggleSearchResult = () => setSearchDropdownOpen(!searchDropdownOpen);
 
-            <section className='relative top-0 flex flex-col items-center animate-faster' >
-                <input type="search" placeholder={ t(`nav.searchBar.placeholder`) } className="w-full sm:w-100 lg:w-70 xl:w-100 h-9 bg-bg rounded-2xl px-4 text-primary-text placeholder:text-muted-text hover:shadow-none!" onChange={ (e) => { setSearchQuery(e.currentTarget.value) } } onFocus={()=>{setSearchDropdownOpen(true)}} value={ searchQuery } />
-                { searchDropdownOpen && <ul className='absolute z-1100 top-[35px] w-[95%] sm:w-100 bg-primary-opacity rounded-2xl mt-2'>
-                    { isLoading && <Loading /> }
-                    { (isSuccess && data) ?
-                        Object.keys(data).map((item) => <SearchItem key={ item } id={ item } name={ data[item].name } price={ data[item].price } photo={ data[item].photos[0] } sumRate={ data[item]["sum-rate"] } nRate={ data[item]["n-rate"] } />)
-                        :
-                        <><SearchFilter filter={ filter } /><EmptyResult filter={ filter } /></>
-                    }
-                    { isError && <>error</> }
-                </ul> }
-            </section>
-            
-            <CircleButton className="p-0 text-primary-text bg-primary" onClick={ () => toggleSearchResult() }>
-                <SearchIcon size={ 18 } strokeWidth={ 3 } />
-            </CircleButton>
+  const openDropDown = () => {
+    setSearchDropdownOpen(true);
+  };
 
-            <Listbox as="div" placement={ "bottom-start" } className=''>
-                <ListboxButton as="div">
-                    <CircleButton className="p-0 text-primary-text bg-primary">
-                        <SlidersHorizontal size={ 18 } strokeWidth={ 3 } />
-                    </CircleButton>
-                    </ListboxButton>
-                    <ListboxOptions anchor="bottom" className='bg-accent p-1 rounded-lg'>
-                    <ListboxOption value="Name" className='hover:bg-secondary px-3 py-2 rounded-lg text-primary-text' onClick={ () => { setFilter("name"); } }>{ t(`nav.searchBar.filter.title`) + t(`nav.searchBar.filter.methods.${filter}`) }</ListboxOption>
-                </ListboxOptions>
-            </Listbox>
+  const closeDropDown = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setSearchDropdownOpen(false);
+    }
+  };
 
-        </section>
-    )
-});
+  const typeSearchQuery = (e) => {
+    setSearchQuery(e.currentTarget.value);
+  };
 
-export default Search
+  const onChangeFilter = useCallback((selectedFilter) => {
+    setFilter(selectedFilter);
+  }, []);
 
-function SearchFilter({filter}) {
-    const { t } = useTranslation();
-    return (
-        <li className="px-5 py-3 mb-1 bg-accent rounded-lg text-primary-text"><span>{ t(`nav.searchBar.filter.title`) + t(`nav.searchBar.filter.methods.${filter}`) }</span></li>
-    )
+  return (
+    <section onBlur={closeDropDown} className="flex flex-wrap items-center gap-3 min-[1100px]:flex-nowrap">
+      <section className="animate-faster relative top-0 flex flex-col items-center max-sm:w-full">
+        <input type="search" placeholder={t(`nav.searchBar.placeholder`)} onChange={typeSearchQuery} onFocus={openDropDown} value={searchQuery} className="bg-bg text-primary-text placeholder:text-muted-text h-9 w-full rounded-2xl px-4 hover:shadow-none! sm:w-100 lg:w-70 xl:w-100" />
+        {searchDropdownOpen && (
+          <ul className="bg-primary-opacity absolute top-[35px] z-1100 mt-2 w-[95%] rounded-2xl min-[1100px]:max-xl:w-70">
+            {searchResultsLoading && <Loading />}
+            {searchResultsError && <Label title={t(`label.error.title`)} message={searchResultsErrorMessage} className={"bg-error"} />}
+            {searchResultsSuccess && searchResults ? (
+              Object.keys(searchResults).map((id) => {
+                const result = searchResults[id];
+                const { amount, currency } = convertCurrency(result.price);
+                return <SearchItem key={id} id={id} name={result.name} price={amount} currency={currency} photo={result.photos[0]} sumRate={result["sum-rate"]} nRate={result["n-rate"]} path={{ to: `/store/${result["name"].toLowerCase()}/${id}/details`, state: { product: { id, data: result } } }} />;
+              })
+            ) : (
+              <>
+                <SearchFilter filter={filter} />
+                <EmptyResult />
+              </>
+            )}
+          </ul>
+        )}
+      </section>
+
+      <CircleButton onClick={() => toggleSearchResult()} className="navBarSearchButton">
+        <SearchIcon size={18} strokeWidth={3} />
+      </CircleButton>
+
+      <SearchFilterSelect filterList={search.filter} onChangeFilter={onChangeFilter} />
+    </section>
+  );
+};
+
+export default Search;
+
+function SearchFilter({ filter }) {
+  const { t } = useTranslation();
+  return (
+    <li className="navBarSearchState">
+      <span>{t(`nav.searchBar.filter.title`) + t(`nav.searchBar.filter.methods.${filter}`)}</span>
+    </li>
+  );
 }
+
 function EmptyResult() {
-    const { t } = useTranslation();
-    return (
-        <>
-            <li className="px-5 py-3 bg-accent rounded-lg text-primary-text"><span>{ t(`nav.searchBar.msgs.empty`) }</span></li>
-        </>
-    )
+  const { t } = useTranslation();
+  return (
+    <li className="navBarSearchState">
+      <span>{t(`nav.searchBar.msgs.empty`)}</span>
+    </li>
+  );
 }

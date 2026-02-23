@@ -23,6 +23,7 @@ const currency = createSlice({
         builder.addMatcher(
             currencyData.endpoints.getCurrencyRates.matchFulfilled,
             (state, action) => {
+                console.log(action.payload);
                 state.status.isLoading = false;
                 state.status.isSuccess = true;
                 state.status.isError = false;

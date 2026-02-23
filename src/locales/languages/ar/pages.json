@@ -15,7 +15,8 @@
         "routes":{
             "home":"الرئيسية",
             "store":"المتجر",
-            "about":"عنا"
+            "loved":"المفضلة",
+            "orders":"الطلبات"
         },
         "contentOption":{
             "title":"إعدادات المحتوي",
@@ -27,30 +28,43 @@
             }
         }
     },
+    "label":{
+        "info":{
+            "title":"معلومات"
+        },
+        "error":{
+            "title":"خطأ"
+        }
+    },
+    "product":{
+        "outOfStock":"غير موجود بالمخزن"
+    },
     "home":{
-        "login":{
+        "hero":{
             "store":{
                 "title":"متجر اديدس"
             },
             "newProduct":{
                 "title":"تم إصدار الموديل الجديد"
             },
-            "title":"تسجيل الدخول",
-            "form":{
-                "inputs":{
-                    "email":"البريد الإلكتروني",
-                    "password":"كلمة المرور",
-                    "rememberMe":"تذكرني"
+            "login":{
+                "title":"تسجيل الدخول",
+                "form":{
+                    "inputs":{
+                        "email":"البريد الإلكتروني",
+                        "password":"كلمة المرور",
+                        "rememberMe":"تذكرني"
+                    },
+                    "submit":{
+                        "title":"تسجيل الدخول"
+                    }
                 },
-                "submit":{
-                    "title":"تسجيل الدخول"
+                "forgetPassword":{
+                    "title":"نسيت كلمة المرور"
+                },
+                "signUpLink":{
+                    "title":"ليس لدي حساب"
                 }
-            },
-            "forgetPassword":{
-                "title":"نسيت كلمة المرور"
-            },
-            "signUpLink":{
-                "title":"ليس لدي حساب"
             }
         },
         "welcome":{
@@ -80,17 +94,20 @@
         },
         "store":{
             "title":"أحدث تصاميم أديداس",
-            "subtitle":"هذه التصاميم من عام 2020"
+            "subtitle":"هذه التصاميم من عام 2020",
+            "empty":"لا توجد منتجات هنا"
         },
         "newProduct":{
             "buttons":{
                 "seeMore":{
                     "title":"عرض المزيد"
                 }
-            }
+            },
+            "empty":"لا توجد بيانات هنا"
         },
         "partners":{
-            "title":"شركاؤنا"
+            "title":"شركاؤنا",
+            "empty":"لا توجد بيانات هنا"
         }
     },
     "footer":{

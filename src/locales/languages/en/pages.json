@@ -6,7 +6,7 @@
                 "empty":"No things here"
             },
             "filter":{
-                "title":"search by : ",
+                "title":"Search by : ",
                 "methods":{
                     "name":"Name"
                 }
@@ -15,7 +15,8 @@
         "routes":{
             "home":"Home",
             "store":"Store",
-            "about":"About"
+            "loved":"Loved",
+            "orders":"Orders"
         },
         "contentOption":{
             "title":"Content Option",
@@ -27,30 +28,43 @@
             }
         }
     },
+    "label":{
+        "info":{
+            "title":"info"
+        },
+        "error":{
+            "title":"error"
+        }
+    },
+    "product":{
+        "outOfStock":"Out Of Stock"
+    },
     "home":{
-        "login":{
+        "hero":{
             "store":{
                 "title":"Online Store"
             },
             "newProduct":{
                 "title":"new model has been realized"
             },
-            "title":"login",
-            "form":{
-                "inputs":{
-                    "email":"email",
-                    "password":"password",
-                    "rememberMe":"Remember me"
+            "login":{
+                "title":"login",
+                "form":{
+                    "inputs":{
+                        "email":"email",
+                        "password":"password",
+                        "rememberMe":"Remember me"
+                    },
+                    "submit":{
+                        "title":"Login"
+                    }
                 },
-                "submit":{
-                    "title":"Login"
+                "forgetPassword":{
+                    "title":"Forgot Password"
+                },
+                "signUpLink":{
+                    "title":"I Don't have an account"
                 }
-            },
-            "forgetPassword":{
-                "title":"Forgot Password"
-            },
-            "signUpLink":{
-                "title":"I Don't have an account"
             }
         },
         "welcome":{
@@ -80,17 +94,20 @@
         },
         "store":{
             "title":"Last styles from adidas",
-            "subtitle":"This styles from 2020"
+            "subtitle":"This styles from 2020",
+            "empty":"No products here"
         },
         "newProduct":{
             "buttons":{
                 "seeMore":{
                     "title":"See More"
                 }
-            }
+            },
+            "empty":"No data here"
         },
         "partners":{
-            "title":"Our Partners"
+            "title":"Our Partners",
+            "empty":"No data here"
         }
     },
     "footer":{

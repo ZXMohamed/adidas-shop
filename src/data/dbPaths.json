@@ -4,6 +4,7 @@
     "products":"/Products",
     "love":"/love",
     "users":"/users",
+    "userPublic":"/users/%user%/public",
     "userLove":"/users/%user%/love",
     "userCart":"/users/%user%/cart",
     "productLove":"/Products/%id%"

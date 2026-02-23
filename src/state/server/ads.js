@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getData } from "../../features/ads/actions";
+import { getAds } from "../../features/ads/actions";
 
 const ads = createApi({
     reducerPath: "ads",
@@ -9,11 +9,15 @@ const ads = createApi({
         getAds: builder.query({
             async queryFn() {
                 try {
-                    const res = await getData();
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {
-                        return { data: null }
+                    const res = await getAds();
+                    if (res.error) {
+                        throw res.error
+                    } else {                        
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.message }

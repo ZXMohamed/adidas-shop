@@ -137,12 +137,16 @@ export const emailPasswordLogin = async (email, password, remember) => {
         await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
         return await signInWithEmailAndPassword(auth, email, password); //*(try catch) because : when credentials is wrong it throw error using (throw) so code stops here 
     } catch (error) {
-        return {error : error.message}
+        return {error}
     }
 }
 
 //$logout
 export const logout = async () => {
-    return await signOut(auth);
+    try {
+        return await signOut(auth);
+    } catch (error) {
+        return {error}
+    }
 }
 

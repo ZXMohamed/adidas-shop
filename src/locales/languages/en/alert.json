@@ -1,6 +1,7 @@
 {
     "auth":{
-        "loginFailed":"Login failed, Please check email or password."
+        "loginFailed":"Login failed, Please check email or password.",
+        "logoutFailed":"logout failed, Please try again."
     },
     "account":{
         "needAccount":"You Need to Login or SignUp.",

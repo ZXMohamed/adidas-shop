@@ -1,5 +1,5 @@
 import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
-import { getData } from "../../features/partners/actions";
+import { getPartners } from "../../features/partners/actions";
 
 const partners = createApi({
     reducerPath: "partners",
@@ -8,11 +8,15 @@ const partners = createApi({
         getPartners: builder.query({
             async queryFn() {
                 try {
-                    const res = await getData();
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {
-                        return { data: null }
+                    const res = await getPartners();
+                    if (res.error) {
+                        throw res.error
+                    } else {                        
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.message }

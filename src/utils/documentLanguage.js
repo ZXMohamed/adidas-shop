@@ -1,5 +1,8 @@
 export function setDocumentLanguageAttributes(language) {
-    switch (language) {
+
+    const cleanLanguageCode = language.split(["-","_"],)[0].toLowerCase();
+    
+    switch (cleanLanguageCode) {
         case "en":
             document.documentElement.setAttribute("lang", language);
             document.documentElement.setAttribute("dir", "ltr");

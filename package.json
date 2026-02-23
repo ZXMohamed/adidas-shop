@@ -18,6 +18,8 @@
     "@reduxjs/toolkit": "^2.11.2",
     "@tailwindcss/vite": "^4.1.18",
     "aos": "^2.3.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cra-template": "1.2.0",
     "currency-icons": "^1.0.14",
     "firebase": "^12.7.0",
@@ -38,6 +40,7 @@
     "redux-thunk": "^3.1.0",
     "sweetalert": "^2.1.2",
     "swiper": "^11.2.2",
+    "tailwind-merge": "^3.4.1",
     "vite-plugin-compression": "^0.5.1",
     "zod": "^4.3.5"
   },

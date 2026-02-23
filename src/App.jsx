@@ -9,11 +9,13 @@ import Notfound from "./components/pages/notfound/notfound";
 import { useGetCurrencyRatesQuery } from "./state/server/currencyInfo";
 import AuthState from "./components/guards/authState";
 import PageLayout from "./components/templates/pageLayout";
+import { setDocumentLanguageAttributes } from "./utils/documentLanguage";
 
 
 function App() {
 
-  const { isSuccess, isError, isLoading} = useGetCurrencyRatesQuery({ base: import.meta.env.VITE_CURRENCY });//$msgs
+  const { isSuccess, isError, isLoading } = useGetCurrencyRatesQuery({ base: import.meta.env.VITE_CURRENCY });//$msgs
+  // setDocumentLanguageAttributes(i18n.language);
 
   return (
     <BrowserRouter>
