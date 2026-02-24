@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Country, State } from "country-state-city";
 import { CircleX } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Input from "../../../atoms/inputs/input";
 import Select from "../../../atoms/inputs/select";
+import { cn } from "../../../../lib/utils";
 
 function Shipping({ show, register, errors }) {
 
@@ -16,7 +17,7 @@ function Shipping({ show, register, errors }) {
     }
 
     return (
-        <section className={`w-full flex flex-col ${show ? "flex" : "hidden"}`} >
+        <section className={cn(`w-full flex flex-col`, show ? "flex" : "hidden")} >
             <Input type="text" placeholder={t(`form.inputs.pinCode`)} autoComplete="postal-code" { ...register("pinCode") } className="my-[10px]"/>
             { errors?.pinCode && <span className="flex gap-1 text-error text-[14px]"><CircleX size={20} /> { errors?.pinCode?.message }</span> }
             
