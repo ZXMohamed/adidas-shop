@@ -7,47 +7,60 @@ import { getProductById } from "../products/actions";
 export const sendOrder = async (user, order, orderInfo) => {
 
     if (!user || !order || !orderInfo) return null;
+    try {    
+        const oid = push(child(ref(db), paths.orders )).key;
 
-    const oid = push(child(ref(db), paths.orders )).key;console.log(user);
+        const data = {
+            order,
+            orderInfo,
+            date: serverTimestamp()
+        }
 
-    const data = {
-        order,
-        orderInfo,
-        date: serverTimestamp()
+        const requests = [];
+        requests.push(set(ref(db, paths.orders + "/" + oid), data));
+        requests.push(set(ref(db, paths.userOrders.replace("%user%", user) + "/" + oid), data));
+
+        return {
+            id: oid,
+            order: data,
+            res: await promise.all(requests)
+        }
+    } catch (error) {
+        return { error}
     }
-
-    const requests = [];
-    requests.push(set(ref(db, paths.orders + "/" + oid), data));
-    requests.push(set(ref(db, paths.userOrders.replace("%user%", user) + "/" + oid), data));
-
-    return {
-        id: oid,
-        order: data,
-        res: await promise.all(requests)
-    };
 }
 
 export const getNextOrders = async (user, count, position) => {
-    if (!count,!user) return null;
-    let dataQuery;
-    if (!position) {
-        dataQuery = query(ref(db, paths.userOrders.replace("%user%", user)), orderByKey(), limitToLast(count));
-    } else {
-        dataQuery = query(ref(db, paths.userOrders.replace("%user%", user)), orderByKey(), endAt(position), limitToLast(count));
-    } console.log(get(dataQuery));
-    return await get(dataQuery);
+    if (!count || !user) return null;
+    try {        
+        let dataQuery;
+        if (!position) {
+            dataQuery = query(ref(db, paths.userOrders.replace("%user%", user)), orderByKey(), limitToLast(count));
+        } else {
+            dataQuery = query(ref(db, paths.userOrders.replace("%user%", user)), orderByKey(), endAt(position), limitToLast(count));
+        } 
+        return await get(dataQuery);
+    } catch (error) {
+        return { error }
+    }
 }
 
-export const getOrderProducts = async (ids) => {
+export const getOrderProducts = async(ids = []) => {
 
-    const data = {};
-
-    for (let id of ids) {
-        const product = await getProductById(id);
-        if (product.exists()) {
-            Object.assign(data, product.val());
+    if (Array.isArray(ids) && ids.length == 0) return null;
+    
+    try {
+        const data = {};
+    
+        for (let id of ids) {
+            const product = await getProductById(id);
+            if (product.exists()) {
+                Object.assign(data, product.val());
+            }
         }
+    
+        return Object.keys(data).length > 0 ? data : null;
+    } catch (error) {
+        return { error }
     }
-
-    return Object.keys(data).length > 0 ? data : null;
 }

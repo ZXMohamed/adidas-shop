@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import UserProvider from './contexts/userProvider.jsx';
 
 import App from './App.jsx'
 
@@ -16,7 +17,9 @@ import 'swiper/css/navigation';
 import "./styles/style.css"
 
 createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
-    <App />
-  </Provider>,
+  <Provider store={ store }>
+    <UserProvider>
+      <App />
+    </UserProvider>
+  </Provider>
 )

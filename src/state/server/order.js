@@ -16,11 +16,15 @@ const orders = createApi({
             },
             async queryFn({ queryArg: { user, count }, pageParam: position }) {
                 try {
-                    const res = await getNextOrders(user, count, position);console.log(res);
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {console.log("aa");
-                        return { data: null }
+                    const res = await getNextOrders(user, count, position);
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -30,12 +34,16 @@ const orders = createApi({
         sendOrder: builder.mutation({
             async queryFn({ user, order, orderInfo }) {
                 try {
-                    const sendObject = await sendOrder(user, order, orderInfo); 
-                    if (sendObject) {
-                        const { id, order, res } = sendObject; console.log(id, order);
-                        return { data: { id, order } }
-                    } else {
-                        throw "check params"
+                    const sendObject = await sendOrder(user, order, orderInfo);
+                    if (sendObject.error) {
+                        throw sendObject.error;
+                    } else {            
+                        if (sendObject) {
+                            const { id, order, res } = sendObject; console.log(id, order);
+                            return { data: { id, order } }
+                        } else {
+                            throw "check params"
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -45,9 +53,13 @@ const orders = createApi({
         getOrderProducts: builder.query({
             async queryFn({ ids }) {
                 try {
-                    const res = await getOrderProducts(ids); 
-                    if (res) {
-                        return { data: res }
+                    const res = await getOrderProducts(ids);
+                    if(res.error) {
+                        throw res.error;
+                    } else {         
+                        if (res) {
+                            return { data: res }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }

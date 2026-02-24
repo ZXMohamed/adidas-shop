@@ -1,16 +1,18 @@
-import { SquareCheckBig, SquarePlus, X } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
+import React from 'react'
+import { Link } from 'react-router';
+import { X } from 'lucide-react'
+import CurrencyIcon from '../atoms/currencyIcon';
 
-function OrderDetailsProductItem({ id="", name = "", photos = "", price = 0, currency=<></>, color = "", size = "", amount="", onClick=()=>{} }) {
+function OrderDetailsProductItem({ id = "", name = "", photos = "", price = 0, currency = "", color = "", size = "", amount = "", path = {} }) {
 
 
     return (
-        <section className="w-full min-h-[120px] flex gap-1 max-sm:flex-wrap justify-between items-center text-white border-b-1 cursor-pointer" onClick={onClick}>
+        <Link {...path} className="w-full min-h-[120px] flex gap-1 max-sm:flex-wrap justify-between items-center text-white border-b-1 cursor-pointer">
             <section className="h-full flex gap-5 items-center shrink-0 w-70">
                 <img src={photos[0]} className="w-[70px] sm:w-[100px] h-full"/>
                 <section className="text-white">
                     <h3 className="max-sm:text-[16px]">{name}</h3>
-                    <h4 className="max-sm:text-[14px]">{ price } { currency }</h4>
+                    <h4 className="max-sm:text-[14px]">{ price } <CurrencyIcon currency={ currency } /></h4>
                 </section>
             </section>
             <section className="flex flex-wrap gap-2 m-2 sm:w-20">
@@ -22,8 +24,8 @@ function OrderDetailsProductItem({ id="", name = "", photos = "", price = 0, cur
             <section className="flex items-center">
                 <X/><span>{amount}</span>
             </section>
-        </section>
+        </Link>
     )
 }
 
-export default OrderDetailsProductItem
+export default OrderDetailsProductItem;
