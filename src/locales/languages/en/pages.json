@@ -40,17 +40,21 @@
         "inputs":{
             "firstName":"First Name",
             "lastName":"Last Name",
-            "age":"Age (optional)",
-            "gender":"Gender (optional)",
-            "country":"Country (optional)",
-            "state":"State _chose country first_ (optional)",
+            "age":"Age",
+            "gender":"Gender",
+            "country":"Country",
+            "state":"State _chose country first_",
             "email":"Email",
             "password":"Password",
             "confirmPassword":"Confirm Password",
-            "photo":{
-                "title":"choose your personal photo (optional)",
+            "photo":"photo",
+            "accountPhotoTitles":{
+                "title":"choose your personal photo",
                 "toDo":"click here to peek a photo"
             }
+        },
+        "inputState":{
+            "optional":"(optional)"
         }
     },
     "formNavigateButtons":{

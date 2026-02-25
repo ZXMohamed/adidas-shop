@@ -17,7 +17,7 @@ export const SignupEmailPassword = ({ children }) => {
 
     const goto = useNavigate();
 
-    const [signUp, { isSuccess, isLoading, isError, data}] = useEmailPasswordSignUpMutation();
+    const [signUp, { isSuccess: signUpSuccess, isLoading: signUpLoading, isError: signUpError }] = useEmailPasswordSignUpMutation();
 
     const totalSteps = (children && Array.isArray(children)) ? children.length : 1;
 
@@ -43,12 +43,12 @@ export const SignupEmailPassword = ({ children }) => {
     });
 
     useEffect(() => {
-        if (isSuccess) {
+        if (signUpSuccess) {
             goto("/", { replace: true });
-        } else if (isError) {
+        } else if (signUpError) {
             signUpFailedMessage(t);
         }
-    },[isSuccess, isError]);
+    },[signUpSuccess, signUpError]);
 
     const onInvalid = () => {     
         const errorMessages = Object.keys(errors).map((input) => t(`form.inputs.${input}`) + " " + errors[input].message).join("\n");
@@ -61,7 +61,7 @@ export const SignupEmailPassword = ({ children }) => {
 
     return (
         <>
-            { isLoading && <Wait /> }
+            { signUpLoading && <Wait /> }
             <section className="w-full px-2 lg:px-10 pt-8 lg:pt-15 pb-10 flex flex-col gap-5 lg:gap-10">
                 <Steps current={ step } count={ totalSteps } />
                 <form id={formId} className="relative flex items-center flex-col w-full min-h-[300px] lg:min-h-[400px] 2xl:px-10 overflow-hidden " autoComplete="on" onSubmit={handleSubmit(onSubmit, onInvalid)}>
