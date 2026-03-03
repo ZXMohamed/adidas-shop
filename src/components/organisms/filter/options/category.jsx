@@ -18,10 +18,10 @@ const CategoryFilter = ({ choice }) => {
 
     return (
         <section>
-            <input id="categoryFilterMen" type="checkbox" checked={ choice.men } onChange={ menSelect } className="box-content w-[20px] h-[20px] accent-[var(--midlight)]"/>
+            <input id="categoryFilterMen" type="checkbox" checked={ choice.men } onChange={ menSelect } className="box-content w-[20px] h-[20px] accent-primary"/>
             <label htmlFor="categoryFilterMen" className="mx-[20px] text-[14px] sm:text-[16px] lg:text-[20px]">{ t(`store.filter.gender.men`) }</label>
             <br /><br />
-            <input id="categoryFilterWomen" type="checkbox" checked={ choice.women } onChange={ womenSelect } className="box-content w-[20px] h-[20px] accent-[var(--midlight)]"/>
+            <input id="categoryFilterWomen" type="checkbox" checked={ choice.women } onChange={ womenSelect } className="box-content w-[20px] h-[20px] accent-primary"/>
             <label htmlFor="categoryFilterWomen" className="mx-[20px] text-[14px] sm:text-[16px] lg:text-[20px]">{ t(`store.filter.gender.women`) }</label>
         </section>
     )

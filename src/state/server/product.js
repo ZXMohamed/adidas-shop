@@ -46,10 +46,14 @@ const product = createApi({
             async queryFn({ queryArg: { count }, pageParam: position }) {
                 try {
                     const res = await getNextProducts(count, position);
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {
-                        return { data: null }
+                    if (res.error) {
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
+                    } else { 
+                        throw res.error;
                     }
                 } catch (error) {
                     return { error: error.messages }

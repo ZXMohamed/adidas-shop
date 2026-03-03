@@ -2,8 +2,10 @@ import { useDispatch } from "react-redux";
 import { filterActions } from "../../../../state/client/filter";
 import { useTranslation } from "react-i18next";
 import MultiRangeSlider from "multi-range-slider-react";
+import CurrencyIcon from "../../../atoms/currencyIcon";
 
-const PriceFilter=({ from, to, min, max, currencyIcon })=> {
+
+const PriceFilter=({ from, to, min, max, currency })=> {
 
     const { t } = useTranslation();
 
@@ -38,8 +40,8 @@ const PriceFilter=({ from, to, min, max, currencyIcon })=> {
                 />
             </div>
             <div className="flex justify-between w-[100%]">
-                <span className="max-sm:text-[12px]"><bdi>{ from } {currencyIcon}</bdi></span>
-                <span className="max-sm:text-[12px]"><bdi>{ to } {currencyIcon}</bdi></span>
+                <span className="max-sm:text-[12px]"><bdi>{ from } <CurrencyIcon currency={ currency } /></bdi></span>
+                <span className="max-sm:text-[12px]"><bdi>{ to } <CurrencyIcon currency={ currency } /></bdi></span>
             </div>
         </section>
     )

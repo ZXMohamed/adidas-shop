@@ -18,6 +18,10 @@
             "about":"About"
         }
     },
+    "label":{
+        "info":"info",
+        "error":"error"
+    },
     "home":{
         "login":{
             "title":"login",
@@ -79,6 +83,14 @@
         }
     },
     "store":{
+        "ads":{
+            "empty":"No ads to show",
+            "cantLoad":"Can't load ads"
+        },
+        "products":{
+            "empty":"No products to show",
+            "cantLoad":"Can't load products"
+        },
         "filter":{
             "gender":{
                 "men":"Men",
@@ -125,7 +137,8 @@
                     }
                 }
             }
-        }
+        },
+        "outOfStock":"Out Of Stock"
     },
     "footer":{
         "shop":{

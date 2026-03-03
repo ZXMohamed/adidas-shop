@@ -10,8 +10,12 @@ const storePagination = createSlice({
     },
     reducers: {
         setStorePagination: (state, action) => {
-            state.selected = action.payload.selected >= 0 ? action.payload.selected : state.selected;
-            state.pos = action.payload.pos >= 1 ? action.payload.pos : state.pos;
+            const newSelected = action.payload.selected;
+            const newPos = action.payload.pos;
+            if ((newSelected != state.selected && newSelected >= 0) || (newPos != state.pos && newPos >= 1)) {      
+                state.selected = newSelected;
+                state.pos = newPos;
+            }
         }
     },
     extraReducers: (builder) => {

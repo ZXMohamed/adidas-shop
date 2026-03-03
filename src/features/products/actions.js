@@ -19,13 +19,17 @@ export const getProductsByLimit = async (limit) => {
 
 export const getNextProducts = async (count, position) => {
     if (!count) return null;
-    let dataQuery;
-    if (!position) {
-        dataQuery = query(ref(db, paths.products), orderByKey(), limitToLast(count));
-    } else {
-        dataQuery = query(ref(db, paths.products), orderByKey(), endBefore(position), limitToLast(count));
+    try {
+        let dataQuery;
+        if (!position) {
+            dataQuery = query(ref(db, paths.products), orderByKey(), limitToLast(count));
+        } else {
+            dataQuery = query(ref(db, paths.products), orderByKey(), endBefore(position), limitToLast(count));
+        }
+        return await get(dataQuery);
+    } catch (error) {
+        return { error }
     }
-    return await get(dataQuery);
 }
 
 //*search

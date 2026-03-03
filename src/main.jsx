@@ -16,6 +16,7 @@ import "./styles/style.css";
 import 'swiper/css';
 import 'swiper/css/navigation';
 import { applyTheme } from './theme/theme.js';
+import UserProvider from './contexts/userProvider.jsx';
 
 // import "./styles/screens.css"
 // import "./styles/index.css"
@@ -26,7 +27,9 @@ import { applyTheme } from './theme/theme.js';
 // import "./styles/range.css"
 
 createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
-    <App />
+  <Provider store={ store }>
+    <UserProvider>
+      <App />
+    </UserProvider>
   </Provider>,
 )
