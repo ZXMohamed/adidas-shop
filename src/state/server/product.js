@@ -47,13 +47,13 @@ const product = createApi({
                 try {
                     const res = await getNextProducts(count, position);
                     if (res.error) {
+                        throw res.error;
+                    } else { 
                         if (res.exists()) {
                             return { data: res.val() }
                         } else {
                             return { data: null }
                         }
-                    } else { 
-                        throw res.error;
                     }
                 } catch (error) {
                     return { error: error.messages }

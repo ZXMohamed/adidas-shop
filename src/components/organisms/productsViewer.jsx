@@ -64,7 +64,7 @@ export default ProductsViewer
 
 const Viewer = ({ items, selectedPage }) => {
 
-    const { currency, convertCurrency } = useConvertCurrency();
+    const { convertCurrency } = useConvertCurrency();
 
     const filter = useSelector(state => state.filter);
 
@@ -77,6 +77,7 @@ const Viewer = ({ items, selectedPage }) => {
                     .reverse()
                     .map((id) => {
                         const data = items.pages[selectedPage][id];
+                        const { currency, amount} = convertCurrency(data.price);
                         return <Product
                             key={ id }
                             id={ id }
@@ -86,12 +87,12 @@ const Viewer = ({ items, selectedPage }) => {
                             nRate={ data["n-rate"] }
                             productCurrency={ data.currency }
                             currency={ currency }
-                            price={ convertCurrency(data.price).amount }
+                            price={ amount }
                             loved={ data.loved }
                             stock={ data.stock }
                             user={ user.id }
                             path={ { to: `/store/${data.name.toLowerCase()}/${id}/details`, state: { id, data: data } } }
-                            outOfFilter={ !checkFilter(filter, { category: data.category, size: data.size, price: convertCurrency(data.price).amount, colors: data.color }) }
+                            outOfFilter={ !checkFilter(filter, { category: data.category, size: data.size, price: amount, colors: data.color }) }
                             className={ "rounded-[20px]" }
                         />
                     }
