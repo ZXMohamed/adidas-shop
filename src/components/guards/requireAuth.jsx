@@ -1,13 +1,14 @@
-import { useSelector } from "react-redux";
 import { needAccountMessage } from "../../msgs/account";
 import { useTranslation } from "react-i18next";
 import { Navigate, Outlet } from "react-router";
+import useUser from "../../hooks/useUser";
+
 
 function RequireAuth() {
 
     const { t } = useTranslation();
     
-    const user = useSelector(state => state.user);
+    const user = useUser();
 
     //*prevent show pages unless user is auth
     if (user.id) {

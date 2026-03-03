@@ -303,6 +303,16 @@
     font-size: 20px;
     box-shadow: var(--solid-button);
   }
+
+  .paginationButton{
+    @apply cursor-pointer selection:bg-transparent selection:text-transparent rounded-full border-1 border-muted flex justify-center items-center font-bold hover:bg-primary text-muted-text hover:text-primary-text active:scale-[0.8];
+  }
+  .paginationPageButton{
+    @apply sm:w-[48px] sm:h-[48px] w-[35px] h-[35px] max-md:text-[14px];
+  }
+  .paginationLoadButton{
+    @apply sm:w-[70px] sm:h-[70px] w-[65px] h-[65px];
+  }
 }
 
 

@@ -82,10 +82,14 @@ const product = createApi({
             async queryFn({ queryArg: { user, count }, pageParam: position }) {
                 try {
                     const res = await getNextLovedProducts(user, count, position);
-                    if (res) {
-                        return { data: res }
+                    if (res.error) { 
+                        throw res.error;
                     } else {
-                        return { data: null }
+                        if (res) {
+                            return { data: res }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }

@@ -44,25 +44,29 @@ export const searchProduct = async (searchString, filter) => {
 //*love
 export const getNextLovedProducts = async (user, count, position) => {
     if (!count) return null;
-    let dataQuery;
-    if (!position) {
-        dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), limitToLast(count));
-    } else {
-        dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), endAt(position), limitToLast(count));
-    }
-    const ids = await get(dataQuery);
-    const data = {};
-    if (ids.exists()) {
-        for (let id in ids.val()) {
-            const product = await getProductById(id);
-            if (product.exists()) {
-                Object.assign(data,product.val());
-            }
+    try {        
+        let dataQuery;
+        if (!position) {
+            dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), limitToLast(count));
+        } else {
+            dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), endAt(position), limitToLast(count));
         }
-        return data;
+        const ids = await get(dataQuery);
+        const data = {};
+        if (ids.exists()) {
+            for (let id in ids.val()) {
+                const product = await getProductById(id);
+                if (product.exists()) {
+                    Object.assign(data,product.val());
+                }
+            }
+            return data;
+        }
+    
+        return null;
+    } catch (error) {
+        return {error}
     }
-
-    return null;
 }
 export const isProductLoved = async (id, user) => {
     if (!id || !user) return null;
