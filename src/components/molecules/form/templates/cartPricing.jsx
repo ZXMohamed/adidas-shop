@@ -40,15 +40,15 @@ function CartPricing({ show, setValue}) {
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h2 className="max-sm:text-[16px]">{t(`form.inputs.price`)}</h2>
-                <h3 className="max-sm:text-[14px]">{convertCurrency(price).amount} <CurrencyIcon currency={currency}/></h3>
+                <h3 className="max-sm:text-[14px]">{convertCurrency(price).amount} <bdi><CurrencyIcon currency={currency}/></bdi></h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h2 className="max-sm:text-[16px]">{t(`form.inputs.shipping`)}</h2>
-                <h3 className="max-sm:text-[14px]">{convertCurrency(cart.shipping).amount} <CurrencyIcon currency={currency}/></h3>
+                <h3 className="max-sm:text-[14px]">{convertCurrency(cart.shipping).amount} <bdi><CurrencyIcon currency={currency}/></bdi></h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h2 className="max-sm:text-[16px]">{t(`form.inputs.total`)}</h2>
-                <h3 className="max-sm:text-[14px]">{convertCurrency(cart.shipping + price).amount} <CurrencyIcon currency={currency}/></h3>
+                <h3 className="max-sm:text-[14px]">{convertCurrency(cart.shipping + price).amount} <bdi><CurrencyIcon currency={currency}/></bdi></h3>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h2 className="max-sm:text-[16px]">{t(`form.inputs.paymentMethod`)}</h2>

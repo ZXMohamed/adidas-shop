@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import useUser from "../../hooks/useUser";
 import useConvertCurrency from "../../hooks/useConvertCurrency";
 import Label from "../atoms/label";
+import useOrder from "../../hooks/useOrder";
 
 
 function ProductCart() {
@@ -23,10 +24,8 @@ function ProductCart() {
     const items = useMemo(() => Object.assign({}, ...cartProductsData?.pages || []), [cartProductsData]);
     const itemsIds = useMemo(() => Object.keys(items).reverse(), [items]);
     
-    const order = useSelector(state => state.order);
-    
-    const dispatch = useDispatch();
-    
+    const { order, onChangeItemDetails } = useOrder();
+
     const cartPool = useRef();
     
     const fetchOnScrollDown = (e) => {
@@ -37,13 +36,6 @@ function ProductCart() {
         }
     }
     
-    const handleOnChangeItemDetails = useCallback((id, price, stock, selectedAmount, selectedColor, selectedSize) => {
-        if (stock > 0 && selectedAmount > 0 && selectedAmount <= stock && selectedColor && selectedSize) {
-            dispatch(orderActions.add({ id, price, selectedAmount, selectedColor, selectedSize }));
-        } else {
-            dispatch(orderActions.remove({ id }));
-        }
-    }, [dispatch]);
 
     return (
         <section className="flex flex-col gap-y-5 h-[580px]">
@@ -66,7 +58,7 @@ function ProductCart() {
                         price={ amount }
                         currency={ currency }
                         isInCart={ Object.hasOwn(order.order, id) }
-                        onChange={ handleOnChangeItemDetails }
+                        onChange={ onChangeItemDetails }
                     />})
                 }
             </section>

@@ -23,7 +23,7 @@ function CartItem({ user, id, name = "", photos = "", price = 0, currency="", co
                 <img src={photos[0]} className="w-[80px] sm:w-[100px] h-full"/>
                 <section className="text-white">
                     <h2 className="max-sm:text-[16px]">{name}</h2>
-                    <h3 className="max-sm:text-[14px]">{ price } <CurrencyIcon currency={ currency } /> </h3>
+                    <h3 className="max-sm:text-[14px]">{ price } <bdi><CurrencyIcon currency={ currency } /></bdi> </h3>
                 </section>
             </section>
             <section className="flex flex-wrap gap-2 w-20">
