@@ -6,8 +6,12 @@ import paths from "../../data/dbPaths.json";
 //$read (limit / page-count / loadMore / id) //getPage 
 export const getProductById = async (id) => {
     if (!id) return null;
-    const dataQuery = query(ref(db, paths.products), orderByKey(), equalTo(id));
-    return await get(dataQuery);
+    try {
+        const dataQuery = query(ref(db, paths.products), orderByKey(), equalTo(id));
+        return await get(dataQuery);
+    } catch (error) {
+        return { error }
+    }
 }
 
 export const getProductsByLimit = async (limit) => {
@@ -31,89 +35,84 @@ export const searchProduct = async (searchString, filter) => {
 //*love
 export const isProductLoved = async (id, user) => {
     if (!id || !user) return null;
-    return await get(ref(db, paths.love + "/" + id + "/" + user));
+    try {
+        return await get(ref(db, paths.love + "/" + id + "/" + user));
+    } catch (error) {
+        return {error}
+    }
 }
 export const loveProduct = async (id, user) => {
     if (!id || !user) return null;
-    const requests = [];
-    let requestBody = {}
-    requestBody[user] = true
-    requests.push(update(ref(db, paths.love + "/" + id), requestBody));
-    requestBody[id] = true
-    requests.push(update(ref(db, paths.userLove.replace("%user%",user)), requestBody));
-    requests.push(update(ref(db, paths.products + "/" + id), { loved: increment(+1) }));
-    return await Promise.all(requests)
+    try {        
+        const requests = {
+            [paths.love + "/" + id + "/" + user]: true,
+            [paths.userLove.replace("%user%", user) + "/" + id]: true,
+            [paths.products + "/" + id + "/loved"]: increment(+1)
+        };
+        return await update(ref(db), requests);
+    } catch (error) {
+        return {error}
+    }
 }
 export const removeProductLove = async (id, user) => {
     if (!id || !user) return null;
-    const requests = [];
-    requests.push(remove(ref(db, paths.love + "/" + id + "/" + user)));
-    requests.push(remove(ref(db, paths.userLove.replace("%user%", user) + "/" + id)));
-    requests.push(update(ref(db, paths.products + "/" + id), { loved: increment(-1) }));
-    return await Promise.all(requests);
-}
-export const getProductLoveCount = async (id) => {
-    if (!id) return null;
-    return await get(ref(db, paths.productLove.replace("%id%", id)));
-}
-
-//*cart
-export const isInCart = async (id, user) => {
-    if (!id || !user) return null;
-    return await get(ref(db, paths.userCart.replace("%user%", user) + "/" + id));
-}
-export const addToCart = async (id, user,) => {
-    if (!id || !user) return null;
-    const requests = [];
-    let requestBody = {}
-    requestBody[id] = true
-    requests.push(update(ref(db, paths.userCart.replace("%user%", user)), requestBody));
-    return await Promise.all(requests);
-}
-export const removeFromCart = async (id, user) => {
-    if (!id || !user) return null;
-    const requests = [];
-    requests.push(remove(ref(db, paths.userCart.replace("%user%", user) + "/" + id)));
-    return await Promise.all(requests);
+    try {        
+        const requests = [];
+        requests.push(remove(ref(db, paths.love + "/" + id + "/" + user)));
+        requests.push(remove(ref(db, paths.userLove.replace("%user%", user) + "/" + id)));
+        requests.push(update(ref(db, paths.products + "/" + id), { loved: increment(-1) }));
+        return await Promise.all(requests);
+    } catch (error) {
+        return {error}
+    }
 }
 
 //*rate
 export const isProductRated = async (id, user) => {
     if (!id || !user) return null;
-    return await get(ref(db, paths.rate + "/" + id + "/" + user));
+    try {
+        return await get(ref(db, paths.rate + "/" + id + "/" + user));
+    } catch (error) {
+        return {error}
+    }
 }
 export const setProductRate = async (id, user, rate) => {
     if (!id || !user || !rate || rate > 5 || rate < 1) return null;
-    const requests = [];
-    let requestBody = {}
-    requestBody[user] = rate
-    requests.push(update(ref(db, paths.rate + "/" + id), requestBody));
-    requests.push(update(ref(db, paths.products + "/" + id), { "n-rate": increment(+1) }));
-    requests.push(update(ref(db, paths.products + "/" + id), { "sum-rate": increment(+rate) }));
-    return await Promise.all(requests);
+    try {        
+        const requests = {
+            [paths.rate + "/" + id + "/" + user]: rate,
+            [paths.products + "/" + id + "/n-rate"]: increment(+1),
+            [paths.products + "/" + id + "/sum-rate"]: increment(+rate)
+        };
+        return await update(ref(db), requests);
+    } catch (error) {
+        return {error}
+    }
 }
 export const updateProductRate = async (id, user, rate, last) => {
     if (!id || !user || !rate || rate > 5 || rate < 1 || !last || last > 5 || last < 1) return null;
-    const requests = [];
-    let requestBody = {}
-    requestBody[user] = rate
-    requests.push(update(ref(db, paths.rate + "/" + id), requestBody));
-    requests.push(update(ref(db, paths.products + "/" + id), { "sum-rate": increment(-last) }));
-    requests.push(update(ref(db, paths.products + "/" + id), { "sum-rate": increment(+rate) }));
-    return await Promise.all(requests);
+    try {        
+        const requests = {
+            [paths.rate + "/" + id + "/" + user]: rate,
+            [paths.products + "/" + id + "/sum-rate"]: increment(+rate - last)
+        };
+        return await update(ref(db), requests);
+    } catch (error) {
+        return {error}
+    }
 }
 export const removeProductRate = async (id, user, last) => {
     if (!id || !user || !last) return null;
-    const requests = [];
-    requests.push(remove(ref(db, paths.rate + "/" + id + "/" + user)));
-    requests.push(update(ref(db, paths.products + "/" + id), { "n-rate": increment(-1) }));
-    requests.push(update(ref(db, paths.products + "/" + id), { "sum-rate": increment(-last) }));
-    return await Promise.all(requests);
-}
-export const getProductRate = async (id) => {
-    if (!id) return null;
-    return {
-        ["n-rate"]:await get(ref(db, paths.productNRate.replace("%id%", id))),
-        ["sum-rate"]: await get(ref(db, paths.productSumRate.replace("%id%", id)))
-    };
+    try {        
+        const requests = [];
+        requests.push(remove(ref(db, paths.rate + "/" + id + "/" + user)));
+        const updateRequests = {
+            [paths.products + "/" + id + "/n-rate"]: increment(-1),
+            [paths.products + "/" + id + "/sum-rate"]: increment(-last)
+        };
+        requests.push(update(ref(db), updateRequests));
+        return await Promise.all(requests);
+    } catch (error) {
+        return {error}
+    }
 }

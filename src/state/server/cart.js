@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { addToCart, isInCart, removeFromCart } from "../../features/products/actions";
+import { addToCart, isInCart, removeFromCart } from "../../features/cart/actions";
 
 
 const cart = createApi({
@@ -11,10 +11,14 @@ const cart = createApi({
             async queryFn({ id, user }) {
                 try {
                     const res = await isInCart(id, user);
-                    if (res.exists()) {
-                        return { data: res.val() }
+                    if (res.error) {
+                        throw res.error;
                     } else {
-                        return { data: null }
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -26,10 +30,14 @@ const cart = createApi({
             async queryFn({ id, user }) {
                 try {
                     const res = addToCart(id, user);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
@@ -40,10 +48,14 @@ const cart = createApi({
             async queryFn({id, user}){
                 try {
                     const res = removeFromCart(id, user);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
@@ -54,7 +66,7 @@ const cart = createApi({
 });
 
 
-export const { useLazyIsInCartQuery, useAddToCartMutation, useRemoveFromCartMutation } = cart;
+export const { useIsInCartQuery, useAddToCartMutation, useRemoveFromCartMutation } = cart;
 export const cartReducers = cart.reducer;
 export const cartMiddleware = cart.middleware;
 export default cart;

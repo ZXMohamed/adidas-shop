@@ -172,7 +172,7 @@
     --color-success: #00aa00;
     --color-error: #cc0000;
 
-    --color-loved: #cc0000;
+    --color-loved: #ff4646;
     --color-rate: #eeb500;
     --color-stock: #ffffff;
     --color-cart: #018101;
@@ -308,8 +308,14 @@
     font-size: 20px;
     box-shadow: var(--solid-button);
   }
-}
 
+  .roundedSquareButton{
+    @apply outline-none border-none overflow-hidden rounded-[24px] w-[45px] xs:w-[55px] sm:w-[60px] py-[15px] sm:w-[60px] sm:py-[15px] px-[12.453px] flex items-center justify-center text-primary-text bg-muted dark:bg-transparent dark:shadow-[5px_5px_20px_#292e3600,_inset_1px_1px_10px_#99afcc55] cursor-pointer ;
+  }
+  .commentMenuItem{
+    @apply flex items-center gap-2 hover:bg-muted dark:hover:bg-accent p-2 rounded-lg cursor-pointer text-primary-text text-[14px] md:text-[16px];
+  }
+}
 
 @media (max-width: 1920px) {
   body {

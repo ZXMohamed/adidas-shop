@@ -1,20 +1,24 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getProductById, getProductsByLimit, searchProduct, isProductLoved, loveProduct, removeProductLove, getProductLoveCount, isProductRated, setProductRate, updateProductRate, removeProductRate, getProductRate } from "../../features/products/actions";
+import { getProductById, getProductsByLimit, searchProduct, isProductLoved, loveProduct, removeProductLove, isProductRated, setProductRate, updateProductRate, removeProductRate } from "../../features/products/actions";
 
 
 const product = createApi({
     reducerPath: "product",
     baseQuery: fakeBaseQuery(),
     endpoints: (builder) => ({
-        getProductById: builder.mutation({
+        getProductById: builder.query({
             async queryFn({ id }) {
                 try {
                     const res = await getProductById(id);
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {
-                        return { data: null }
+                    if (res.error) {
+                        throw res.error;
+                    } else { 
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -54,10 +58,14 @@ const product = createApi({
             async queryFn({ id, user }) {
                 try {
                     const res = await isProductLoved(id, user);
-                    if (res.exists()) {
-                        return { data: res.val() }
+                    if (res.error) {
+                        throw res.error;
                     } else {
-                        return { data: null }
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -69,53 +77,69 @@ const product = createApi({
             async queryFn({ id, user }) {
                 try {
                     const res = await loveProduct(id, user);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'loved', id: path }],
+            async onQueryStarted({ id, user }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(product.util.updateQueryData('getProductById', { id }, (draft) => {draft[id].loved++;}));
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            },
         }),
         removeProductLove: builder.mutation({
             async queryFn({ id, user }) {
                 try {
                     const res = await removeProductLove(id, user);
-                    if(res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'loved', id: path }],
-        }),
-        getProductLoveCount: builder.query({
-            async queryFn({ id }) {
+            async onQueryStarted({ id, user }, { dispatch, queryFulfilled }) {
                 try {
-                    const res = await getProductLoveCount(id);console.log(res.val());
-                    if (res.exists()) {
-                        return { data: res.val() }
-                    } else {
-                        return { data: null }
-                    }
+                    await queryFulfilled;
+
+                    dispatch(product.util.updateQueryData('getProductById', { id }, (draft) => {draft[id].loved--;}));
                 } catch (error) {
                     return { error: error.messages }
                 }
-            }
+            },
         }),
         //*rate
         isProductRated: builder.query({
             async queryFn({ id, user }) {
                 try {
                     const res = await isProductRated(id, user);
-                    if (res.exists()) {
-                        return { data: res.val() }
+                    if (res.error) {
+                        throw res.error;
                     } else {
-                        return { data: null }
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -127,69 +151,98 @@ const product = createApi({
             async queryFn({ id, user, rate }) {
                 try {
                     const res = await setProductRate(id, user, rate);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'rate', id: path }],
+            async onQueryStarted({ id, user, rate }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(product.util.updateQueryData('getProductById', { id }, (draft) => {
+                        draft[id]["n-rate"]++;
+                        draft[id]["sum-rate"] += rate;
+                    }));
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            },
         }),
         updateProductRate: builder.mutation({
             async queryFn({ id, user, rate, last }) {
                 try {
                     const res = await updateProductRate(id, user, rate, last);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'rate', id: path }],
+            async onQueryStarted({ id, user, rate, last }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(product.util.updateQueryData('getProductById', { id }, (draft) => {
+                        draft[id]["sum-rate"] -= last;
+                        draft[id]["sum-rate"] += rate;
+                    }));
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            },
         }),
         removeProductRate: builder.mutation({
             async queryFn({ id, user, last }) {
                 try {
                     const res = await removeProductRate(id, user, last);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'rate', id: path }],
-        }),
-        getProductRateValue: builder.query({
-            async queryFn({ id }) {
+            async onQueryStarted({ id, user, last }, { dispatch, queryFulfilled }) {
                 try {
-                    const res = await getProductRate(id); console.log(res);
-                    if (res["n-rate"].exists() && res["sum-rate"].exists()) {
-                        return {
-                            data: {
-                                ["n-rate"]: res["n-rate"].val(),
-                                ["sum-rate"]: res["sum-rate"].val()
-                            }
-                        }
-                    } else {
-                        return { data: null }
-                    }
+                    await queryFulfilled;
+
+                    dispatch(product.util.updateQueryData('getProductById', { id }, (draft) => {
+                        draft[id]["n-rate"]--;
+                        draft[id]["sum-rate"] -= last;
+                    }));
                 } catch (error) {
                     return { error: error.messages }
                 }
-            }
+            },
         })
     })
 });
 
 
 
-export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useSearchProductQuery, useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
+export const { useGetProductByIdQuery, useGetProductsByLimitQuery, useSearchProductQuery, useIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation } = product;
 export const productReducers = product.reducer;
 export const productMiddleware = product.middleware;
 export default product;

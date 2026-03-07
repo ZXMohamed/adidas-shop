@@ -19,10 +19,14 @@ const comments = createApi({
             async queryFn({ queryArg: { id, count }, pageParam: position }) {
                 try {
                     const res = await getNextComment(id, count, position);
-                    if (res.exists()) {
-                        return { data: reverseObject(res.val()) }
-                    } else {
-                        return { data: null }
+                    if (res.error) {
+                        throw res.error;
+                    } else { 
+                        if (res.exists()) {
+                            return { data: reverseObject(res.val()) }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -32,26 +36,49 @@ const comments = createApi({
         sendComment: builder.mutation({
             async queryFn({ user, product, text }) {
                 try {
-                    const sendObject = await sendComment(user, product, text); 
-                    if (sendObject) {
-                        const { id, comment, res } = sendObject; console.log(id, comment);
-                        return { data: { id, comment } }
-                    } else {
-                        throw "check params"
+                    const sendObject = await sendComment(user, product, text);
+                    if (sendObject.error) {
+                        throw sendObject.error;
+                    } else { 
+                        if (sendObject) {
+                            const { id, comment, res } = sendObject; console.log(id, comment);
+                            return { data: { id, comment } }
+                        } else {
+                            throw "check params"
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
                 }
-            }
+            },
+            async onQueryStarted({ id, user, product }, { dispatch, queryFulfilled }) {
+                try {
+                    const { data } = await queryFulfilled;
+
+                    dispatch(
+                        comments.util.updateQueryData('getNextComment', { id: product, count: 7 }, (draft) => {
+                            draft.pages[0] = { [data.id]: { ...data.comment, date: "now" }, ...draft.pages[0] };
+                        }
+                        )
+                    );
+                } catch (error) {
+                    return { error: error.messages }
+
+                }
+            },
         }),
         isCommentLoved: builder.query({
             async queryFn({ id, user, product }) {
                 try {
                     const res = await isCommentLoved(id, user, product);
-                    if (res.exists()) {
-                        return { data: res.val() }
+                    if (res.error) {
+                        throw res.error;
                     } else {
-                        return { data: null }
+                        if (res.exists()) {
+                            return { data: res.val() }
+                        } else {
+                            return { data: null }
+                        }
                     }
                 } catch (error) {
                     return { error: error.messages }
@@ -63,38 +90,88 @@ const comments = createApi({
             async queryFn({ id, user, product }) {
                 try {
                     const res = await loveComment(id, user, product);
-                    if (res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'lovedComment', id: path }],
+            async onQueryStarted({ id, user, product }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(
+                        comments.util.updateQueryData('getNextComment', { id: product, count: 7 }, (draft) => {
+                            for (const page of draft.pages) {
+                                if (page[id]) {
+                                    page[id].loved++;
+                                    break;
+                                }
+                            }
+                        }
+                        )
+                    );
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            },
         }),
         removeCommentLove: builder.mutation({
             async queryFn({ id, user, product }) {
                 try {
                     const res = await removeCommentLove(id, user, product);
-                    if(res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
             },
             invalidatesTags: (result, error, { path }) => [{ type: 'lovedComment', id: path }],
+            async onQueryStarted({ id, user, product }, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+
+                    dispatch(
+                        comments.util.updateQueryData('getNextComment', { id: product, count: 7 }, (draft) => {
+                            for (const page of draft.pages) {
+                                if (page[id]) {
+                                    page[id].loved--;
+                                    break;
+                                }
+                            }
+                        }
+                        )
+                    );
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            },
         }),
         removeComment: builder.mutation({
             async queryFn({ id, user, product }) {
                 try {
                     const res = await removeComment(id, user, product);
-                    if(res)
-                        return { data: { success: true } }
-                    else
-                        throw "check params"
+                    if (res.error) {
+                        throw res.error;
+                    } else {
+                        if (res)
+                            return { data: { success: true } }
+                        else
+                            throw "check params"
+                    }
                 } catch (error) {
                     return { error: error.messages }
                 }
@@ -105,24 +182,24 @@ const comments = createApi({
 
                     dispatch(
                         comments.util.updateQueryData('getNextComment', { id: product, count: 7 }, (draft) => {
-                            console.log(product, draft.pageParams);
-                            for (const page of draft.pages) {
-                                if (page[id]) {
-                                    delete page[id];
+                                for (const page of draft.pages) {
+                                    if (page[id]) {
+                                        delete page[id];
+                                        break;
+                                    }
                                 }
                             }
-                        }
                         )
                     );
-                } catch(e) {console.log(e);
-                    
+                } catch (error) {
+                    return {error: error.messages}
                 }
             },
         })
     })
 });
 
-export const { useGetNextCommentInfiniteQuery, useLazyIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation, useSendCommentMutation, useRemoveCommentMutation } = comments;
+export const { useGetNextCommentInfiniteQuery, useIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation, useSendCommentMutation, useRemoveCommentMutation } = comments;
 export const commentsReducers = comments.reducer;
 export const commentsMiddleware = comments.middleware;
 export default comments;

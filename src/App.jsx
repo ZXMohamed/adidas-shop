@@ -1,4 +1,4 @@
-import { BrowserRouter, Outlet, Route, Routes } from "react-router";
+import { BrowserRouter, Link, Outlet, Route, Routes } from "react-router";
 // import Home from "./components/pages/home/home";
 // import Store from "./components/pages/store/store";
 // import Signup from "./components/pages/signup/signup";
@@ -20,7 +20,7 @@ function App() {
       <PageLayout>        
         <Routes>
           <Route path="/" element={ <AuthState/> }>
-            {/* <Route index element={ <Home /> } /> */}
+            <Route index element={ <Link to="/store/Speed%20Runner/40/details" state={ { id: 40, data: {loved:0,stock:0,color:[],size:[]} } }>goto</Link> } />
             <Route path="store" element={ <Outlet /> }>
               {/* <Route index element={<Store/>}/> */}
               <Route path=":slug?/:id" element={ <Product /> }>

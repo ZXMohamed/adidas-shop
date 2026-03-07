@@ -1,48 +1,31 @@
-import { memo, useEffect, useState } from "react";
-import { Heart } from "lucide-react";
-import { useLazyIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation } from "../../../state/server/comments";
+import { memo } from "react";
+import { AlertCircle, Heart } from "lucide-react";
+import { useIsCommentLovedQuery, useLoveCommentMutation, useRemoveCommentLoveMutation } from "../../../state/server/comments";
 import { needAccountMessage } from "../../../msgs/account";
-// import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
 import Spinner from "../spinner";
 import { normalize } from "../../../utils/normalizeNumbers";
+import { cn } from "../../../lib/utils";
 
 
 
-const CommentLoveButton = memo(({ id, user, product, count: loveCount }) => { 
+const CommentLoveButton = memo(({ id, user, product, count }) => {
 
-    if(!id) return <></>
+    if (!id) return <></>
 
     const { t } = useTranslation();
     
-    const [isLoved, { data: loveStatus, isLoading: wait, isError: cantKnow, isSuccess: us }] = useLazyIsCommentLovedQuery();
-    const [love, { isLoading: loving, isSuccess: loved, isError: brothers }] = useLoveCommentMutation();
-    const [removeLove, { isLoading: removingLove, isError: cantForget, isSuccess: loveRemoved }] = useRemoveCommentLoveMutation();
+    const { data: loveStatus, isLoading: loveStateLoading, isError: loveStateError, isSuccess: loveStateSuccess } = useIsCommentLovedQuery({ id, user, product });
+    const [love, { isLoading: loveLoading, isSuccess: loveSuccess, isError: loveError }] = useLoveCommentMutation();
+    const [removeLove, { isLoading: removingLoveLoading, isError: removeLoveError, isSuccess: loveRemovedSuccess }] = useRemoveCommentLoveMutation();
 
-    const [count, setCount] = useState(loveCount);//!
-
-    useEffect(() => {
-        // if (user) {
-            isLoved({ id, user, product });
-        // }
-    }, [id, user, product]);
-
-    // useEffect(() => {
-    //     if (brothers) {
-    //         setCount(count - 1);
-    //     } else if (cantForget) {
-    //         setCount(count + 1);
-    //     }
-    // }, [brothers, cantForget]);
 
     const toggleLove = (e) => {
         e.stopPropagation();
         if (user) {
             if (loveStatus) {
-                // setCount(count - 1);
                 removeLove({ id, user, product });
             } else {
-                // setCount(count + 1);
                 love({ id, user, product });
             }
         } else {
@@ -51,18 +34,16 @@ const CommentLoveButton = memo(({ id, user, product, count: loveCount }) => {
     }
     
     return (
-        <section onClick={ toggleLove } className={ "hover:text-loved " + (loveStatus && "text-loved") } style={ { cursor: "pointer" } }>
+        <section onClick={ toggleLove } className={ cn("hover:text-loved cursor-pointer flex flex-col items-center w-[40px] md:w-[50px] overflow-hidden", (loveStatus && "text-loved")) }>
+            { (loveStateLoading || loveLoading || removingLoveLoading) && <Spinner color="loved" /> }
             {
-                wait || loving || removingLove ?
-                    <Spinner color="loved"/>
-                    :
-                    <>
-                        <Heart size={ 25 } strokeWidth={ 1 } /> <span className="text-[14px]">{ normalize(count) }</span>
-                    </>
+                ((loveStateSuccess || loveSuccess || loveRemovedSuccess) &&
+                (!loveStateLoading && !loveLoading && !removingLoveLoading)) &&
+                <><Heart className="size-[18px] md:size-[25px]" strokeWidth={ 1 } /> <span className="text-[12px] md:text-[14px]">{ normalize(count) }</span></>
             }
-            { (cantKnow || brothers || cantForget) && <>error</> }
+            { (loveStateError || loveError || removeLoveError) && <AlertCircle /> }
         </section>
     )
-})
+});
 
 export default CommentLoveButton
