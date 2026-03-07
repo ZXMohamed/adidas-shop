@@ -29,7 +29,7 @@ const MenuDeleteItem = ({id, user, product, comment}) => {
     
     const { t } = useTranslation();
 
-    const [removeComment, { isSuccess, isLoading, isError }] = useRemoveCommentMutation();
+    const [removeComment, { isSuccess, isLoading: deleteLoading, isError: deleteError }] = useRemoveCommentMutation();
 
     const remove = () => { 
         if (user) {
@@ -42,19 +42,19 @@ const MenuDeleteItem = ({id, user, product, comment}) => {
     return (
         <>
             { 
-                isLoading &&
+                deleteLoading &&
                 <div className="commentMenuItem">
                     <><Spinner color="primary-text" /> { t(`product.comments.comment.menu.items.delete`) }</> 
                 </div>
             }
             { 
-                !(isError || isLoading) &&
+                !(deleteError || deleteLoading) &&
                 <button className="commentMenuItem" onClick={ remove }>
                     <><Trash2 className="size-[15px] md:size-[20px]" strokeWidth={ 2 } /> {t(`product.comments.comment.menu.items.delete`)}</>
                 </button>
             }
             { 
-                isError &&
+                deleteError &&
                 <div className="commentMenuItem">
                     <><AlertCircle className="text-primary-text size-[15px] md:size-[20px]"/> { t(`product.comments.comment.menu.items.delete`) }</> 
                 </div>

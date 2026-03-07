@@ -19,38 +19,38 @@ function ProductDetails() {
 
     const { t } = useTranslation();
 
-    const { user, details } = useOutletContext();
+    const { user, details: { id: productId, data: product, isSuccess: productSuccess, isError: productError, isLoading: productLoading, error: productErrorMessage } } = useOutletContext();
 
     return (
         <>
-            { details.isLoading && <Loading /> }
-            {(details.isSuccess && !details.data) && <Label title={ t(`label.info`) } message={ t(`product.details.empty`) } className="bg-info" /> }
-            { details.isError && <Label title={ t(`label.error`) } message={ details.error } className="bg-error" /> }
-            { details.data &&
+            { productLoading && <Loading /> }
+            {(productSuccess && !product) && <Label title={ t(`label.info`) } message={ t(`product.details.empty`) } className="bg-info" /> }
+            { productError && <Label title={ t(`label.error`) } message={ productErrorMessage } className="bg-error" /> }
+            { product &&
                 <section className="w-full h-full grid grid-cols-1 xl:grid-cols-[40%_60%] py-2 xs:py-20 xl:py-0  ">
                     <aside className="flex items-center justify-center">
-                        <PhotoViewer photos={details.data.photos} alt={details.data.name} />
+                        <PhotoViewer photos={product.photos} alt={product.name} />
                     </aside>
 
                     <aside className="relative flex flex-col gap-y-3 xs:gap-y-6 items-start justify-center pt-10 xs:pt-20 xl:py-20 ltr:pl-3 rtl:pr-3"> 
                         <h1 className="text-[25px] xs:text-[35px] sm:text-[56px] capitalize text-primary-text ">
-                            {details.data.name}
+                            {product.name}
                         </h1>
 
-                        <ProductPrice details={details} />
-                        <ProductValues details={details} />
+                        <ProductPrice price={product.price} />
+                        <ProductValues sumRate={ product["sum-rate"] } nRate={ product["n-rate"] } loved={product["loved"]} />
 
                         <p className="max-h-[180px] w-[70%] overflow-x-hidden text-[14px] sm:text-[17px] text-primary-text">
-                            {details.data.description}
+                            {product.description}
                         </p>
 
                         <section className="flex flex-wrap gap-x-5 max-sm:flex-col max-sm:gap-y-5 max-sm:my-5">
-                            <ProductStock details={details} />
-                            <ProductColor details={details} />
-                            <ProductSize details={details} />
+                            <ProductStock stock={product.stock} />
+                            <ProductColor colors={product.color} />
+                            <ProductSize sizes={product.size} />
                         </section>
 
-                        <ProductButtons details={details} user={user} />
+                        <ProductButtons product={ productId } stock={ product.stock } user={user} />
                     </aside>
                 </section>
             }
@@ -62,11 +62,11 @@ export default ProductDetails;
 
 
 
-function ProductPrice({details}) {
+function ProductPrice({price}) {
 
     const { t } = useTranslation();
     
-    const { currency, amount } = useConvertCurrency().convertCurrency(details.data.price);
+    const { currency, amount } = useConvertCurrency().convertCurrency(price);
     
     return (
         <h2 className="text-[16px] xs:text-[18px] sm:text-[22px] text-primary-text">
@@ -78,55 +78,55 @@ function ProductPrice({details}) {
         </h2>
     )
 }
-function ProductValues({details}) {
+function ProductValues({sumRate, nRate, loved}) {
 
     return (
         <section className="flex gap-x-5 flex-wrap">
             <h2 className="text-primary-text text-[16px] xs:text-[18px] sm:text-[20px] flex gap-x-1">
-                <><Star size={ 25 } className="dark:text-rate"/> x { parseFloat(rateCalculator(details.data["sum-rate"], details.data["n-rate"])) }</>
+                <><Star size={ 25 } className="dark:text-rate"/> x { parseFloat(rateCalculator(sumRate, nRate)) }</>
             </h2>
             <h2 className="text-primary-text text-[16px] xs:text-[18px] sm:text-[20px] flex gap-x-1">
-                <><Heart size={ 25 } className="dark:text-loved"/> x { normalize(details.data.loved) }</>
+                <><Heart size={ 25 } className="dark:text-loved"/> x { normalize(loved) }</>
             </h2>
         </section>
     )
 }
-function ProductStock({details}) {
+function ProductStock({stock}) {
     const { t } = useTranslation();
     return (
         <h2 className="text-[16px] xs:text-[18px] sm:text-[22px] text-primary-text">
-            {t(`product.details.label.stock`)} <span className="text-[16px] xs:text-[18px] sm:text-[22px] dark:text-stock">{ normalize(details.data.stock) }</span>
+            {t(`product.details.label.stock`)} <span className="text-[16px] xs:text-[18px] sm:text-[22px] dark:text-stock">{ normalize(stock) }</span>
         </h2>
     )
 }
-function ProductColor({details}) {
+function ProductColor({colors}) {
     return (
         <section className="text-primary-text text-[22px] flex items-center flex-wrap gap-[10px]">
-            { details.data && Object.values(details.data.color).map((color, inx) => {
+            { colors.map((color, inx) => {
                 return <div key={ inx } style={ { backgroundColor: color } } title={color} className="h-[20px] w-[20px] rounded-full shadow-2xl"></div>
             }) }
         </section>
     )
 }
-function ProductSize({details}) {
+function ProductSize({sizes}) {
     return (
         <section className="flex items-center gap-2 text-primary-text flex-wrap">
-            { details.data && Object.values(details.data.size).map((size, inx) => {
+            { Object.values(sizes).map((size, inx) => {
                 return <span key={ inx } title={"size : " + size} className="text-[14px] sm:text-[16px] border px-2">{ size }</span>
             }) }
         </section>
     )
 }
-function ProductButtons({ details, user}) {
+function ProductButtons({ stock, product, user}) {
   return (
     <section className="absolute xl:top-[8%] ltr:right-0 xl:ltr:right-[6%] rtl:left-0 xl:rtl:left-[6%] min-w-[8%] flex flex-col items-end gap-y-4">
         <button className="roundedSquareButton" onClick={ () => toggleTheme() }><Palette className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></button>
-        <ProductLoveButton id={ details.id } user={ user.id } size="lg"/>
+        <ProductLoveButton id={ product } user={ user.id } size="lg"/>
         {
-            details.data?.stock > 0 && 
-            <ProductCartButton id={ details.id } user={ user.id } size="lg" />
+            stock > 0 && 
+            <ProductCartButton id={ product } user={ user.id } size="lg" />
         }
-        <ProductRateButton id={ details.id } user={ user.id } size="lg"/>
+        <ProductRateButton id={ product } user={ user.id } size="lg"/>
         <Link to={ `../comments` } className="roundedSquareButton"><MessageSquareText className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={2} /></Link>
     </section>
   )
