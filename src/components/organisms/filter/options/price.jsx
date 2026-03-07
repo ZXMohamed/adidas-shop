@@ -40,8 +40,8 @@ const PriceFilter=({ from, to, min, max, currency })=> {
                 />
             </div>
             <div className="flex justify-between w-[100%]">
-                <span className="max-sm:text-[12px]"><bdi>{ from } <CurrencyIcon currency={ currency } /></bdi></span>
-                <span className="max-sm:text-[12px]"><bdi>{ to } <CurrencyIcon currency={ currency } /></bdi></span>
+                <span className="max-sm:text-[12px]">{ from } <bdi><CurrencyIcon currency={ currency } /></bdi></span>
+                <span className="max-sm:text-[12px]">{ to } <bdi><CurrencyIcon currency={ currency } /></bdi></span>
             </div>
         </section>
     )

@@ -15,7 +15,7 @@ const ProductsViewer = () => {
 
     const { t } = useTranslation();
 
-    const { fetchNextPage, hasNextPage, isError : productsError, isFetching : productsFetching, isSuccess : productsSuccess, data : productsData } = useGetNextProductsInfiniteQuery({ count: 9 },
+    const { fetchNextPage, hasNextPage, isError : productsError, error : productsErrorMessage, isFetching : productsFetching, isSuccess : productsSuccess, data : productsData } = useGetNextProductsInfiniteQuery({ count: 9 },
         {
             selectFromResult: (result) => {
                 //*when reach end, last page will be equal null
@@ -46,7 +46,7 @@ const ProductsViewer = () => {
                 <Label title={ t(`label.info`) } message={ t(`store.products.empty`) } className="bg-info" /> }
             
             { productsError &&
-                <Label title={ t(`label.error`) } message={ t(`store.products.cantLoad`) } className="bg-error" /> }
+                <Label title={ t(`label.error`) } message={ productsErrorMessage } className="bg-error" /> }
             
             { productsFetching &&
                 <Loading className="justify-center my-10" /> }

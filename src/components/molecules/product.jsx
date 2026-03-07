@@ -34,7 +34,7 @@ function Product({ id, photos, name, sumRate, nRate, productCurrency, currency, 
                     <h4 className="w-full font-bold max-[380px]:text-[20px] sm:text-[18px] lg:text-[20px] 2xl:text-[24px] font-regular text-primary-text capitalize" >{name}</h4>
                     <Rate rate={rateCalculator(sumRate, nRate)} />
                     <h5 className="w-full text-price text-[14px] sm:text-[16px] md:text-[18px] 2xl:text-[20px]" >
-                    <bdi>{ price??<AlertCircle/> } {" "} <CurrencyIcon currency={currency} /></bdi>
+                    { price??<AlertCircle/> } {" "} <bdi><CurrencyIcon currency={currency} /></bdi>
                     </h5>
                 </section>
                 <section className="flex gap-2 flex-col items-end gap-y-4 z-130">

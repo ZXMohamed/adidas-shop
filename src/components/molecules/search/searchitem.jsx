@@ -26,7 +26,7 @@ function SearchItem({ id, name, price, photo, sumRate, nRate }) {
                 <img  className="w-22 h-22 rounded-2xl shadow-2xl" alt="name" src={photo} />
                 <section className="text-[16px] mx-5 my-3 flex flex-col justify-between">
                     <h4 className="text-primary-text">{name}</h4>
-                    <h5 className="text-primary-text"><bdi>{convertCurrency(rates[selectedCurrency], price)} <CurrencyIcon currency={selectedCurrency}/></bdi></h5>
+                    <h5 className="text-primary-text">{convertCurrency(rates[selectedCurrency], price)} <bdi><CurrencyIcon currency={selectedCurrency}/></bdi></h5>
                     <Rate rate={parseFloat(rateCalculator(sumRate, nRate))}/>
                 </section>
             </Link>

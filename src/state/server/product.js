@@ -214,7 +214,7 @@ const product = createApi({
 
 
 
-export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useGetNextProductsInfiniteQuery, useSearchProductQuery, useLazyIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
+export const { useGetProductByIdMutation, useGetProductsByLimitQuery, useGetNextProductsInfiniteQuery, useSearchProductQuery, useIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useLazyGetProductLoveCountQuery, useLazyIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation, useLazyGetProductRateValueQuery } = product;
 export const productReducers = product.reducer;
 export const productMiddleware = product.middleware;
 export default product;
