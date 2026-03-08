@@ -145,9 +145,15 @@
             "label":{
                 "price":"Price : ",
                 "stock":"Stock : "
-            }
+            },
+            "empty":"No product details",
+            "cantLoad":"Can't load product details"
         },
         "comments":{
+            "empty":"No one commented here yet !",
+            "cantLoad":"Can't load comments",
+            "scrollEnd":"No more comments !",
+            "hasMore":"Scroll down for more comments",
             "form":{
                 "inputs":{
                     "comment":"Comment"

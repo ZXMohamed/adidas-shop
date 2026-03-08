@@ -1,43 +1,56 @@
-import { useSelector } from "react-redux";
 import { Link, useOutletContext } from "react-router";
 import rateCalculator from "../../utils/rateCalculate";
 import Loading from "../atoms/loading";
-import { convertCurrency } from "../../features/currency/actions";
 import CurrencyIcon from "../atoms/currencyIcon";
 import PhotoViewer from "../molecules/photoViewer";
 import ProductRateButton from "../atoms/buttons/productRateButton";
 import ProductLoveButton from "../atoms/buttons/productLoveButton";
 import ProductCartButton from "../atoms/buttons/productCartButton";
 import { Heart, MessageSquareText, Palette, Star } from "lucide-react";
-import { Spinner } from "reactstrap";
 import { useTranslation } from "react-i18next";
+import { toggleTheme } from "../../theme/theme";
+import { normalize } from "../../utils/normalizeNumbers";
+import Label from "../atoms/label";
+import useConvertCurrency from "../../hooks/useConvertCurrency";
+
 
 
 function ProductDetails() {
 
-    const { user, product: { product, status: { isSuccess, isLoading, isError } } } = useOutletContext();
+    const { t } = useTranslation();
+
+    const { user, details: { id: productId, data: product, isSuccess: productSuccess, isError: productError, isFetching: productLoading, error: productErrorMessage } } = useOutletContext();
 
     return (
         <>
-            { isLoading && <Loading /> }
-            { isError && <>error</> }
-            {(isSuccess && !product.data) && <>empty</>}
-            { product.data &&
-                <section className="content row">
-                    <aside className="productphotos col-12 col-xl-5 d-flex justify-content-center align-items-center">
-                        <PhotoViewer photos={ product.data.photos } alt={product.data.name}/>
+            { productLoading && <Loading /> }
+            {(productSuccess && !productLoading && !product) && <Label title={ t(`label.info`) } message={ t(`product.details.empty`) } className="bg-info" /> }
+            { productError && <Label title={ t(`label.error`) } message={ productErrorMessage } className="bg-error" /> }
+            { product &&
+                <section className="w-full h-full grid grid-cols-1 xl:grid-cols-[40%_60%] py-2 xs:py-20 xl:py-0  ">
+                    <aside className="flex items-center justify-center">
+                        <PhotoViewer photos={product.photos} alt={product.name} />
                     </aside>
-                    <aside className="productdata col-12 col-xl-7 position-relative">
-                        <h1 className="productname">{ product.data.name }</h1>
-                        <ProductPrice product={product}/>
-                        <ProductValues product={product}/>
-                        <p className="productdiscription">{ product.data.description }</p>
-                        <section className="control">
-                            <ProductStock product={product}/>
-                            <ProductColor product={product}/>
-                            <ProductSize product={product}/>
+
+                    <aside className="relative flex flex-col gap-y-3 xs:gap-y-6 items-start justify-center pt-10 xs:pt-20 xl:py-20 ltr:pl-3 rtl:pr-3"> 
+                        <h1 className="text-[25px] xs:text-[35px] sm:text-[56px] capitalize text-primary-text ">
+                            {product.name}
+                        </h1>
+
+                        <ProductPrice price={product.price} />
+                        <ProductValues sumRate={ product["sum-rate"] } nRate={ product["n-rate"] } loved={product["loved"]} />
+
+                        <p className="max-h-[180px] w-[70%] overflow-x-hidden text-[14px] sm:text-[17px] text-primary-text">
+                            {product.description}
+                        </p>
+
+                        <section className="flex flex-wrap gap-x-5 max-sm:flex-col max-sm:gap-y-5 max-sm:my-5">
+                            <ProductStock stock={product.stock} />
+                            <ProductColor colors={product.color} />
+                            <ProductSize sizes={product.size} />
                         </section>
-                        <ProductButtons product={product} user={user}/>
+
+                        <ProductButtons product={ productId } stock={ product.stock } user={user} />
                     </aside>
                 </section>
             }
@@ -48,98 +61,73 @@ function ProductDetails() {
 export default ProductDetails;
 
 
-function ProductPrice({ product }) {
+
+function ProductPrice({price}) {
 
     const { t } = useTranslation();
     
-    const { selected, rates } = useSelector((state) => state.currency);
+    const { currency, amount } = useConvertCurrency().convertCurrency(price);
     
     return (
-        <h2 className="productprice">
+        <h2 className="text-[16px] xs:text-[18px] sm:text-[22px] text-primary-text">
             {t(`product.details.label.price`)}
-            <bdi>
-                <span className="productpricevalue">
-                    { convertCurrency(rates[selected], product.data.price) }
-                </span>
-                <CurrencyIcon currency={ selected } />
+            <span className="text-[18px] sm:text-[20px]">{ amount }</span>
+            <bdi className="dark:text-price">
+                <CurrencyIcon currency={ currency } />
             </bdi>
         </h2>
     )
 }
-function ProductValues({ product }) {
-
-    const { product: {
-        loveCount: { status: { isSuccess: loveCountChanged, isError: cantUpdateLoveCount, isFetching: updateLoveCount, data: loveCount, originalArgs:loveCountLastArgs} },
-        rateValue: { status: { isSuccess: rateValueChanged, isError: cantUpdateRateValue, isFetching: updateValueRate, data: rateValue, originalArgs:rateValueLastArgs } }
-    } } = useOutletContext();
+function ProductValues({sumRate, nRate, loved}) {
 
     return (
-        <section className="ratelovecon">
-            <h2 className="productrate">
-                {
-                    updateValueRate ?
-                        <Spinner color="secondary" size="sm">Loading...</Spinner>
-                        :
-                        <><Star size={ 25 } /> x { (rateValueLastArgs?.id == product.id && rateValueChanged) ? parseFloat(rateCalculator(rateValue["sum-rate"], rateValue["n-rate"])) : parseFloat(rateCalculator(product.data["sum-rate"], product.data["n-rate"])) }</>
-                    //*if update or set or remove rate => get rate value from useLazyGetRateQuery() (RTK query) 
-                    //*else get product object from (props)
-                    //*so when navigate to comments and back again the updated value still updated from db (not fake update)
-                }
-                {cantUpdateRateValue && <>error</>}
+        <section className="flex gap-x-5 flex-wrap">
+            <h2 className="text-primary-text text-[16px] xs:text-[18px] sm:text-[20px] flex gap-x-1">
+                <><Star size={ 25 } className="dark:text-rate"/> x { parseFloat(rateCalculator(sumRate, nRate)) }</>
             </h2>
-            <h2 className="productlove">
-                {
-                    updateLoveCount ?
-                        <Spinner color="danger" size="sm">Loading...</Spinner>
-                        :
-                        <><Heart size={ 25 } /> x { (loveCountLastArgs?.id == product.id && loveCountChanged) ? loveCount : product.data.loved }</>
-                    //*if set or remove love => get love value from useLazyGetLoveCountQuery() (RTK query) 
-                    //*else get love value from product object from (props)
-                    //*so when navigate to comments and back again the updated value still updated from db (not fake update)
-                }
-                {cantUpdateLoveCount && <>error</>}
+            <h2 className="text-primary-text text-[16px] xs:text-[18px] sm:text-[20px] flex gap-x-1">
+                <><Heart size={ 25 } className="dark:text-loved"/> x { normalize(loved) }</>
             </h2>
         </section>
     )
 }
-function ProductStock({ product }) {
+function ProductStock({stock}) {
     const { t } = useTranslation();
     return (
-        <h2 className="productstock">
-            {t(`product.details.label.stock`)} <span className="productstockvalue">{ product.data.stock }</span>
+        <h2 className="text-[16px] xs:text-[18px] sm:text-[22px] text-primary-text">
+            {t(`product.details.label.stock`)} <span className="text-[16px] xs:text-[18px] sm:text-[22px] dark:text-stock">{ normalize(stock) }</span>
         </h2>
     )
 }
-function ProductColor({product}) {
+function ProductColor({colors}) {
     return (
-        <section className="color">
-            { product.data && Object.values(product.data.color).map((color, inx) => {
-                return <div key={ inx } style={ { backgroundColor: color } } title={color}></div>
+        <section className="text-primary-text text-[22px] flex items-center flex-wrap gap-[10px]">
+            { colors.map((color, inx) => {
+                return <div key={ inx } style={ { backgroundColor: color } } title={color} className="h-[20px] w-[20px] rounded-full shadow-2xl"></div>
             }) }
         </section>
     )
 }
-function ProductSize({product}) {
+function ProductSize({sizes}) {
     return (
-        <section className="size">(EU)
-            { product.data && Object.values(product.data.size).map((size, inx) => {
-                return <div key={ inx } title={"size : " + size}> : { size }</div>
+        <section className="flex items-center gap-2 text-primary-text flex-wrap">
+            { Object.values(sizes).map((size, inx) => {
+                return <span key={ inx } title={"size : " + size} className="text-[14px] sm:text-[16px] border px-2">{ size }</span>
             }) }
         </section>
     )
 }
-function ProductButtons({product, user}) {
+function ProductButtons({ stock, product, user}) {
   return (
-    <section className="sidebuttonscon">
-        <button className="sidebutton mode" onClick={ () =>{} }><Palette size={28} strokeWidth={2}/></button>
-        { product.data?.stock > 0 && 
-            <>
-                <ProductLoveButton id={ product.id } user={ user.id } size="lg"/>
-                <ProductCartButton id={ product.id } user={ user.id } size="lg"/>
-                <ProductRateButton id={ product.id } user={ user.id } size="lg"/>
-            </>
+    <section className="absolute xl:top-[8%] ltr:right-0 xl:ltr:right-[6%] rtl:left-0 xl:rtl:left-[6%] min-w-[8%] flex flex-col items-end gap-y-4">
+        <button className="roundedSquareButton" onClick={ () => toggleTheme() }><Palette className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } /></button>
+        <ProductLoveButton id={ product } user={ user.id } size="lg"/>
+        {
+            stock > 0 && 
+            <ProductCartButton id={ product } user={ user.id } size="lg" />
         }
-        <Link to={ `../comments` } className="sidebutton"><MessageSquareText size={28} strokeWidth={2} /></Link>
+        <ProductRateButton id={ product } user={ user.id } size="lg"/>
+        <Link to={ `../comments` } className="roundedSquareButton"><MessageSquareText className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={2} /></Link>
     </section>
   )
 }

@@ -3,7 +3,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  
   --color-primary: #eaeaea;
   --color-primary-opacity: #eaeaeaaa;
   --color-secondary: #dddddd;
@@ -18,7 +17,7 @@
   --color-loved: #aa0000;
   --color-rate: #eeb500;
   --color-stock: #000000;
-  --color-cart: #101010;
+  --color-cart: #018101;
   --color-price: #000000;
 
   --color-bg: #ffffff;
@@ -97,10 +96,10 @@
     --color-success: #00aa00;
     --color-error: #cc0000;
   
-    --color-loved: #cc0000;
+    --color-loved: #ff2929;
     --color-rate: #eeb500;
     --color-stock: #ffffff;
-    --color-cart: #101010;
+    --color-cart: #28ff28;
     --color-price: #ffffff;
   
     --color-bg: #202020;
@@ -197,6 +196,7 @@
     font-size: 20px;
     font-weight: 900;
   }
+
   .swiper
   {
     height: unset;
@@ -226,7 +226,7 @@
   }
   .swiper-button-next,
   .swiper-button-prev{
-    color: var(--color-primary) !important;
+    color: var(--color-text-primary) !important;
   }
 
   .storePriceRange{
@@ -248,7 +248,7 @@
   .max-caption
   {
     background-color: var(--bs-offcanvas-bg) !important;
-    color: var(--menucolor) !important;
+    color: var(--color-primary) !important;
     box-shadow: none !important;
   }
   .min-caption::after,
@@ -260,7 +260,13 @@
     bottom: 8px;
     height: 10px;
     font-size: 10px;
-    color: var(--menucolor);
+    color: var(--color-primary);
+  }
+
+  .openRate>span:hover~span:not(.delRate,.closeRate){ color: var(--color-rate); }
+
+  .productMoveUp{
+    animation: moveUp 2s ease forwards;
   }
 }
 
@@ -301,7 +307,6 @@
   .roundedSmallSquareButton{
     @apply bg-primary-opacity rounded-2xl w-full h-[50px] flex items-center justify-center p-2 shadow-[5px_5px_10px_rgba(0,0,0,0.24)] cursor-pointer ;
   }
-
   .paginationButton{
     @apply cursor-pointer selection:bg-transparent selection:text-transparent rounded-full border-1 border-muted flex justify-center items-center font-bold hover:bg-primary text-muted-text hover:text-primary-text active:scale-[0.8];
   }
@@ -311,7 +316,13 @@
   .paginationLoadButton{
     @apply sm:w-[70px] sm:h-[70px] w-[65px] h-[65px];
   }
-} 
+  .roundedSquareButton{
+    @apply outline-none border-none overflow-hidden rounded-[24px] w-[45px] xs:w-[55px] sm:w-[60px] py-[15px] sm:w-[60px] sm:py-[15px] px-[12.453px] flex items-center justify-center text-primary-text bg-muted dark:bg-transparent dark:shadow-[5px_5px_20px_#292e3600,_inset_1px_1px_10px_#99afcc55] cursor-pointer ;
+  }
+  .commentMenuItem{
+    @apply flex items-center gap-2 hover:bg-muted dark:hover:bg-accent p-2 rounded-lg cursor-pointer text-primary-text text-[14px] md:text-[16px];
+  }
+}
 
 @media (max-width: 1920px) {
   body {
@@ -398,5 +409,19 @@
   }
   100%{
     filter:var(--backLightLow);
+  }
+}
+
+
+@keyframes moveUp {
+  from {
+    margin-top: 10%;
+    filter: opacity(0%);
+    background-size: 120% 140%;
+  }
+  to {
+    margin-top: 0%;
+    filter: opacity(100%);
+    background-size: 100% 180%;
   }
 }

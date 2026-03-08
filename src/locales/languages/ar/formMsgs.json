@@ -1,7 +1,7 @@
 {
     "formMsgs":{
         "invalid":"%INPUT% غير صالح",
-        "maxLength":"اكثر من %LENGTH%",
-        "minLength":"اقل من %LENGTH%"
+        "maxLength":"اكثر من %LENGTH% حرف",
+        "minLength":"اقل من %LENGTH% حرف"
     }
 }

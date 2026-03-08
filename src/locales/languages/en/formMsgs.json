@@ -1,5 +1,7 @@
 {
     "formMsgs":{
-        "invalid":"Please enter a valid %INPUT%"
+        "invalid":"invalid",
+        "maxLength":"more than %LENGTH% char",
+        "minLength":"less than %LENGTH% char"
     }
 }

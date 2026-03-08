@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Link, useOutletContext } from "react-router";
-import Comment from "../molecules/comment/comment";
+import Comment from "../molecules/comment";
 import Loading from "../atoms/loading";
 import { ChevronLeft, Send } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -10,16 +10,18 @@ import { needAccountMessage } from "../../msgs/account";
 import { commentFailedMessage } from "../../msgs/comment";
 import { useSendCommentMutation } from "../../state/server/comments";
 import { useTranslation } from "react-i18next";
-import { Spinner } from "reactstrap";
+import Spinner from "../atoms/spinner";
+import TextArea from "../atoms/inputs/textArea";
+import Label from "../atoms/label";
 
 
 function ProductComments() {
 
-    const [userComments, setUserComments] = useState([]);
+    const { t } = useTranslation();
 
     const commentsPool = useRef();
 
-    const { product: { product }, comments: { fetchNextPage, hasNextPage, isError, isLoading, isSuccess, list } } = useOutletContext(); console.log(hasNextPage);
+    const { details, comments: { fetchNextPage, hasNextPage, isError: commentsError, isFetching: commentsFetching, error : commentsErrorMessage, isSuccess : commentsSuccess, list : commentsList } } = useOutletContext();
 
     const fetchOnScrollDown = (e) => {
         const reachDown = (e.target.scrollHeight - e.target.clientHeight - e.target.scrollTop) < 5;
@@ -29,34 +31,33 @@ function ProductComments() {
         }
     }
 
-    const onCommentSuccess = ({ id, comment }) => {
-        commentsPool.current.scrollTo(0, 0);
-        const commentsArr = [...userComments];
-        commentsArr.push(<Comment key={ id } id={ id } data={ comment } product={ comment.pid } />);
-        setUserComments(commentsArr);
-    }
+    const onCommentSent = useCallback(() => { 
+        commentsPool.current.scrollTo({ top: 0, behavior: 'smooth' });
+    },[]);
 
     return (
-        <>
-            <section style={ { display: "flex", justifyContent: "space-between", alignItems: "center" } }>
-                <Link to={ "../details" } className="sidebutton commbackbtn"><ChevronLeft size={28} strokeWidth={2}/></Link>
+        <section className="relative w-full h-[650px] xl:h-full text-primary-text flex flex-col justify-start">
+            <section className="flex justify-rounded items-center py-2 md:px-4 md:py-4">
+                <Link to="../details" className="roundedSquareButton" >
+                    <ChevronLeft className="size-[18px] xs:size-[24px] sm:size-[28px] rtl:rotate-[180deg]" strokeWidth={2} />
+                </Link>
             </section>
-            <section>
-                { isLoading && <Loading /> }
-                { (isSuccess && Object.keys(list).length == 0) && <span >No one commented here yet !</span> }
-                { isError && <>error</>}
+            <section className="w-full flex justify-center">
+                { (commentsSuccess && Object.keys(commentsList).length === 0) && (<div>{ t(`product.comments.empty`) }</div>)}
+                { commentsError && <Label title={ t(`label.error`) } message={ commentsErrorMessage } className="bg-error" />}
             </section>
-            <section ref={ commentsPool } id="commpool" className="commentslist msgpool" onScroll={fetchOnScrollDown}>
-                { userComments }
-                { isSuccess && Object.keys(list).map((id)=><Comment key={ id } id={ id } data={ list[id] } product={ product.id } />)}
+            <section ref={commentsPool} onScroll={fetchOnScrollDown} className=" w-full h-[470px] md:h-[450px] text-primary-text flex flex-col items-center justify-start overflow-y-scroll overflow-x-hidden sm:px-[20px] " >
+                {commentsSuccess && Object.keys(commentsList).map((id) => ( <Comment key={id} id={id} data={commentsList[id]} product={details.id} />))}
             </section>
-            <section>
-                { !hasNextPage && <span >No more comments !</span> }
+            <section className="w-full flex justify-center">
+                {commentsFetching && <Loading className="flex flex-wrap"/>}
+                {(!commentsFetching && !hasNextPage) && <div className="mt-2">{ t(`product.comments.scrollEnd`) }</div>}
+                {(!commentsFetching && hasNextPage) && <div className="mt-2">{ t(`product.comments.hasMore`) }</div>}
             </section>
-            <section className="commentcontrols">
-                <SendComment onCommentSuccess={ onCommentSuccess } />
+            <section className="flex justify-center items-center w-full absolute bottom-2">
+                <SendComment onCommentSent={onCommentSent} />
             </section>
-        </>
+        </section>
     )
 }
 
@@ -64,15 +65,15 @@ export default ProductComments;
 
 
 
-function SendComment({ onCommentSuccess = () => { } }) {
+function SendComment({ onCommentSent }) {
 
     const { t, i18n } = useTranslation();
 
-    const [send, { isSuccess, isError, isLoading, data }] = useSendCommentMutation();
+    const [send, { isSuccess : commentsSendSuccess, isError : commentsSendError, isLoading : commentsSendLoading }] = useSendCommentMutation();
 
-    const { product: { product }, user } = useOutletContext();
+    const { details, user } = useOutletContext();
 
-    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty }, reset, trigger } = useForm({
+    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty }, trigger,resetField } = useForm({
         resolver: zodResolver(commentSchema(t)),
         mode: 'onChange',
         defaultValues: {
@@ -85,35 +86,43 @@ function SendComment({ onCommentSuccess = () => { } }) {
     }, [i18n.language]);
 
     useEffect(() => {
-        if (isSuccess) {
-            reset();
-            onCommentSuccess({ ...data });
+        if (commentsSendSuccess) {
+            onCommentSent();
+            resetField("comment")
         }
-        else if (isError) {
+        else if (commentsSendError) {
             commentFailedMessage(t);
         }
-    }, [isSuccess, isError]);
+    }, [commentsSendSuccess, commentsSendError]);
 
     const onSubmit = (data) => {
         if(user.id){
-            send({ user: user.id, product: product.id, text: data.comment });
+            send({ user: user.id, product: details.id, text: data.comment });
         } else {
             needAccountMessage(t);
         }
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <span>{ errors?.comment?.message }</span>
-            <textarea id="comminput" placeholder={t(`product.comments.form.inputs.comment`)} className="form-control ps-4" { ...register('comment') } disabled={ isSubmitting } />
-            <button type="submit" className="btn" disabled={isLoading || isSubmitting}>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col w-[100%] md:w-[80%]">
+            <span className="text-error">{ errors?.comment?.message }</span>
+            <div className="flex items-end gap-5">
+                <TextArea placeholder={ t(`product.comments.form.inputs.comment`) } rows="1" { ...register('comment') } disabled={ isSubmitting } />
                 {
-                    isLoading || isSubmitting ?
-                        <Spinner color="secondary">Loading...</Spinner>
-                        :
-                        <Send size={ 32 } strokeWidth={ 1 } />
+                    commentsSendLoading &&
+                    <Spinner color="secondary"/>
                 }
-            </button>
+                {
+                    !(commentsSendLoading || commentsSendError) &&  
+                    <button type="submit" disabled={ commentsSendLoading || isSubmitting } className="mb-2 cursor-pointer">
+                        <Send size={ 32 } strokeWidth={ 1 } className="rtl:rotate-[270deg]"/>
+                    </button>
+                }
+                { 
+                    commentsSendError &&
+                    <AlertCircle className="text-primary-text"/>
+                }
+            </div>
         </form>
     )
 }

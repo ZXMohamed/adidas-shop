@@ -5,6 +5,8 @@ import App from './App.jsx'
 
 import { Provider } from 'react-redux';
 import store from './state/store';
+import UserProvider from './contexts/userProvider.jsx';
+import { applyTheme } from './theme/theme.js';
 
 import './locales/i18n.js';
 
@@ -13,11 +15,6 @@ import './styles/style.css';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import "swiper/css/autoplay";
-
-import "./config/aos.js"
-
-import { applyTheme } from './theme/theme.js';
-import UserProvider from './contexts/userProvider.jsx';
 
 applyTheme();
 

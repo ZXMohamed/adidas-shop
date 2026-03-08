@@ -1,14 +1,19 @@
-export function normalize(count) {
+export function normalize(value) {
 
-    if (count >= 1000000) {
-        const millions = count / 1000000;
-        return (millions % 1 === 0 ? millions : millions.toFixed(1)) + 'M';
+    if (value >= 1000000) {
+        const millions = value / 1000000;
+        return cleanValue(millions % 1 === 0 ? millions : millions.toFixed(1)) + 'M';
     }
 
-    if (count >= 1000) {
-        const thousands = count / 1000;
-        return (thousands % 1 === 0 ? thousands : thousands.toFixed(1)) + 'K';
+    if (value >= 1000) {
+        const thousands = value / 1000;
+        return cleanValue(thousands % 1 === 0 ? thousands : thousands.toFixed(1)) + 'K';
     }
 
-    return count.toString();
+    return value.toString();
+}
+
+export function cleanValue (value) {
+    const stringValue = value.toString();
+    return stringValue.split(".")[1] === "0" ? stringValue.replace(".0", "") : stringValue; 
 }

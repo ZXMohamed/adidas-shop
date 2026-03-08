@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { addToCart, isInCart, removeFromCart } from "../../features/products/actions";
+import { addToCart, isInCart, removeFromCart } from "../../features/cart/actions";
 
 
 const cart = createApi({

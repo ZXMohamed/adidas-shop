@@ -46,7 +46,7 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
                     {
                         (statusSuccess || loved || loveRemoved) &&
                         (!loadingStatus && !loving && !removingLove) &&
-                        <button onClick={ toggleLove } className={ cn("roundedSmallSquareButton animateFast hover:text-loved", (loveStatus && "text-loved")) } >
+                        <button onClick={ toggleLove } className={ cn("roundedSmallSquareButton animateFast hover:text-loved", (loveStatus? "text-loved":"text-primary-text")) } >
                             <Heart size={ 25 } strokeWidth={ 3 } />
                         </button>
                     }
