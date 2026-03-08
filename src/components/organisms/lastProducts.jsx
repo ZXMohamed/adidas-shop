@@ -21,7 +21,7 @@ const LastProducts = () => {
     
     const { user } = useUser();
     
-    const convertCurrency = useConvertCurrency();
+    const { convertCurrency } = useConvertCurrency();
 
     return (
         <article className="mx-auto pt-[100px] xl:py-[100px] bg-bg" >
@@ -53,7 +53,3 @@ const LastProducts = () => {
 }
 
 export default LastProducts;
-
-//w-full min-[380px]:w-[250px] min-[450px]:w-[250px] sm:w-[400px] 2xl:w-[360px] h-full min-[380px]:h-[280px] min-[450px]:h-[340px] sm:h-[500px]
-
-

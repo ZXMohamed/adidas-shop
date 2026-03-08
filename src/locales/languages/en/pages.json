@@ -29,14 +29,10 @@
         }
     },
     "label":{
-        "info":{
-            "title":"info"
-        },
-        "error":{
-            "title":"error"
-        }
+        "info":"info",
+        "error":"error"
     },
-    "product":{
+    "productCard":{
         "outOfStock":"Out Of Stock"
     },
     "home":{
@@ -108,6 +104,63 @@
         "partners":{
             "title":"Our Partners",
             "empty":"No data here"
+        }
+    },
+    "store":{
+        "ads":{
+            "empty":"No ads to show",
+            "cantLoad":"Can't load ads"
+        },
+        "products":{
+            "empty":"No products to show",
+            "cantLoad":"Can't load products"
+        },
+        "filter":{
+            "gender":{
+                "men":"Men",
+                "women":"Women"
+            },
+            "size":{
+                "title":"Size (EU):"
+            },
+            "price":{
+                "title":"Price : "
+            },
+            "color":{
+                "title":"Color : "
+            },
+            "reset":{
+                "title":"Reset"
+            }
+        },
+        "pagination":{
+            "buttons":{
+                "next":"Next",
+                "end":"end"
+            }
+        }
+    },
+    "product":{
+        "details":{
+            "label":{
+                "price":"Price : ",
+                "stock":"Stock : "
+            }
+        },
+        "comments":{
+            "form":{
+                "inputs":{
+                    "comment":"Comment"
+                }
+            },
+            "comment":{
+                "menu":{
+                    "items":{
+                        "delete":"Delete",
+                        "report":"Report"
+                    }
+                }
+            }
         }
     },
     "footer":{

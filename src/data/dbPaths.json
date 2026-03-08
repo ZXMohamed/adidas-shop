@@ -7,5 +7,10 @@
     "userPublic":"/users/%user%/public",
     "userLove":"/users/%user%/love",
     "userCart":"/users/%user%/cart",
-    "productLove":"/Products/%id%"
+    "productLove":"/Products/%id%/loved",
+    "productNRate":"/Products/%id%/n-rate",
+    "productSumRate":"/Products/%id%/sum-rate",
+    "comments":"/comments",
+    "commentLove":"/lovedcomments",
+    "rate":"/rate"
 }

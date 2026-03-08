@@ -194,7 +194,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 24px;
+    /* font-size: 24px; */
     color: var(--title);
     box-shadow: 5px 5px 10px #292e36d8 , inset 5px 5px 10px #99afcc75;
     cursor: pointer;

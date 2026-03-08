@@ -1,13 +1,24 @@
 {
-    "auth":{
-        "loginFailed":"Login failed, Please check email or password.",
-        "logoutFailed":"logout failed, Please try again."
-    },
-    "account":{
-        "needAccount":"You Need to Login or SignUp.",
-        "verifyAccount":"Please verify your account email."
-    },
-    "actions":{
-        "failed":"action failed, please try again"
+    "alerts":{
+        "auth":{
+            "loginFailed":"Login failed, Please check email or password.",
+            "logoutFailed":"logout failed, Please try again."
+        },
+        "account":{
+            "title":"account",
+            "needAccount":"You Need to Login or SignUp.",
+            "verifyAccount":"Please verify your account email."
+        },
+        "actions":{
+            "failed":"action failed, please try again"
+        },
+        "login":{
+            "title":"login",
+            "loginFailed":"Login failed, Please check email or password."
+        },
+        "comment":{
+            "title":"comments",
+            "commentFailed":"Sending comment failed."
+        }
     }
 }

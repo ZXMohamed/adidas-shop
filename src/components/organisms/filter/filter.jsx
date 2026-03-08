@@ -1,139 +1,51 @@
-import MultiRangeSlider from "multi-range-slider-react";
 import { useDispatch, useSelector } from "react-redux";
-// import { ResetFilter, SetColors, SetGender, SetPrice, SetSize } from "../../../state/events";
-import { memo } from "react";
-import { buttons, buttonsStyle } from "../../atoms/buttons/navButtons/buttons";
+import { useState } from "react";
+import { buttons } from "../../atoms/buttons/navButtons/buttons";
 import NavButtons from "../../atoms/buttons/navButtons/navButtons";
+import { filterActions } from "../../../state/client/filter";
+import { useTranslation } from "react-i18next";
+import Button from "../../atoms/buttons/button";
+import { SlidersHorizontal, X } from "lucide-react";
+import filterOptions from "../../../data/filter.json";
+import CategoryFilter from "./options/category";
+import SizeFilter from "./options/size";
+import PriceFilter from "./options/price";
+import ColorFilter from "./options/colors";
+import { cn } from "../../../lib/utils";
+import useConvertCurrency from "../../../hooks/useConvertCurrency";
 
 function Filter() {
     
+    const { t } = useTranslation();
+
+    const [openFilter, setOpenFilter] = useState(true);
+    
     const filter = useSelector(state => state.filter);
-    const ui = useSelector(state => state.ui);
-    const handle = useDispatch();
+    const dispatch = useDispatch();
 
-
+    const { currency, convertCurrency } = useConvertCurrency();
 
     return (
-        <aside className="filtermenucon" style={ { display: ui.filterMenu ? "block":"none"} }>
-            <section className="filtermenu">
-                <Gfilter mencheck={filter.gender.men} womencheck={ filter.gender.women } />
-                <Sizefilter init={ filter.size.value } min={ 16 } max={ 55 } />
-                <Pricefilter from={ filter.price.min  } to={ filter.price.max } min={ 0 } max={ 500 } currencysign={"$"} />
-                <Colorfilter colors={ filter.colors  } />
-                <section className="resetfilter">
-                    <button  onClick={ () => { handle((dispatch) => { dispatch({ type: ResetFilter }) }); }} className="btn btn-light" style={ { width: "80%" } }>Reset</button>
+        <>
+            <Button  onClick={ () => setOpenFilter(!openFilter) } className={cn("max-lg:absolute max-sm:top-[10px] max-lg:top-[20px] z-[1100] mx-0 sm:mx-5 p-2! cursor-pointer w-fit h-fit bg-primary rounded-2xl ", (openFilter?"order-2":"order-1"))}>
+                { openFilter ? <X  className="size-[20px] sm:size-[30px]"/> : <SlidersHorizontal className="size-[20px] sm:size-[30px]"/> }
+            </Button>
+            <aside className={cn("max-lg:absolute z-[1000] max-lg:h-full max-lg:bg-bg max-sm:pt-15 max-lg:pt-25 text-primary-text flex flex-col relative top-0 animateSlow order-1 pl-4 pr-4 ", (openFilter?"translate-x-0 visible opacity-100 order-1":"ltr:translate-x-[-300%] rtl:translate-x-[300%] invisible opacity-0 order-2"))}>
+                <section className={ cn("sticky top-[60px] flex flex-col gap-y-5 sm:gap-y-10 lg:gap-y-15 animateSlow max-md:overflow-scroll max-md:h-screen ", (openFilter?"max-lg:w-full w-[240px] 2xl:w-[320px] pb-[80px] px-[20px] ":"w-0 h-0 px-0 mx-0"))}>
+                    <CategoryFilter choice={filter.category} />
+                    <SizeFilter init={ filter.size.value } min={ filterOptions.size.min } max={ filterOptions.size.max } />
+                    <PriceFilter from={ filter.price.min } to={ filter.price.max } min={ filterOptions.price.min } max={ convertCurrency(filterOptions.price.max).amount } currency={ currency } />
+                    <ColorFilter colors={ filter.colors  } />
+                    <section>
+                        <Button className={"w-[100%] text-[14px] sm:text-[16px] lg:text-[20px]"} onClick={ () => { dispatch(filterActions.ResetFilter()) } } >{ t(`store.filter.reset.title`) }</Button>
+                    </section>
+                    <section className="flex justify-center w-full">
+                        <NavButtons variant={ "small" } buttons={ [ buttons.mode, buttons.love, buttons.cart, buttons.chat ] } />
+                    </section>
                 </section>
-                <NavButtons appearance={ buttonsStyle.small } buttons={ [ buttons.mode, buttons.love, buttons.cart, buttons.chat ] } />
-            </section>
-        </aside>
+            </aside>
+        </>
     )
 }
 
-export default memo(Filter);
-
-const Gfilter=memo(({mencheck,womencheck})=> { 
-
-    const handle = useDispatch();
-
-    const menselection=() => {
-        // handle((dispatch) => dispatch({ type: SetGender, payload: { men: !mencheck, women: womencheck } }));
-    }
-
-    const womenselection = () => {
-        // handle((dispatch) => dispatch({ type: SetGender, payload: { men: mencheck, women: !womencheck } }));
-    }
-
-    return (
-        <section className="gfilter">
-            <input type="checkbox" checked={ mencheck } onChange={ menselection }/>
-            <label htmlFor="gfiltermen">Men</label>
-            <br /><br />
-            <input  type="checkbox" checked={ womencheck } onChange={ womenselection }/>
-            <label htmlFor="gfilterwomen">Women</label>
-        </section>
-    )
-})
-
-const Sizefilter=memo(({ init, min, max }) =>{
-    
-    const handle = useDispatch();
-
-    const sizechange = (e) => {
-        // handle((dispatch) => { dispatch({ type: SetSize, payload: { value: e.currentTarget.value } }) });
-    }
-
-    return (
-        <section className="sizefilter">
-            <label htmlFor={ "sizefilter" }>Size (EU) : </label>
-            <input type="number" value={ init } onChange={ sizechange } minLength={ min } maxLength={ max } max={ max } min={ min } />
-            {/*//$ select boxes like color */}
-        </section>
-    )
-})
-
-const Pricefilter=memo(({ from, to, min, max, currencysign })=> {
-
-    const handle = useDispatch();
-
-    const handleInput = (e) => {
-        // handle((dispatch) => { dispatch({ type: SetPrice, payload: { min: e.minValue, max: e.maxValue } }) });
-    };
-
-    return (
-        <section className="pricefilter">
-            <label>Price : </label>
-            <br />
-            <div className="App">
-                <MultiRangeSlider
-                    className="storepricerange"
-                    barInnerColor="var(--mid)"
-                    barRightColor="var(--midlight)"
-                    barLeftColor="var(--midlight)"
-                    thumbLeftColor="var(--light)"
-                    thumbRightColor="var(--light)"
-                    canMinMaxValueSame={true}
-                    label={ false }
-                    labels={ false }
-                    ruler={ false }
-                    min={ min }
-                    max={ max }
-                    minValue={ from }
-                    maxValue={ to }
-                    step={ 1 }
-                    onChange={ (e) => { handleInput(e); } }
-                />
-            </div>
-            <div className="pricefilterrangetext">
-                <span >{ from }{ currencysign }</span>
-                <span >{ to }{ currencysign }</span>
-            </div>
-        </section>
-    )
-})
-
-const Colorfilter=memo(({ colors })=> {
-    
-    const handle = useDispatch();
-
-    const colorselection = (color, value) => { 
-        // handle((dispatch) => { dispatch({ type: SetColors, payload: { color: color, value: value } }) });
-    }
-
-    return (
-        <section className="colorfilter">
-            <label>Color :</label>
-            <section id="colorfilterpeeker" className="colorfilterpeeker">
-                <div className={ !colors.red ? "dropcolor" : " " } style={ { backgroundColor: "red" } } onClick={ colorselection.bind(null, "red", !colors.red) } value="red"></div>
-                <div className={ !colors.white ? "dropcolor" : " " } style={ { backgroundColor: "white" } } onClick={ colorselection.bind(null, "white", !colors.white) } value="white"></div>
-                <div className={ !colors.blue ? "dropcolor" : " " } style={ { backgroundColor: "blue" } } onClick={ colorselection.bind(null, "blue", !colors.blue) } value="blue"></div>
-                <div className={ !colors.green ? "dropcolor":" " } style={ { backgroundColor: "green" } }  onClick={ colorselection.bind(null, "green", !colors.green) } value="green"></div>
-                <div className={ !colors.violet ? "dropcolor":" " } style={ { backgroundColor: "violet" } }  onClick={ colorselection.bind(null, "violet", !colors.violet) } value="violet"></div>
-                <div className={ !colors.black ? "dropcolor":" " } style={ { backgroundColor: "black" } }  onClick={ colorselection.bind(null, "black", !colors.black) } value="black"></div>
-                <div className={ !colors.yellow ? "dropcolor":" " } style={ { backgroundColor: "yellow" } }  onClick={ colorselection.bind(null, "yellow", !colors.yellow) } value="yellow"></div>
-                <div className={ !colors.blueViolet ? "dropcolor":" " } style={ { backgroundColor: "blueviolet" } }  onClick={ colorselection.bind(null, "blueviolet", !colors.blueviolet) } value="blueviolet"></div>
-                <div className={ !colors.brown ? "dropcolor":" " } style={ { backgroundColor: "brown" } }  onClick={ colorselection.bind(null, "brown", !colors.brown) } value="brown"></div>
-                <div className={ !colors.orangered ? "dropcolor":" " } style={ { backgroundColor: "orangered" } }  onClick={ colorselection.bind(null, "orangered", !colors.orangered) } value="orangered"></div>
-            </section>
-        </section>
-    )
-})
+export default Filter;

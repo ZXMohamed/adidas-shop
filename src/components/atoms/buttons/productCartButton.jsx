@@ -1,23 +1,21 @@
-import { memo, useEffect } from "react";
-import { ShoppingCart } from "lucide-react";
-import { useAddToCartMutation, useLazyIsInCartQuery, useRemoveFromCartMutation } from "../../../state/server/cart";
+import { memo } from "react";
+import { AlertCircle, ShoppingCart } from "lucide-react";
+import { useAddToCartMutation, useIsInCartQuery, useRemoveFromCartMutation } from "../../../state/server/cart";
 import { needAccountMessage } from "../../../msgs/account";
 import { useTranslation } from "react-i18next";
 import Spinner from "../spinner";
-import { actionFailedMessage } from "../../../msgs/actions";
+import { cn } from "../../../lib/utils";
 
 
-const ProductCartButton = memo(({ id, user }) => {
+const ProductCartButton = memo(({ id, user, size = "sm" }) => {
+
+    if (!id) return <></>;
 
     const { t } = useTranslation();
 
-    const [isInCart, { isSuccess: statusSuccess, isLoading: loadingStatus, isError: statusError, data: inCartStatus }] = useLazyIsInCartQuery();
+    const { isSuccess: statusSuccess, isLoading: loadingStatus, isError: statusError, data: inCartStatus } = useIsInCartQuery({ id, user });
     const [addToCart, { isSuccess: addedToCart, isLoading: addingToCart, isError: cantAddToCart }] = useAddToCartMutation();
     const [removeFromCart, { isSuccess: removedFromCart, isLoading: removingFromCart, isError: cantRemoveFromCart }] = useRemoveFromCartMutation();
-
-    useEffect(() => {
-        isInCart({ id, user });
-    }, [id, user])
 
     const toggleCart = (e) => {
         e.stopPropagation();
@@ -33,17 +31,59 @@ const ProductCartButton = memo(({ id, user }) => {
     }
 
     return (
-        (statusSuccess || loadingStatus) &&
-        <button onClick={ toggleCart } className={ "bg-primary-opacity hover:text-cart rounded-2xl w-full h-[50px] flex items-center justify-center p-2 shadow-[5px_5px_10px_rgba(0,0,0,0.24)] animateFast cursor-pointer " + (inCartStatus ? "text-cart" : "text-primary-text") }>
-            {
-                loadingStatus || addingToCart || removingFromCart ?
-                    <Spinner color="cart" />
-                    :
-                    <ShoppingCart size={ 25 } strokeWidth={ 3 } />
+        <>
+           {
+                size === "sm" &&
+                <>
+                    { 
+                        (loadingStatus || addingToCart || removingFromCart) &&
+                        <div className="roundedSmallSquareButton animateFast">
+                            <Spinner color="cart" />
+                        </div>
+                    }
+                    {
+                        (statusSuccess || addedToCart || removedFromCart) &&
+                        (!loadingStatus && !addingToCart && !removingFromCart) &&
+                        <button onClick={ toggleCart } className={ cn("roundedSmallSquareButton animateFast hover:text-cart", (inCartStatus ? "text-cart" :"text-primary-text")) }>
+                            {
+                                <ShoppingCart size={ 25 } strokeWidth={ 3 } />
+                            }
+                        </button>
+                    }
+                    {
+                        (statusError || cantAddToCart || cantRemoveFromCart) &&
+                        <div className="roundedSmallSquareButton animateFast">
+                            <AlertCircle className="text-primary-text"/>
+                        </div>
+                    }
+                </>
             }
-        </button>
+            {
+                size === "lg" && 
+                <>
+                    {
+                        (loadingStatus || addingToCart || removingFromCart) &&
+                        <div className={ "roundedSquareButton" }>
+                            <Spinner color="cart"/>
+                        </div>
+                    }
+                    {
+                        (statusSuccess || addedToCart || removedFromCart) &&
+                        (!loadingStatus && !addingToCart && !removingFromCart) &&
+                        <button onClick = { toggleCart } className = { cn("roundedSquareButton hover:text-cart ", (inCartStatus ? "text-cart" :"text-primary-text")) } >
+                            <ShoppingCart  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } />
+                        </button>
+                    }
+                    { 
+                        (statusError || cantAddToCart || cantRemoveFromCart) &&
+                        <div className={ "roundedSquareButton" }>
+                            <AlertCircle className="text-primary-text"/>
+                        </div>
+                    }
+                </>
+            }
+        </>
     )
 });
-
 
 export default ProductCartButton

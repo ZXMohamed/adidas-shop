@@ -2,7 +2,7 @@ import React, { useCallback, useDeferredValue, useState } from "react";
 import SearchItem from "./searchItem";
 import { useTranslation } from "react-i18next";
 import { Search as SearchIcon } from "lucide-react";
-import { useSearchQuery } from "../../../state/server/product";
+import { useSearchProductQuery } from "../../../state/server/product";
 import Loading from "../../atoms/loading";
 import CircleButton from "../../atoms/buttons/circleButton";
 import useConvertCurrency from "../../../hooks/useConvertCurrency";
@@ -13,14 +13,14 @@ import SearchFilterSelect from "./searchFilterSelect";
 const Search = () => {
   const { t } = useTranslation();
 
-  const convertCurrency = useConvertCurrency();
+  const { convertCurrency } = useConvertCurrency();
 
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const [filter, setFilter] = useState(search.filter[0]);
 
-  const { data: searchResults, isSuccess: searchResultsSuccess, isError: searchResultsError, isLoading: searchResultsLoading, error: searchResultsErrorMessage } = useSearchQuery({ searchString: deferredSearchQuery, filter: filter });
+  const { data: searchResults, isSuccess: searchResultsSuccess, isError: searchResultsError, isLoading: searchResultsLoading, error: searchResultsErrorMessage } = useSearchProductQuery({ searchString: deferredSearchQuery, filter: filter });
 
   const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
   const toggleSearchResult = () => setSearchDropdownOpen(!searchDropdownOpen);

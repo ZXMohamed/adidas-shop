@@ -22,9 +22,11 @@ import UserProvider from './contexts/userProvider.jsx';
 applyTheme();
 
 createRoot(document.getElementById('root')).render(
-  <Provider store={ store }>
-    <UserProvider>
-      <App />
-    </UserProvider>
-  </Provider>
+  <StrictMode>
+    <Provider store={ store }>
+      <UserProvider>
+        <App />
+      </UserProvider>
+    </Provider>
+  </StrictMode>
 )

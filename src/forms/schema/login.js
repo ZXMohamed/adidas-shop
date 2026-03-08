@@ -6,10 +6,10 @@ export const loginSchema =(t)=> zod.object(
     {
         email: zod
             .string()
-            .email({ message: t(`formMsgs.invalid`).replace("%INPUT%",t(`home.login.form.inputs.email`)) }),
+            .email({ message: t(`formMsgs.invalid`) }),
         password: zod
             .string()
-            .regex(passwordPattern, { message: t(`formMsgs.invalid`).replace("%INPUT%", t(`home.login.form.inputs.password`)) }),
+            .regex(passwordPattern, { message: t(`formMsgs.invalid`) }),
         rememberMe: zod.boolean().optional(),
     }
 )

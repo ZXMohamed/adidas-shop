@@ -1,29 +1,31 @@
-import { useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import Product from "../molecules/product";
 import Pagination from "../atoms/Pagination";
 import { useGetNextProductsInfiniteQuery } from "../../state/server/product";
 import Loading from "../atoms/loading";
 import { checkFilter } from "../../features/filter/actions";
-import { selectedProductActions } from "../../state/client/selectedProduct";
-import { useNavigate } from "react-router";
-import { convertCurrency } from "../../features/currency/actions";
-import { storePaginationActions } from "../../state/client/pagination";
-import useViewProduct from "../../hooks/viewProduct";
+import Label from "../atoms/label";
+import { useTranslation } from "react-i18next";
+import useConvertCurrency from "../../hooks/useConvertCurrency";
+import useUser from "../../hooks/useUser";
+import usePagination from "../../hooks/usePagination";
 
 
 const ProductsViewer = () => {
 
-    const { fetchNextPage, hasNextPage, isError, isFetching, isSuccess, data } = useGetNextProductsInfiniteQuery({ count: 9 },
+    const { t } = useTranslation();
+
+    const { fetchNextPage, hasNextPage, isError : productsError, error : productsErrorMessage, isFetching : productsFetching, isSuccess : productsSuccess, data : productsData } = useGetNextProductsInfiniteQuery({ count: 9 },
         {
             selectFromResult: (result) => {
-                //*when reach end last page it will be equal null
-                //*here we clean / remove this null page
+                //*when reach end, last page will be equal null
+                //*here we clean (remove) this null page
                 const pages = result.data?.pages;
                 let safePages = pages;
                 if (pages && pages[pages.length - 1] == null) {
                     safePages = pages.slice(0, -1);
                 }
+                //*if no null page return pages as it is
                 return result && {
                     ...result,
                     data: result.data && {
@@ -35,32 +37,24 @@ const ProductsViewer = () => {
         }
     );
 
-    const storePagination = useSelector((state) => state.storePagination);
-    const dispatch = useDispatch();
-
-    const getNextPage = () => {
-        fetchNextPage();
-        window.scrollTo(0, 0);
-    }
+    const { selectedPage, indexPos, getNextPage, onIndexing, onSelectPage } = usePagination(fetchNextPage);
     
-    const onIndexing = (pagesPos) => {
-        dispatch(storePaginationActions.setStorePagination({ selected: storePagination.selected, pos: pagesPos }));
-    }
-
-    const onSelectPage = (newSelected) => {
-        if (newSelected != storePagination.selected) {
-            dispatch(storePaginationActions.setStorePagination({ selected: newSelected, pos: storePagination.pos }));
-            window.scrollTo(0, 0);
-        }
-    }
 
     return (
-        <section className="h-full pb-[70px] order-3 animateSlow">
-            {(isSuccess && !data) && <span className="text-error"><ListX size={ 50} /></span>}
-            {isError && <span className="text-error"><ListX size={ 50} /></span>}
-            { isFetching && <Loading className="justify-center my-10"/> }
-            {(isSuccess && data) && <Viewer items={ data } selectedPage={ storePagination.selected } />}
-            <Pagination count={ 4 } pagesNum={ data?.pages?.length } pos={ storePagination.pos} selected={storePagination.selected} hasNext={ hasNextPage } getNextPage={ getNextPage } onIndexing={onIndexing} onSelectPage={onSelectPage} />
+        <section className="h-full w-full pb-[70px] order-3 animateSlow">
+            { (productsSuccess && !productsData) &&
+                <Label title={ t(`label.info`) } message={ t(`store.products.empty`) } className="bg-info" /> }
+            
+            { productsError &&
+                <Label title={ t(`label.error`) } message={ productsErrorMessage } className="bg-error" /> }
+            
+            { productsFetching &&
+                <Loading className="justify-center my-10" /> }
+            
+            { (productsSuccess && productsData) &&
+                <Viewer items={ productsData } selectedPage={ selectedPage } /> }
+            
+            <Pagination count={ 4 } pagesNum={ productsData?.pages?.length } pos={ indexPos} selected={selectedPage} hasNext={ hasNextPage } getNextPage={ getNextPage } onIndexing={onIndexing} onSelectPage={onSelectPage} />
         </section>
     )
 }
@@ -69,13 +63,12 @@ export default ProductsViewer
 
 
 const Viewer = ({ items, selectedPage }) => {
-    
-    
-    const { rates, selected: selectedCurrency } = useSelector(state => state.currency);
 
-    const viewProduct = useViewProduct();
-    
+    const { convertCurrency } = useConvertCurrency();
+
     const filter = useSelector(state => state.filter);
+
+    const { user } = useUser();
 
     return (
         <section className="grid grid-cols-1 xs:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-10 lg:gap-20 xl:gap-10 pt-[50px] lg:pt-[10px] pb-[50px] px-[5px] 2xl:px-[5%] mx-auto animateSlow">
@@ -84,7 +77,24 @@ const Viewer = ({ items, selectedPage }) => {
                     .reverse()
                     .map((id) => {
                         const data = items.pages[selectedPage][id];
-                        return <Product key={ id } id={ id } data={ data } outOfFilter={ !checkFilter(filter, { category: data.category, size: data.size, price: convertCurrency(rates[selectedCurrency], data.price), colors: data.color }) } onClick={()=>{viewProduct(id,data)}}/>
+                        const { currency, amount} = convertCurrency(data.price);
+                        return <Product
+                            key={ id }
+                            id={ id }
+                            photos={ data.photos }
+                            name={ data.name }
+                            sumRate={ data["sum-rate"] }
+                            nRate={ data["n-rate"] }
+                            productCurrency={ data.currency }
+                            currency={ currency }
+                            price={ amount }
+                            loved={ data.loved }
+                            stock={ data.stock }
+                            user={ user.id }
+                            path={ { to: `/store/${data.name.toLowerCase()}/${id}/details`, state: { id, data: data } } }
+                            outOfFilter={ !checkFilter(filter, { category: data.category, size: data.size, price: amount, colors: data.color }) }
+                            className={ "rounded-[20px]" }
+                        />
                     }
                 ) 
             }

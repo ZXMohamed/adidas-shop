@@ -81,37 +81,15 @@ a:active {
 {
     margin-left:0px !important;
     margin-right:0px !important;
-} */
-/* .swiper
-{
-    height: unset;
-    width: 70%;
 }
-.swiper::selection{
-    background-color: #00000000;
-    color: #000000;
-}
-.swiper-wrapper
-{
-    overflow: hidden !important;
-    height: 100%;
-    display: flex;
-    align-items: center;
-}
-.swiper-slide{
-    display: flex;
-    align-items: center;
-}
-.swiper-button-prev{
-    margin-left: 5%;
-}
-.swiper-button-next{
-    margin-right: 5%;
-}
-.swiper-button-next,
-.swiper-button-prev{
-    color: var(--dark);
-}
+
+
+
+
+
+
+
+
 .floatbuttons{
     font-family: "symbols";
 }

@@ -29,14 +29,10 @@
         }
     },
     "label":{
-        "info":{
-            "title":"معلومات"
-        },
-        "error":{
-            "title":"خطأ"
-        }
+        "info":"معلومات",
+        "error":"خطأ"
     },
-    "product":{
+    "productCard":{
         "outOfStock":"غير موجود بالمخزن"
     },
     "home":{
@@ -108,6 +104,63 @@
         "partners":{
             "title":"شركاؤنا",
             "empty":"لا توجد بيانات هنا"
+        }
+    },
+    "store":{
+        "ads":{
+            "empty":"لا توجد إعلانات لعرضها",
+            "cantLoad":"لا يمكن تحميل الإعلانات"
+        },
+        "products":{
+            "empty":"لا توجد منتجات لعرضها",
+            "cantLoad":"لا يمكن تحميل المنتجات"
+        },
+        "filter":{
+            "gender":{
+                "men":"رجالي",
+                "women":"نسائي"
+            },
+            "size":{
+                "title":"المقاس(اوربي) : "
+            },
+            "price":{
+                "title":"السعر : "
+            },
+            "color":{
+                "title":"اللون : "
+            },
+            "reset":{
+                "title":"إعادة"
+            }
+        },
+        "pagination":{
+            "buttons":{
+                "next":"التالي",
+                "end":"نهاية"
+            }
+        }
+    },
+    "product":{
+        "details":{
+            "label":{
+                "price":"السعر : ",
+                "stock":"متوفر : "
+            }
+        },
+        "comments":{
+            "form":{
+                "inputs":{
+                    "comment":"تعليق"
+                }
+            },
+            "comment":{
+                "menu":{
+                    "items":{
+                        "delete":"حذف",
+                        "report":"إبلاغ"
+                    }
+                }
+            }
         }
     },
     "footer":{

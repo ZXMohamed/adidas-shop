@@ -1,22 +1,23 @@
 import { memo, useEffect} from "react";
-import { Heart } from "lucide-react";
-import { useLazyIsLovedQuery, useLoveMutation, useRemoveLoveMutation } from "../../../state/server/loved";
+import { AlertCircle, Heart } from "lucide-react";
+import { useIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation } from "../../../state/server/product";
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
+import { useOutletContext } from "react-router";
 import Spinner from "../spinner";
+import { cn } from "../../../lib/utils";
 
 
-const ProductLoveButton = memo(({ id, user }) => {
+const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
+
+    if (!id) return <></>;
 
     const { t } = useTranslation();
 
-    const [isLoved, { data: loveStatus, isLoading: loadingStatus, isError: errorStatus, isSuccess: successStatus }] = useLazyIsLovedQuery();
-    const [love, { isLoading: loving, isSuccess: loved, isError: cantLove }] = useLoveMutation();
-    const [removeLove, { isLoading: removingLove, isError: cantRemoveLove, isSuccess: loveRemoved }] = useRemoveLoveMutation();
+    const { data: loveStatus, isLoading: loadingStatus, isError: errorStatus, isSuccess: statusSuccess } = useIsProductLovedQuery({ id, user });
+    const [love, { isLoading: loving, isSuccess: loved, isError: cantLove }] = useLoveProductMutation();
+    const [removeLove, { isLoading: removingLove, isError: cantForget, isSuccess: loveRemoved }] = useRemoveProductLoveMutation();
 
-    useEffect(() => {
-        isLoved({ id, user });
-    }, [id, user])
     
     const toggleLove = (e) => {
         e.stopPropagation();
@@ -32,15 +33,56 @@ const ProductLoveButton = memo(({ id, user }) => {
     }
     
     return (
-        (successStatus || loadingStatus) &&
-        <button onClick={ toggleLove } className={ "bg-primary-opacity hover:text-loved rounded-2xl w-full h-[50px] flex items-center justify-center p-2 shadow-[5px_5px_10px_rgba(0,0,0,0.24)] animateFast cursor-pointer " + (loveStatus? "text-loved" : "text-primary-text") }>
+        <>
             {
-                loadingStatus || loving || removingLove ?
-                    <Spinner color="loved"/>
-                    :
-                    <Heart size={ 25 } strokeWidth={ 3 } />
+                size === "sm" &&
+                <>
+                    { 
+                        (loadingStatus || loving || removingLove) &&
+                        <div className="roundedSmallSquareButton animateFast">
+                            <Spinner color="loved" />
+                        </div>
+                    }
+                    {
+                        (statusSuccess || loved || loveRemoved) &&
+                        (!loadingStatus && !loving && !removingLove) &&
+                        <button onClick={ toggleLove } className={ cn("roundedSmallSquareButton animateFast hover:text-loved", (loveStatus && "text-loved")) } >
+                            <Heart size={ 25 } strokeWidth={ 3 } />
+                        </button>
+                    }
+                    { 
+                        (errorStatus || cantLove || cantForget) &&
+                        <div className="roundedSmallSquareButton animateFast">
+                            <AlertCircle className="text-primary-text"/>
+                        </div>
+                    }
+                </>
             }
-        </button>
+            {
+                size === "lg" && 
+                <>
+                    {
+                        (loadingStatus || loving || removingLove) &&
+                        <div className={ "roundedSquareButton"}>
+                           <Spinner color="loved" />
+                        </div>
+                    }
+                    {
+                        (statusSuccess || loved || loveRemoved) &&
+                        (!loadingStatus && !loving && !removingLove) &&
+                        <button onClick={ toggleLove } className={ cn("roundedSquareButton cursor-pointer  hover:text-loved ", (loveStatus ? "text-loved" : "text-primary-text")) }>
+                            <Heart className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } />
+                        </button>
+                    }
+                    { 
+                        (errorStatus || cantLove || cantForget) &&
+                        <div className="roundedSquareButton text-destructive">
+                            <AlertCircle className="text-primary-text"/>
+                        </div>
+                    }
+                </>
+            }
+        </>
     )
 });
 

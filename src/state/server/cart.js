@@ -66,7 +66,7 @@ const cart = createApi({
 });
 
 
-export const { useLazyIsInCartQuery, useAddToCartMutation, useRemoveFromCartMutation } = cart;
+export const { useIsInCartQuery, useAddToCartMutation, useRemoveFromCartMutation } = cart;
 export const cartReducers = cart.reducer;
 export const cartMiddleware = cart.middleware;
 export default cart;
