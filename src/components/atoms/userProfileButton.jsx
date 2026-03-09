@@ -10,10 +10,11 @@ const UserProfileButton = ({ user }) => {
 
     return (
         <CircleButton className="max-[1100px]:w-12 max-[1100px]:h-12">
-            { userData?.photo && userDataSuccess ?
+            { userDataSuccess &&
+                (userData?.photo ?
                 <img src={ userData.photo } className='rounded-full object-cover w-full h-full'/>
                 :
-                <CircleUser size={ 20 } strokeWidth={ 3 } className='text-primary-text' />
+                <CircleUser size={ 20 } strokeWidth={ 3 } className='text-primary-text' />)
             }
             {userDataLoading && <Spinner color='text-primary'/>}
             {userDataError && <AlertCircleIcon/>}

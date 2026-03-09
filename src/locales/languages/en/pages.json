@@ -169,6 +169,14 @@
             }
         }
     },
+    "loved":{
+        "title":"Wish List",
+        "buttons":{
+            "end":"end"
+        },
+        "empty":"No things here",
+        "cantLoad":"Can't load your wish list"
+    },
     "footer":{
         "shop":{
             "title":"Shop",

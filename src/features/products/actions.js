@@ -1,6 +1,7 @@
 import { db } from "../../services/firebase";
 import { endAt, get, increment, orderByChild, ref, remove, startAt, update, query, orderByKey, limitToLast, equalTo, endBefore } from "firebase/database";
 import paths from "../../data/dbPaths.json";
+import { object } from "zod";
 
 
 //$read (limit / page-count / loadMore / id)
@@ -54,6 +55,32 @@ export const search = async (searchString, filter) => {
 
 
 //*love
+export const getNextLovedProducts = async (user, count, position) => {
+    if (!count) return null;
+    try {        
+        let dataQuery;
+        if (!position) {
+            dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), limitToLast(count));
+        } else {
+            dataQuery = query(ref(db, paths.userLove.replace("%user%",user)), orderByKey(), endAt(position), limitToLast(count));
+        }
+        const ids = await get(dataQuery);
+        const data = {};
+        if (ids.exists()) {
+            for (let id in ids.val()) {
+                const product = await getProductById(id);
+                if (product.exists()) {
+                    Object.assign(data,product.val());
+                }
+            }
+            return data;
+        }
+    
+        return null;
+    } catch (error) {
+        return {error}
+    }
+}
 export const isProductLoved = async (id, user) => {
     if (!id || !user) return null;
     try {

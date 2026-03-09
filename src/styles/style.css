@@ -168,7 +168,7 @@
   }
   
   html.dark {
-    background-color: var(--color-primary);
+    background-color: var(--color-bg);
   }
   body {
     overflow-x: hidden;
@@ -180,7 +180,7 @@
     overflow-y: scroll;
   }
   body.dark{
-    background-color: var(--color-primary);
+    background-color: var(--color-bg);
   }
 
   a:link,
@@ -226,7 +226,7 @@
   }
   .swiper-button-next,
   .swiper-button-prev{
-    color: var(--color-text-primary) !important;
+    color: var(--color-primary-text) !important;
   }
 
   .storePriceRange{

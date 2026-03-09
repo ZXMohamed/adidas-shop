@@ -8,6 +8,8 @@ import PageLayout from "./components/templates/pageLayout";
 import Product from "./components/pages/product/product";
 import ProductDetails from "./components/organisms/productDetails";
 import ProductComments from "./components/organisms/productComments";
+import Loved from "./components/pages/loved/loved";
+import RequireAuth from "./components/guards/requireAuth";
 
 
 function App() {
@@ -26,10 +28,22 @@ function App() {
                 <Route index path="details" element={<ProductDetails />}/>
                 <Route path="comments" element={<ProductComments/>}/>
               </Route>
+              <Route path="search" element={<>search page</>}/>
             </Route>
+            <Route element={ <RequireAuth/> }>
+              {/* <Route path="" element={<>profile</>}/> */}
+              {/* <Route path="" element={<>order</>}/>
+              <Route path="" element={<>cart</>}/> */}
+              <Route path="loved" element={<Loved/>}/>
+            </Route>
+            {/* <Route path="about" element={<>about page</>}/> */}
+            {/* <Route path="/" element={ <Outlet /> }>
+              <Route path="signup" element={<Signup/>}/>
+            </Route> */}
             <Route path="*" element={<Notfound/>}/> 
           </Route>
-        </Routes>
+
+          </Routes>
       </PageLayout>
     </BrowserRouter>
   );

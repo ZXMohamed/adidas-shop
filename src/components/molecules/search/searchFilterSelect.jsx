@@ -15,7 +15,7 @@ function SearchFilterSelect({ filterList = [], onChangeFilter = () => { } }) {
                     <SlidersHorizontal size={ 18 } strokeWidth={ 3 } />
                 </CircleButton>
             </ListboxButton>
-            <ListboxOptions anchor="bottom" className='bg-accent p-1 rounded-lg'>
+            <ListboxOptions anchor="bottom" className='bg-accent p-1 rounded-lg z-1000'>
                 { filterList.map((filter,inx) => <ListboxOption key={inx} value={filter} onClick={ () => { onChangeFilter(filter) } } className='hover:bg-secondary px-3 py-2 rounded-lg text-primary-text'>{ t(`nav.searchBar.filter.title`) + t(`nav.searchBar.filter.methods.${filter}`) }</ListboxOption>)}
             </ListboxOptions>
         </Listbox>
