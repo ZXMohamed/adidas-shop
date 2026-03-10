@@ -33,6 +33,11 @@
         "comment":{
             "title":"التعليقات",
             "commentFailed":"فشل إرسال التعليق"
+        },
+        "cart":{
+            "title":"عربة التسوق",
+            "sendFailed":"فشل الطلب, حاول مرى أخري",
+            "sendSuccess":"تم إرسال الطلب"
         }
     }
 }

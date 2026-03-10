@@ -7,6 +7,8 @@
         "invalidPassword":"the password length shouldn't be less than 6 letters contains at last 1 upper case character and number",
         "passwordMatching":"Password do not match",
         "fileTypes":"only %Types% files are allowed",
-        "fileSize":"file size should be less than %Size% MB"
+        "fileSize":"file size should be less than %Size% MB",
+        "outOfOptions":"select one of this options",
+        "cartItemsNotSelected":"no Item selected"
     }
 }

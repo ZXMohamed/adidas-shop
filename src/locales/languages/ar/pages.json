@@ -101,12 +101,20 @@
             "accountPhotoTitles":{
                 "title":"اختر الصورة الشحصية الخاصة بك",
                 "toDo":"انقر هنا لاختيار صورة"
-            }
+            },
+            "address" : "عنوان",
+            "pinCode":"رمز بريدي",
+            "phone":"هاتف",
+            "selected":"تم الإختيار : ",
+            "price":"السعر : ",
+            "shipping":"التوصيل : ",
+            "total":"الإجمالي : ",
+            "paymentMethod":"طريقة الدفع : "
         },
         "inputState":{
             "optional":"(اختياري)"
         }
-    },
+     },
     "formNavigateButtons":{
         "next":{
             "title":"التالي"
@@ -256,6 +264,18 @@
         },
         "empty":"قائمة الأمنيات فارغة",
         "cantLoad":"لا يمكن تحميل قائمة الأمنيات"
+    },
+    "cart":{
+        "title":"عربة التسوق",
+        "noMore":"لا يوجد المذيد",
+        "empty":"لم يتم إضافة منتجات حتي الان",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"طلب"
+                }
+            }
+        }
     },
     "footer":{
         "shop":{

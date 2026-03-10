@@ -101,7 +101,15 @@
             "accountPhotoTitles":{
                 "title":"choose your personal photo",
                 "toDo":"click here to peek a photo"
-            }
+            },
+            "address" : "Address",
+            "pinCode":"Pin Code",
+            "phone":"Phone",
+            "selected":"Selected : ",
+            "price":"Price : ",
+            "shipping":"Shipping : ",
+            "total":"Total : ",
+            "paymentMethod":"Payment Method : "
         },
         "inputState":{
             "optional":"(optional)"
@@ -256,6 +264,18 @@
         },
         "empty":"No things here",
         "cantLoad":"Can't load your wish list"
+    },
+    "cart":{
+        "title":"Cart",
+        "noMore":"No more products !",
+        "empty":"No products here yet !",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"Order"
+                }
+            }
+        }
     },
     "footer":{
         "shop":{

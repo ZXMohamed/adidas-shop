@@ -12,6 +12,7 @@ import Loved from "./components/pages/loved/loved";
 import RequireAuth from "./components/guards/requireAuth";
 import Signup from "./components/pages/signup/signup";
 import ForgetPassword from "./components/pages/forgetPassword/forgetPassword";
+import Cart from "./components/pages/cart/cart";
 
 
 function App() {
@@ -32,8 +33,8 @@ function App() {
               </Route>
             </Route>
             <Route element={ <RequireAuth/> }>
-              {/* <Route path="" element={<>order</>}/>
-              <Route path="" element={<>cart</>}/> */}
+              {/* <Route path="" element={<>order</>}/>*/}
+              <Route path="cart" element={<Cart/>}/>
               <Route path="loved" element={<Loved/>}/>
             </Route>
             <Route path="/" element={ <Outlet /> }>

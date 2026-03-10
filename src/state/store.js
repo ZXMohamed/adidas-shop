@@ -16,6 +16,8 @@ import users, { usersMiddleware, usersReducers } from "./server/user";
 import comments, { commentsMiddleware, commentsReducers } from "./server/comments";
 // import rate, { rateMiddleware, rateReducers } from "./server/rate";
 import storePagination, { storePaginationReducers } from "./client/pagination";
+import order, { orderReducers } from "./client/order";
+import orders, { ordersMiddleware, ordersReducers } from "./server/order";
 
 
 
@@ -39,6 +41,8 @@ export default configureStore({
         [auth.reducerPath]:authReducers,
         [comments.reducerPath]: commentsReducers,
         [users.reducerPath]: usersReducers,
+        [order.name]: orderReducers,
+        [orders.reducerPath]:ordersReducers
     },
     middleware: (defaultMiddleware) => { 
         return defaultMiddleware().concat(
@@ -48,7 +52,7 @@ export default configureStore({
             cartMiddleware,
             authMiddleware, commentsMiddleware,
             // rateMiddleware,
-            usersMiddleware
+            usersMiddleware, ordersMiddleware
         );
     }
 });

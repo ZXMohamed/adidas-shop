@@ -9,8 +9,6 @@ import { cn } from "../../../lib/utils";
 
 const ProductCartButton = memo(({ id, user, size = "sm" }) => {
 
-    if (!id) return <></>;
-
     const { t } = useTranslation();
 
     const { isSuccess: statusSuccess, isLoading: loadingStatus, isError: statusError, data: inCartStatus } = useIsInCartQuery({ id, user });
