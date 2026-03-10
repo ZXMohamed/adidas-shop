@@ -25,6 +25,7 @@ function AuthState() {
                 updateUser(null);
             }
         })
+        return unSubscribe;
     }, []);
 
     //*prevent show pages unless user email is verified

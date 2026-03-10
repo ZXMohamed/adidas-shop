@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import UserProvider from './contexts/userProvider.jsx';
 
 import App from './App.jsx'
-import UserProvider from './contexts/userProvider.jsx';
 
 import { Provider } from 'react-redux';
 import store from './state/store';

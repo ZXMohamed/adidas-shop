@@ -338,7 +338,24 @@
   }
 }
 
+@media print {
+  *{
+    color: #000000;
+  }
+  nav,footer,.orders{
+    display: none;
+  }
+  .orderDetails{
+    overflow: visible;
+    color: #000000 !important;
+  }
+}
+
 @layer utilities {
+  .print{
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .font-brand {
     font-family: var(--font-brand);
   }

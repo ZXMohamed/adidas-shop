@@ -38,6 +38,20 @@ const users = createApi({
                     return { error: error.messages }
                 }
             }
+        }),
+        getUserPrivateDataById: builder.query({
+            async queryFn({ id }) {
+                try {
+                    const res = await getUserPrivateDataById(id);
+                    if (res.exists()) {
+                        return { data: res.val() }
+                    } else {
+                        return { data: null }
+                    }
+                } catch (error) {
+                    return { error: error.messages }
+                }
+            }
         })
     })
 });
