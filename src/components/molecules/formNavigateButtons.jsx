@@ -20,7 +20,7 @@ function FormNavigateButtons({ form, step, totalSteps, onNavigate = () => { }, d
 
   return (
     <section className={ "w-full gap-x-5 flex justify-end " + (className ?? "") }>
-      { <Button onClick={ prevStep } disabled={disabled}>{ t(`formNavigateButtons.previous.title`) }</Button> }
+      { totalSteps > 1 && <Button onClick={ prevStep } disabled={disabled}>{ t(`formNavigateButtons.previous.title`) }</Button> }
       { !showSubmit && <Button onClick={ nextStep } disabled={ disabled }>{ t(`formNavigateButtons.next.title`) }</Button> }
       { showSubmit && <Button type="submit" form={ form } disabled={ disabled }>{ submitTitle }</Button> }
     </section>

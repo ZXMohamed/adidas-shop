@@ -48,6 +48,24 @@
                     "title":"Sign Up"
                 }
             }
+        }
+    },
+    "forgetPassword":{
+        "title":"Forgot Password",
+        "description":"Enter your email to receive reset password link",
+        "backLogin":{
+            "button":"Back to login"
+        },
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"Send Password Reset Link",
+                    "wait":{
+                        "title":"Send Password Reset Link After : ",
+                        "unit":"S"
+                    }
+                }
+            }
         },
         "wait":{
             "title":"please wait..."

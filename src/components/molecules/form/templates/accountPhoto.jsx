@@ -19,7 +19,7 @@ function AccountPhoto({ show, errors, setFormValue }) {
             setPhoto(userPhoto);
         }
         setFormValue("photo", photo ?? null, { shouldValidate: true });
-    }, []);
+    }, [setFormValue]);
 
     return (
         <main className={`w-full flex flex-col ${show ? "flex" : "hidden"}`}>
