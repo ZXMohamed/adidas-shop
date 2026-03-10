@@ -4,6 +4,10 @@
             "loginFailed":"Login failed, Please check email or password.",
             "logoutFailed":"logout failed, Please try again."
         },
+        "signUp":{
+            "title":"sign Up",
+            "signUpFailed":"Sign Up failed, Please try again."
+        },
         "account":{
             "title":"account",
             "needAccount":"You Need to Login or SignUp.",

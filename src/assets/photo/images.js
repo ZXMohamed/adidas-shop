@@ -4,6 +4,7 @@ import aboutBG from "./bg/aboutBG.webp"
 
 import adidasLogo from "./logo/adidasLogo.webp"
 
+import userPhoto from "./photos/userPhoto.png"
 import faceBook from "./socialLogo/faceBook.webp"
 import instagram from "./socialLogo/instagram.webp"
 import pinterest from "./socialLogo/pinterest.webp"
@@ -18,6 +19,7 @@ export {
     aboutBG,
 
     adidasLogo,
+    userPhoto,
 
     faceBook,
     instagram,

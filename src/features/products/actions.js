@@ -1,10 +1,8 @@
 import { db } from "../../services/firebase";
 import { endAt, get, increment, orderByChild, ref, remove, startAt, update, query, orderByKey, limitToLast, equalTo, endBefore } from "firebase/database";
 import paths from "../../data/dbPaths.json";
-import { object } from "zod";
 
 
-//$read (limit / page-count / loadMore / id)
 //*getPage 
 export const getProductById = async (id) => {
     if (!id) return null;

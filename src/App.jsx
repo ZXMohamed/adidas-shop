@@ -10,6 +10,7 @@ import ProductDetails from "./components/organisms/productDetails";
 import ProductComments from "./components/organisms/productComments";
 import Loved from "./components/pages/loved/loved";
 import RequireAuth from "./components/guards/requireAuth";
+import Signup from "./components/pages/signup/signup";
 
 
 function App() {
@@ -37,9 +38,9 @@ function App() {
               <Route path="loved" element={<Loved/>}/>
             </Route>
             {/* <Route path="about" element={<>about page</>}/> */}
-            {/* <Route path="/" element={ <Outlet /> }>
+            <Route path="/" element={ <Outlet /> }> {/*?*/ }
               <Route path="signup" element={<Signup/>}/>
-            </Route> */}
+            </Route>
             <Route path="*" element={<Notfound/>}/> 
           </Route>
 

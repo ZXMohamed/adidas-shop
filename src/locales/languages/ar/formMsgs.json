@@ -1,7 +1,12 @@
 {
     "formMsgs":{
-        "invalid":"%INPUT% غير صالح",
-        "maxLength":"اكثر من %LENGTH% حرف",
-        "minLength":"اقل من %LENGTH% حرف"
+        "invalid":"غير صالح",
+        "minLength":"اقل من %Length% حرف",
+        "maxLength":"اكثر من %Length%",
+        "range":"يجب أن يكون بين %Min% و %Max%",
+        "invalidPassword":"يجب ألا يقل طول كلمة المرور عن 6 أحرف ويحتوي على حرف كبير واحد على الأقل ورقم",
+        "passwordMatching":"كلمة المرور غير متطابقة",
+        "fileType":"فقط الملفات من نوع %Types% مسموح بها",
+        "fileSize":"يجب أن يكون حجم الملف أقل من %Size% ميجابايت"
     }
 }

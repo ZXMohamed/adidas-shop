@@ -7,13 +7,14 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button, Spinner } from 'reactstrap';
 import { loginFailedMessage } from '../../../msgs/auth';
-import { useLoginMutation } from '../../../state/server/auth';
+import { useEmailPasswordLoginMutation } from '../../../state/server/auth';
+import { Eye, EyeClosed } from 'lucide-react';
 
 function LoginForm() {
 
     const { t, i18n } = useTranslation();
 
-    const [login, { isSuccess, isLoading, isError, data }] = useLoginMutation();
+    const [login, { isSuccess, isLoading, isError, data }] = useEmailPasswordLoginMutation();
 
     const { register, handleSubmit, formState: { errors, isSubmitting, isDirty, dirtyFields }, reset, trigger, resetField } = useForm({
         resolver: zodResolver(loginSchema(t)),
@@ -60,7 +61,7 @@ function LoginForm() {
             <input type="email" className="loginemail" placeholder={t(`home.login.form.inputs.email`)} autoComplete="email" { ...register('email') } disabled={ isSubmitting } />
             {errors.email && <p className="text-danger mb-2">{ errors.email.message }</p>}
             <section className="loginshowpass">{/*//$set as acomponent */ }
-                <i onClick={ () => { setShowPassword(!showPassword) } }>{ showPassword ? <>&#xf070;</> : <>&#xf06e;</> }</i>
+                <i onClick={ () => { setShowPassword(!showPassword) } }>{ showPassword ? <EyeClosed size={20}/> : <Eye size={20}/> }</i>
                 <input type={ showPassword ? "password" : "text" } className="loginpassword" placeholder={t(`home.login.form.inputs.password`)} {...register('password')} disabled={isSubmitting}/>
             </section>
             {errors.password && <p className="text-danger mb-2">{ errors.password.message }</p>}

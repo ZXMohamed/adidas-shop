@@ -13,7 +13,7 @@ function AuthState() {
     const { user, updateUser } = useUser();
 
     useEffect(() => {
-        onAuthStateChanged(auth, (user) => {
+        const unSubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {//$render hill
                 console.log(user.uid);
                 updateUser({
@@ -24,7 +24,9 @@ function AuthState() {
             } else {
                 updateUser(null);
             }
-        })
+        });
+
+        return unSubscribe;
     }, []);
 
     //*prevent show pages unless user email is verified

@@ -5,7 +5,7 @@ import { useGetNextCommentsInfiniteQuery } from "../../../state/server/comments"
 import useUser from "../../../hooks/useUser";
 
 
-function Product() {
+function Product() {//! if no id wrong id back
 
     const urlParam = useParams();
     const details = useGetProductByIdQuery({ id: urlParam.id }); 

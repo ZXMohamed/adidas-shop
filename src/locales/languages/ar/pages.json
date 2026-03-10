@@ -35,6 +35,53 @@
     "productCard":{
         "outOfStock":"غير موجود بالمخزن"
     },
+    "signUp":{
+        "title":"تسجيل الدخول",
+        "description":"التسجيل بالبريد الإلكتروني",
+        "haveAccount":{
+            "description":"إذا كان لديك حساب إضغط علي الرابط بالأسفل لتسجيل الدخول لحسابك",
+            "button":"لدي حساب"
+        },
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"تسجيل الدخول"
+                }
+            }
+        },
+        "wait":{
+            "title":"إنتظر..."
+        }
+    },
+    "form":{
+        "inputs":{
+            "firstName":"الإسم الأول",
+            "lastName":"الإسم الثاني",
+            "age":"العمر",
+            "gender":"النوع",
+            "country":"دولة",
+            "state":"محافظة _اختر الدولة اولاً_",
+            "email":"البريد الإلكتروني",
+            "password":"كلمة المرور",
+            "confirmPassword":"تأكيد كلمة المرور",
+            "photo":"الصورة الشخصية",
+            "accountPhotoTitles":{
+                "title":"اختر الصورة الشحصية الخاصة بك",
+                "toDo":"انقر هنا لاختيار صورة"
+            }
+        },
+        "inputState":{
+            "optional":"(اختياري)"
+        }
+    },
+    "formNavigateButtons":{
+        "next":{
+            "title":"التالي"
+        },
+        "previous":{
+            "title":"السابق"
+        }
+    },
     "home":{
         "hero":{
             "store":{

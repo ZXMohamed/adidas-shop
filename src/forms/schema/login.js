@@ -1,6 +1,6 @@
 import zod from 'zod';
+import { rules } from '../rules';
 
-const passwordPattern = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}/;
 
 export const loginSchema =(t)=> zod.object(
     {
@@ -9,7 +9,7 @@ export const loginSchema =(t)=> zod.object(
             .email({ message: t(`formMsgs.invalid`) }),
         password: zod
             .string()
-            .regex(passwordPattern, { message: t(`formMsgs.invalid`) }),
+            .regex(rules.passwordPattern, { message: t(`formMsgs.invalidPassword`) }),
         rememberMe: zod.boolean().optional(),
     }
 )

@@ -35,6 +35,53 @@
     "productCard":{
         "outOfStock":"Out Of Stock"
     },
+    "signUp":{
+        "title":"Sign Up",
+        "description":"SignUp with your email",
+        "haveAccount":{
+            "description":"If you have an account click the link below to login to your account",
+            "button":"I have an account"
+        },
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"Sign Up"
+                }
+            }
+        },
+        "wait":{
+            "title":"please wait..."
+        }
+    },
+    "form":{
+        "inputs":{
+            "firstName":"First Name",
+            "lastName":"Last Name",
+            "age":"Age",
+            "gender":"Gender",
+            "country":"Country",
+            "state":"State _chose country first_",
+            "email":"Email",
+            "password":"Password",
+            "confirmPassword":"Confirm Password",
+            "photo":"photo",
+            "accountPhotoTitles":{
+                "title":"choose your personal photo",
+                "toDo":"click here to peek a photo"
+            }
+        },
+        "inputState":{
+            "optional":"(optional)"
+        }
+    },
+    "formNavigateButtons":{
+        "next":{
+            "title":"Next"
+        },
+        "previous":{
+            "title":"Previous"
+        }
+    },
     "home":{
         "hero":{
             "store":{

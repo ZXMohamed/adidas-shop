@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { getUserPublicDataById } from "../../features/user/action";
+import { getUserPublicDataById } from "../../features/user/actions";
 
 
 const users = createApi({

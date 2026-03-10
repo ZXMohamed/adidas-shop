@@ -182,7 +182,6 @@
   body.dark{
     background-color: var(--color-bg);
   }
-
   a:link,
   a:visited {
     text-decoration: unset

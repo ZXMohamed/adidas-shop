@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { loginFailedMessage } from '../../../msgs/auth';
-import { useLoginMutation } from '../../../state/server/auth';
+import { useEmailPasswordLoginMutation } from '../../../state/server/auth';
 import Button from '../../atoms/buttons/button';
 import Input from '../../atoms/inputs/input';
 import PasswordInput from '../../atoms/inputs/passwordInput';
@@ -20,7 +20,7 @@ function LoginForm() {
 
     const dispatch = useDispatch();
 
-    const [login, { isSuccess: loginSuccess, isLoading: loginLoading, isError: loginError }] = useLoginMutation();
+    const [login, { isSuccess: loginSuccess, isLoading: loginLoading, isError: loginError }] = useEmailPasswordLoginMutation();
 
     const { register, handleSubmit, formState: { errors, isSubmitting, isDirty, dirtyFields }, trigger, resetField } = useForm({
         resolver: zodResolver(loginSchema(t)),
