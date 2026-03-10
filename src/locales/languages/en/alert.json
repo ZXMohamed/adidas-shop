@@ -13,6 +13,11 @@
             "sendFailed":"Reset password failed, Please try again.",
             "sendSuccess":"Reset password link has been sent."
         },
+        "verifyEmail":{
+            "title":"verify email",
+            "sendFailed":"verify email failed, Please try again.",
+            "sendSuccess":"verify email link has been sent."
+        },
         "account":{
             "title":"account",
             "needAccount":"You Need to Login or SignUp.",

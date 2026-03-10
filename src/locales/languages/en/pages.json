@@ -71,6 +71,21 @@
             "title":"please wait..."
         }
     },
+    "verifyEmail":{
+        "title":"Verify Email",
+        "description":"Please verify your email, click Verify then click the link sent to your email address.",
+        "form":{
+            "buttons":{
+                "submit":{
+                    "title":"Send Verify Email Link",
+                    "wait":{
+                        "title":"send verify email link after : ",
+                        "unit":"S"
+                    }
+                }
+            }
+        }
+    },
     "form":{
         "inputs":{
             "firstName":"First Name",

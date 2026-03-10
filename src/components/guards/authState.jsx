@@ -5,6 +5,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../services/firebase";
 import { useTranslation } from "react-i18next";
 import useUser from "../../hooks/useUser";
+import VerifyEmail from "../pages/verifyEmail/verifyEmail";
 
 function AuthState() {
 
@@ -15,7 +16,6 @@ function AuthState() {
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {//$render hill
-                console.log(user.uid);
                 updateUser({
                     id: user.uid,
                     email: user.email,
@@ -32,7 +32,7 @@ function AuthState() {
     //*prevent show pages unless user email is verified
     if (user?.id && !user.isEmailVerified) {
         verifyAccountMessage(t);
-        // return (<Manageaccount />); /* //$change name - separate from forget pass*/
+        return (<VerifyEmail />);
     } else {
         return (<Outlet />);
     }

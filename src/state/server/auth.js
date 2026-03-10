@@ -1,6 +1,6 @@
 import { fakeBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { emailPasswordLogin, emailPasswordSignUp, forgetPassword, logout } from "../../features/Auth/actions";
+import { emailPasswordLogin, emailPasswordSignUp, forgetPassword, logout, verifyEmail } from "../../features/Auth/actions";
 
 const auth = createApi({
     reducerPath: "auth",
@@ -58,11 +58,25 @@ const auth = createApi({
                 }
             }
         }),
+        verifyEmail: builder.mutation({
+            async queryFn({ email }) {
+                try {
+                    const res = await verifyEmail(email);console.log(res);
+                    return { data: {success:true} }
+                    // if (!res) {//!hjhj
+                    // } else if (res.error) {
+                    //     // throw { message: res.error };
+                    // }
+                } catch (error) {
+                    return { error: error.message }
+                }
+            }
+        }),
     })
 });
 
 
-export const { useLogoutMutation, useEmailPasswordLoginMutation, useEmailPasswordSignUpMutation, useForgetPasswordMutation } = auth;
+export const { useLogoutMutation, useEmailPasswordLoginMutation, useEmailPasswordSignUpMutation, useForgetPasswordMutation, useVerifyEmailMutation } = auth;
 export const authReducers = auth.reducer;
 export const authMiddleware = auth.middleware;
 export default auth;

@@ -20,7 +20,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <PageLayout>        
+      <PageLayout>
         <Routes>
           <Route path="/" element={ <AuthState /> }>
             <Route index element={<Home/>}/>
@@ -30,14 +30,13 @@ function App() {
                 <Route index path="details" element={<ProductDetails />}/>
                 <Route path="comments" element={<ProductComments/>}/>
               </Route>
-              <Route path="search" element={<>search page</>}/>
             </Route>
             <Route element={ <RequireAuth/> }>
               {/* <Route path="" element={<>order</>}/>
               <Route path="" element={<>cart</>}/> */}
               <Route path="loved" element={<Loved/>}/>
             </Route>
-            <Route path="/" element={ <Outlet /> }> {/*?*/ }
+            <Route path="/" element={ <Outlet /> }>
               <Route path="signup" element={ <Signup /> } />
               <Route path="forget_password" element = {<ForgetPassword/>}/>
             </Route>

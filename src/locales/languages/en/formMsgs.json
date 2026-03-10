@@ -1,6 +1,6 @@
 {
     "formMsgs":{
-        "invalid":"not valid",
+        "invalid":"Not valid",
         "minLength":"less than %Length% char",
         "maxLength":"more than %Length% char",
         "range":"should be between %Min% and %Max%",
