@@ -23,35 +23,35 @@ function Footer() {
                     <article className="col-span-4">
                         <h2 className="bg-accent text-primary-text px-3  mb-3">{ t(`footer.shop.title`)}</h2>
                         <ul type="none" className="flex flex-col gap-y-2 mx-6 text-primary-text">
-                            <a href=""><li>{ t(`footer.shop.links.giftGuides`)}</li></a>
-                            <a href=""><li>{ t(`footer.shop.links.fanArt`) }</li></a>
-                            <a href=""><li>{ t(`footer.shop.links.blog`) }</li></a>
-                            <a href=""><li>{ t(`footer.shop.links.login`) }</li></a>
-                            <a href=""><li>{ t(`footer.shop.links.signUp`) }</li></a>
-                            <a href=""><li>{ t(`footer.shop.links.aboutUs`) }</li></a>
+                            <li><a href="">{ t(`footer.shop.links.giftGuides`)}</a></li>
+                            <li><a href="">{ t(`footer.shop.links.fanArt`) }</a></li>
+                            <li><a href="">{ t(`footer.shop.links.blog`) }</a></li>
+                            <li><a href="">{ t(`footer.shop.links.login`) }</a></li>
+                            <li><a href="">{ t(`footer.shop.links.signUp`) }</a></li>
+                            <li><a href="">{ t(`footer.shop.links.aboutUs`) }</a></li>
                         </ul>
                     </article>
                     <article className="col-span-4">
                         <h2 className="bg-accent text-primary-text px-3  mb-3">{ t(`footer.business.title`)}</h2>
                         <ul type="none" className="flex flex-col gap-y-2 mx-6 text-primary-text">
-                            <a href=""><li>{ t(`footer.business.links.delivery`) }</li></a>
-                            <a href=""><li>{ t(`footer.business.links.returns`) }</li></a>
-                            <a href=""><li>{ t(`footer.business.links.helpCenter`) }</li></a>
-                            <a href=""><li>{ t(`footer.business.links.guidelines`) }</li></a>
-                            <a href=""><li>{ t(`footer.business.links.copyright`) }</li></a>
-                            <a href=""><li>{ t(`footer.business.links.investorCenter`) }</li></a>
-                            <a href=""><li>{ t(`footer.business.links.contactUs`) }</li></a>
+                            <li><a href="">{ t(`footer.business.links.delivery`) }</a></li>
+                            <li><a href="">{ t(`footer.business.links.returns`) }</a></li>
+                            <li><a href="">{ t(`footer.business.links.helpCenter`) }</a></li>
+                            <li><a href="">{ t(`footer.business.links.guidelines`) }</a></li>
+                            <li><a href="">{ t(`footer.business.links.copyright`) }</a></li>
+                            <li><a href="">{ t(`footer.business.links.investorCenter`) }</a></li>
+                            <li><a href="">{ t(`footer.business.links.contactUs`) }</a></li>
                         </ul>
                     </article>
                     <article className="col-span-4">
                         <h2 className="bg-accent text-primary-text px-3  mb-3">{ t(`footer.onlineStore.title`)}</h2>
                         <ul type="none" className="flex flex-col gap-y-2 mx-6 text-primary-text">
-                            <a href=""><li>{ t(`footer.onlineStore.links.sellOnline`) }</li></a>
-                            <a href=""><li>{ t(`footer.onlineStore.links.features`) }</li></a>
-                            <a href=""><li>{ t(`footer.onlineStore.links.examples`) }</li></a>
-                            <a href=""><li>{ t(`footer.onlineStore.links.websiteEditor`) }</li></a>
-                            <a href=""><li>{ t(`footer.onlineStore.links.onlineRetail`) }</li></a>
-                            <a href=""><li>{ t(`footer.onlineStore.links.e-commerceWebsite`) }</li></a>
+                            <li><a href="">{ t(`footer.onlineStore.links.sellOnline`) }</a></li>
+                            <li><a href="">{ t(`footer.onlineStore.links.features`) }</a></li>
+                            <li><a href="">{ t(`footer.onlineStore.links.examples`) }</a></li>
+                            <li><a href="">{ t(`footer.onlineStore.links.websiteEditor`) }</a></li>
+                            <li><a href="">{ t(`footer.onlineStore.links.onlineRetail`) }</a></li>
+                            <li><a href="">{ t(`footer.onlineStore.links.e-commerceWebsite`) }</a></li>
                         </ul>
                     </article>
                 </section>

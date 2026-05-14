@@ -45,7 +45,7 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
                     {
                         (statusSuccess || loved || loveRemoved) &&
                         (!loadingStatus && !loving && !removingLove) &&
-                        <button onClick={ toggleLove } className={ cn("roundedSmallSquareButton animateFast hover:text-loved", (loveStatus? "text-loved":"text-primary-text")) } >
+                        <button onClick={ toggleLove } className={ cn("roundedSmallSquareButton animateFast hover:text-loved", (loveStatus? "text-loved":"text-primary-text")) }  aria-label="love">
                             <Heart size={ 25 } strokeWidth={ 3 } />
                         </button>
                     }
@@ -69,7 +69,7 @@ const ProductLoveButton = memo(({ id, user, size = "sm" }) => {
                     {
                         (statusSuccess || loved || loveRemoved) &&
                         (!loadingStatus && !loving && !removingLove) &&
-                        <button onClick={ toggleLove } className={ cn("roundedSquareButton cursor-pointer  hover:text-loved ", (loveStatus ? "text-loved" : "text-primary-text")) }>
+                        <button onClick={ toggleLove } className={ cn("roundedSquareButton cursor-pointer  hover:text-loved ", (loveStatus ? "text-loved" : "text-primary-text")) } aria-label="love">
                             <Heart className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } />
                         </button>
                     }

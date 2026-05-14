@@ -73,7 +73,7 @@ const Search = () => {
         )}
       </section>
 
-      <CircleButton onClick={() => toggleSearchResult()} className="navBarSearchButton">
+      <CircleButton onClick={() => toggleSearchResult()} className="navBarSearchButton" aria-label="search">
         <SearchIcon size={18} strokeWidth={3} />
       </CircleButton>
 

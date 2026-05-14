@@ -11,7 +11,7 @@ function SearchFilterSelect({ filterList = [], onChangeFilter = () => { } }) {
     return (
         <Listbox as="div" placement={ "bottom-start" }>
             <ListboxButton as="div">
-                <CircleButton className="navBarSearchButton">
+                <CircleButton className="navBarSearchButton" aria-label="filter">
                     <SlidersHorizontal size={ 18 } strokeWidth={ 3 } />
                 </CircleButton>
             </ListboxButton>

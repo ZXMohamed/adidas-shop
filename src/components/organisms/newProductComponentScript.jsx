@@ -70,7 +70,7 @@ const Header = memo(({name,isAdsVideoMuted,onMuteVideo}) => {
             { name && <h2 className="text-[50px] sm:text-[70px] lg:text-[100px]">{ name }</h2> }
             <div className="grid justify-items-end font-[symbols] text-[28px]" >
                 <hr className="max-md:hidden w-[300px] h-[2px] bg-primary-border border-0" />
-                <button className="lg:mt-10 bg-transparent border-0 text-primary-text outline-none focus:outline-none " onClick={ onMuteVideo } >
+                <button className="lg:mt-10 bg-transparent border-0 text-primary-text outline-none focus:outline-none " onClick={ onMuteVideo } aria-label="mute video">
                     { isAdsVideoMuted ? <VolumeX size={ 35 } /> : <Volume2 size={ 35 } /> }
                 </button>
             </div>

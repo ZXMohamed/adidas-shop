@@ -42,7 +42,7 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
                     {
                         (statusSuccess || addedToCart || removedFromCart) &&
                         (!loadingStatus && !addingToCart && !removingFromCart) &&
-                        <button onClick={ toggleCart } className={ cn("roundedSmallSquareButton animateFast hover:text-cart", (inCartStatus ? "text-cart" :"text-primary-text")) }>
+                        <button onClick={ toggleCart } className={ cn("roundedSmallSquareButton animateFast hover:text-cart", (inCartStatus ? "text-cart" :"text-primary-text")) } aria-label="cart">
                             {
                                 <ShoppingCart size={ 25 } strokeWidth={ 3 } />
                             }
@@ -68,7 +68,7 @@ const ProductCartButton = memo(({ id, user, size = "sm" }) => {
                     {
                         (statusSuccess || addedToCart || removedFromCart) &&
                         (!loadingStatus && !addingToCart && !removingFromCart) &&
-                        <button onClick = { toggleCart } className = { cn("roundedSquareButton hover:text-cart ", (inCartStatus ? "text-cart" :"text-primary-text")) } >
+                        <button onClick = { toggleCart } className = { cn("roundedSquareButton hover:text-cart ", (inCartStatus ? "text-cart" :"text-primary-text")) }  aria-label="cart">
                             <ShoppingCart  className="size-[18px] xs:size-[24px] sm:size-[28px]" strokeWidth={ 2 } />
                         </button>
                     }

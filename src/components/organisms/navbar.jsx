@@ -61,7 +61,7 @@ function NavItems() {
       <NavLink to="/loved" state={{prev:location.pathname}} className={"navBarLink" }><HeartIcon strokeWidth={2}/>{ t(`nav.routes.loved`) }</NavLink>
       <NavLink to="/orders" state={{prev:location.pathname}} className={"navBarLink" }><Package strokeWidth={2}/>{ t(`nav.routes.orders`) }</NavLink>
       <ContentOptionsState/>
-      <CircleButton className="bg-primary p-0 text-primary-text max-[1100px]:w-10 max-[1100px]:h-10" onClick={ () => { toggleTheme() } }><Palette size={ 16 } strokeWidth={ 3 } className="text-primary-text"/></CircleButton>
+      <CircleButton className="bg-primary p-0 text-primary-text max-[1100px]:w-10 max-[1100px]:h-10" onClick={ () => { toggleTheme() } } aria-label="theme"><Palette size={ 16 } strokeWidth={ 3 } className="text-primary-text"/></CircleButton>
       <AuthState/>
     </>
   )
@@ -124,14 +124,14 @@ function AuthState() {
       {
         !user.id ?
           <>
-            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ goToLogin }><User size={16} strokeWidth={3}/></CircleButton>
-            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ goToSignup }><UserPlus size={16} strokeWidth={3} /></CircleButton>
+            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ goToLogin } aria-label="login"><User size={16} strokeWidth={3} /></CircleButton>
+            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ goToSignup } aria-label="signup"><UserPlus size={16} strokeWidth={3} /></CircleButton>
           </>
           :
           <>
             <UserProfileButton user={ user } />
-            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ ()=>goToCart() }>{ logoutLoading ? <Spinner color='secondary'/> : <ShoppingCart size={16} strokeWidth={3}/>}</CircleButton>
-            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ ()=>logout() }>{ logoutLoading ? <Spinner color='secondary'/> : <LogOut size={ 16 } strokeWidth={ 3 } />}</CircleButton>
+            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ ()=>goToCart() } aria-label="cart">{ logoutLoading ? <Spinner color='secondary' /> : <ShoppingCart size={16} strokeWidth={3}/>}</CircleButton>
+            <CircleButton className='navBarAuthButton animateFast glassHover' onClick={ ()=>logout() } aria-label="logout">{ logoutLoading ? <Spinner color='secondary' /> : <LogOut size={ 16 } strokeWidth={ 3 } />}</CircleButton>
           </>
       }
     </div>
