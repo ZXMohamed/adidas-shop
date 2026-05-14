@@ -35,6 +35,9 @@
     "productCard":{
         "outOfStock":"Out Of Stock"
     },
+    "waitPage":{
+        "title":"please wait..."
+    },
     "signUp":{
         "title":"Sign Up",
         "description":"SignUp with your email",
@@ -66,9 +69,6 @@
                     }
                 }
             }
-        },
-        "wait":{
-            "title":"please wait..."
         }
     },
     "verifyEmail":{
@@ -342,6 +342,9 @@
                 "onlineRetail":"Online Retail",
                 "e-commerceWebsite":"E-commerce Website"
             }
+        },
+        "copyRights":{
+            "title":"© 2024 copy rights reserved for Adidas"
         }
     }
 }

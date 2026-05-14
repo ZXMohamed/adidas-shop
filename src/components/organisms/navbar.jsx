@@ -51,13 +51,15 @@ function NavItems() {
     
   const { t } = useTranslation();
 
+  const location = useLocation();
+
   return (
     <>
       <Search/>
       <NavLink to="/" className={"navBarLink" }><Home strokeWidth={2}/>{ t(`nav.routes.home`) }</NavLink>
       <NavLink to="/store" className={"navBarLink" }><Store strokeWidth={2}/>{ t(`nav.routes.store`) }</NavLink>
-      <NavLink to="/loved" className={"navBarLink" }><HeartIcon strokeWidth={2}/>{ t(`nav.routes.loved`) }</NavLink>
-      <NavLink to="/orders" className={"navBarLink" }><Package strokeWidth={2}/>{ t(`nav.routes.orders`) }</NavLink>
+      <NavLink to="/loved" state={{prev:location.pathname}} className={"navBarLink" }><HeartIcon strokeWidth={2}/>{ t(`nav.routes.loved`) }</NavLink>
+      <NavLink to="/orders" state={{prev:location.pathname}} className={"navBarLink" }><Package strokeWidth={2}/>{ t(`nav.routes.orders`) }</NavLink>
       <ContentOptionsState/>
       <CircleButton className="bg-primary p-0 text-primary-text max-[1100px]:w-10 max-[1100px]:h-10" onClick={ () => { toggleTheme() } }><Palette size={ 16 } strokeWidth={ 3 } className="text-primary-text"/></CircleButton>
       <AuthState/>
@@ -114,7 +116,7 @@ function AuthState() {
   }
   const goToCart = () => {
     dispatch(uiActions.showLoginForm({ value: false }));
-    goto("/cart");
+    goto("/cart", { state: { from: location } });
   }
 
   return (

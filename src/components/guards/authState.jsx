@@ -15,7 +15,7 @@ function AuthState() {
 
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, (user) => {
-            if (user) {//$render hill
+            if (user) {
                 updateUser({
                     id: user.uid,
                     email: user.email,

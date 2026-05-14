@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import useConvertCurrency from "../../hooks/useConvertCurrency";
 import useUser from "../../hooks/useUser";
 import usePagination from "../../hooks/usePagination";
+import FadeInUpScale from "../../animation/fadeInUpScale";
 
 
 const ProductsViewer = () => {
@@ -42,17 +43,17 @@ const ProductsViewer = () => {
 
     return (
         <section className="h-full w-full pb-[70px] order-3 animateSlow">
-            { (productsSuccess && !productsData) &&
-                <Label title={ t(`label.info`) } message={ t(`store.products.empty`) } className="bg-info" /> }
-            
-            { productsError &&
-                <Label title={ t(`label.error`) } message={ productsErrorMessage } className="bg-error" /> }
-            
             { productsFetching &&
                 <Loading className="justify-center my-10" /> }
             
             { (productsSuccess && productsData) &&
                 <Viewer items={ productsData } selectedPage={ selectedPage } /> }
+            
+            { (productsSuccess && !productsData) &&
+                <Label title={ t(`label.info`) } message={ t(`store.products.empty`) } className="bg-info" /> }
+            
+            { productsError &&
+                <Label title={ t(`label.error`) } message={ productsErrorMessage } className="bg-error" /> }
             
             <Pagination count={ 4 } pagesNum={ productsData?.pages?.length } pos={ indexPos} selected={selectedPage} hasNext={ hasNextPage } getNextPage={ getNextPage } onIndexing={onIndexing} onSelectPage={onSelectPage} />
         </section>
@@ -76,25 +77,20 @@ const Viewer = ({ items, selectedPage }) => {
                 Object.keys(items.pages[selectedPage])
                     .reverse()
                     .map((id) => {
+                        
                         const data = items.pages[selectedPage][id];
-                        const { currency, amount} = convertCurrency(data.price);
-                        return <Product
-                            key={ id }
-                            id={ id }
-                            photos={ data.photos }
-                            name={ data.name }
-                            sumRate={ data["sum-rate"] }
-                            nRate={ data["n-rate"] }
-                            productCurrency={ data.currency }
-                            currency={ currency }
-                            price={ amount }
-                            loved={ data.loved }
-                            stock={ data.stock }
-                            user={ user.id }
-                            path={ { to: `/store/${data.name.toLowerCase()}/${id}/details`, state: { id, data: data } } }
-                            outOfFilter={ !checkFilter(filter, { category: data.category, size: data.size, price: amount, colors: data.color }) }
-                            className={ "rounded-[20px]" }
-                        />
+                        const { currency, amount } = convertCurrency(data.price);
+                        
+                        return(<FadeInUpScale key={ id }>
+                            <Product
+                                data={ { ...data, id, price: amount, productCurrency: data.currency} }
+                                currency={ currency }
+                                user={ user.id }
+                                path={ { to: `/store/${data.name.toLowerCase()}/${id}/details`, state: { id, data: data } } }
+                                outOfFilter={ !checkFilter(filter, { category: data.category, size: data.size, price: amount, colors: data.color }) }
+                                className={ "rounded-[20px]" }
+                                />
+                        </FadeInUpScale>)
                     }
                 ) 
             }

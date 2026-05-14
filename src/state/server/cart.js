@@ -91,7 +91,6 @@ const cart = createApi({
 
                     dispatch(
                         cart.util.updateQueryData('getNextCartProducts', { user: user, count: 7 }, (draft) => {
-                            console.log(draft.pageParams);
                             for (const page of draft.pages) {
                                 if (page[id]) {
                                     delete page[id];
@@ -102,8 +101,6 @@ const cart = createApi({
                     );
                 } catch (e) {
                     console.log(e);
-                    // deletion failed → do nothing
-                    // optimistic updates would rollback here if you had them
                 }
             }
         })

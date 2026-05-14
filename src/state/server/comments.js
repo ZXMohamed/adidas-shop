@@ -41,7 +41,7 @@ const comments = createApi({
                         throw sendObject.error;
                     } else { 
                         if (sendObject) {
-                            const { id, comment, res } = sendObject; console.log(id, comment);
+                            const { id, comment, res } = sendObject;
                             return { data: { id, comment } }
                         } else {
                             throw "check params"

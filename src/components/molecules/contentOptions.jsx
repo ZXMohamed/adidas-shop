@@ -1,11 +1,12 @@
 import React, { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { currencyActions } from '../../state/client/currency';
 import { Coins, Languages } from 'lucide-react';
 import ListBox from '../atoms/inputs/listBox';
 import availableCurrencies from '../../data/availableCurrencies.json';
 import Dialog from '../atoms/dialog';
+import useConvertCurrency from '../../hooks/useConvertCurrency';
 
 const ContentOptions = ({ open, onClose }) => {
 
@@ -25,7 +26,7 @@ function SelectLanguage() {
 
   const { i18n } = useTranslation();
   const languages = useMemo(() => Object.keys(i18n.services.resourceStore.data), [i18n.services.resourceStore.data]);
-  const onChangeLanguage = useCallback((selected) => { i18n.changeLanguage(selected) }, []);
+  const onChangeLanguage = useCallback((selected) => { i18n.changeLanguage(selected) }, [i18n]);
 
   return (
     <section className='contentOption'>
@@ -38,9 +39,9 @@ function SelectLanguage() {
 function SelectCurrency() {
   const { t } = useTranslation();
 
-  const { selected: selectedCurrency, status: { isSuccess } } = useSelector(state => state.currency);
+  const { status: { isSuccess }, currency: selectedCurrency } = useConvertCurrency();
   const dispatch = useDispatch();
-  const onChangeCurrency = useCallback((selected) => { dispatch(currencyActions.SetCurrency({ currency: selected })) }, []);
+  const onChangeCurrency = useCallback((selected) => { dispatch(currencyActions.SetCurrency({ currency: selected })) }, [dispatch]);
 
   return (
     <section className='contentOption'>

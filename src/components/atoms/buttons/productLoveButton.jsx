@@ -1,9 +1,8 @@
-import { memo, useEffect} from "react";
+import { memo } from "react";
 import { AlertCircle, Heart } from "lucide-react";
 import { useIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation } from "../../../state/server/product";
 import { useTranslation } from "react-i18next";
 import { needAccountMessage } from "../../../msgs/account";
-import { useOutletContext } from "react-router";
 import Spinner from "../spinner";
 import { cn } from "../../../lib/utils";
 

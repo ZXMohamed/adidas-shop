@@ -33,8 +33,7 @@ export const createUser = async (id, data) => {
     return await set(ref(db, dbPaths.users + "/" + id), userData);
 }
 
-export const uploadUserPhoto = async (id, photo) => { //$ set in service
+export const uploadUserPhoto = async (id, photo) => {
     if (!id || !photo) return null;
-
     return await uploadFile(photo, storagePaths.users, id, id);
 }

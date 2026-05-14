@@ -20,6 +20,11 @@
   --color-cart: #018101;
   --color-price: #000000;
 
+  --color-violet:#8f00ff;
+  --color-pink: #FD3DB5;
+  --color-cyan:#00FFFF;
+  --color-orange:#FF4B33;
+
   --color-bg: #ffffff;
 
   --color-primary-text: #404040;
@@ -33,7 +38,16 @@
   --color-opacityLowDark:#ffffffaa;
 
   --glass-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #99afcc;
+  --glass-button-violet:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-violet);
+  --glass-button-pink:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-pink);
+  --glass-button-orange:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-orange);
+  --glass-button-cyan:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-cyan);
+
   --solid-button:5px 5px 10px #515d6d49 , inset 5px 5px 10px #99afcc;
+  --solid-button-violet:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-violet);
+  --solid-button-pink:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-pink);
+  --solid-button-orange:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-orange);
+  --solid-button-cyan:5px 5px 10px #515d6d49 , inset 5px 5px 10px var(--color-cyan);
 
   --font-brand: "brand", sans-serif;
   --font-header: "header", Arial, sans-serif;
@@ -54,6 +68,14 @@
   --serviceBodyStyle2:  linear-gradient(183.5deg, transparent 0% 36%, #00000080 36.5%, #00000073 36.5%, #00000017 37.5%, transparent 38%),linear-gradient(180deg, transparent 0% 25%, var(--color-secondary) 25% 80%, transparent 80%),linear-gradient(188deg, transparent 0% 60%, var(--color-secondary) 60% 91%, transparent 91.4%);
   --serviceHeaderStyle3: linear-gradient(174deg, transparent 0% 16%, var(--color-primary) 16.5% 65%, transparent 65.5%), linear-gradient(186deg, transparent 0% 40%, var(--color-primary) 40% 83.5%, transparent 84%);
   --serviceBodyStyle3:  linear-gradient(186deg, transparent 0% 34%, #00000080 35%, #00000073 35.5%, #00000017 36.5%, transparent 38%), linear-gradient(180deg, transparent 0% 25%, var(--color-secondary) 25% 60%, transparent 60%), linear-gradient(199deg, transparent 0% 40%, var(--color-secondary) 40% 81%, transparent 81.4%);
+
+  --storeLayoutGradient-xl: linear-gradient(180deg,transparent 0px,var(--color-bg) 7% 100%);
+  --storeLayoutGradient-lg: linear-gradient(180deg,transparent 0px,var(--color-bg) 2% 100%);
+
+  --mainBG : url('../assets/photo/bg/mainBG.webp');
+  --aboutBG : url('../assets/photo/bg/aboutBG.webp');
+  --secondaryBG: url('../assets/photo/bg/secondaryBG.webp');
+
 }
 
 
@@ -169,6 +191,7 @@
   
   html.dark {
     background-color: var(--color-bg);
+    scroll-behavior: smooth;
   }
   body {
     overflow-x: hidden;
@@ -194,6 +217,15 @@
   a.active{
     font-size: 20px;
     font-weight: 900;
+  }
+
+  .swal-modal {
+    background: var(--color-bg) !important;
+  }
+  .swal-title,
+  .swal-text{
+    color: var(--color-primary-text) !important;
+    font-family: var(--font-regular) !important;
   }
 
   .swiper
@@ -229,6 +261,7 @@
   }
 
   .storePriceRange{
+    direction: ltr !important;
     box-shadow: none !important;
     border: none !important;
     width: 100% !important;
@@ -246,8 +279,8 @@
   .min-caption,
   .max-caption
   {
-    background-color: var(--bs-offcanvas-bg) !important;
-    color: var(--color-primary) !important;
+    background-color: transparent !important;
+    color: var(--color-primary-text) !important;
     box-shadow: none !important;
   }
   .min-caption::after,
@@ -259,12 +292,12 @@
     bottom: 8px;
     height: 10px;
     font-size: 10px;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .openRate>span:hover~span:not(.delRate,.closeRate){ color: var(--color-rate); }
 
-  .productMoveUp{
+  .cardMoveUp{
     animation: moveUp 2s ease forwards;
   }
 }
@@ -301,7 +334,7 @@
     @apply cursor-pointer rounded-[20px] p-[10px] text-primary-text flex justify-center items-center;
   }
   .aboutParagraph{
-    @apply w-[90%] [&>div]:text-[18px] [&>div]:sm:text-[24px] [&>div]:text-primary-text flex flex-wrap;
+    @apply w-[90%] [&>span]:text-[18px] [&>span]:sm:text-[24px] [&>span]:text-primary-text flex flex-wrap;
   }
   .roundedSmallSquareButton{
     @apply bg-primary-opacity rounded-2xl w-full h-[50px] flex items-center justify-center p-2 shadow-[5px_5px_10px_rgba(0,0,0,0.24)] cursor-pointer ;

@@ -10,6 +10,7 @@ import { useSelector } from "react-redux";
 import { cartFailedMessage, cartFormDirtyInputMessage, cartSuccessMessage } from "../../msgs/cart";
 import { useSendOrderMutation } from "../../state/server/order";
 import Wait from "./wait";
+import useUser from "../../hooks/useUser";
 
 
 const CartForm = ({ children }) => {
@@ -18,7 +19,7 @@ const CartForm = ({ children }) => {
 
     const goto = useNavigate();
 
-    const user = useSelector((state) => state.user );
+    const { user } = useUser();
 
     const order = useSelector(state => state.order);
 

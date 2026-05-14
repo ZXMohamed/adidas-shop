@@ -1,14 +1,13 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useGetNextCartProductsInfiniteQuery } from "../../state/server/cart";
-import { useDispatch, useSelector } from "react-redux";
 import CartItem from "../molecules/cartItem";
 import Loading from "../atoms/loading";
-import { orderActions } from "../../state/client/order";
 import { useTranslation } from "react-i18next";
 import useUser from "../../hooks/useUser";
 import useConvertCurrency from "../../hooks/useConvertCurrency";
 import Label from "../atoms/label";
 import useOrder from "../../hooks/useOrder";
+import FadeInUpScale from "../../animation/fadeInUpScale";
 
 
 function ProductCart() {
@@ -46,20 +45,18 @@ function ProductCart() {
             <section ref={ cartPool } className="h-[500px] overflow-y-scroll overflow-x-hidden" onScroll={fetchOnScrollDown}>
                 { cartProductsSuccess && itemsIds.map((id) => {
                     const { amount, currency } = convertCurrency(items[id].price);
-                    return <CartItem
-                        key={ id }
-                        user={ user.id }
-                        id={ id }
-                        name={ items[id].name }
-                        colors={ items[id].color }
-                        sizes={ items[id].size }
-                        stock={ items[id].stock }
-                        photos={ items[id].photos }
-                        price={ amount }
-                        currency={ currency }
-                        isInCart={ Object.hasOwn(order.order, id) }
-                        onChange={ onChangeItemDetails }
-                    />})
+                    return (
+                        <FadeInUpScale key={ id }>
+                            <CartItem
+                                data={{...items[id], id, price: amount }}
+                                currency={ currency }
+                                isInCart={ Object.hasOwn(order.order, id) }
+                                user={ user.id }
+                                onChange={ onChangeItemDetails }
+                            />
+                        </FadeInUpScale>
+                    )
+                })
                 }
             </section>
             <section className="flex justify-center w-full text-white">

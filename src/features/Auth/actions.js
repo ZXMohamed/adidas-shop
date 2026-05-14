@@ -32,9 +32,11 @@ export const emailPasswordSignUp = async (email, password, firstName, lastName, 
         const credential = await createUserWithEmailAndPassword(auth, email, password);
         let photoUrl = null;
         if (photo) {
+            console.log("has photo");
             const photoUpload = await uploadUserPhoto(credential.user.uid, photo);
             photoUrl = photoUpload.secure_url;
         }
+
         await createUser(credential.user.uid, { firstName, lastName, age, gender, country, state, photoUrl });
         return { credential, photoUrl };
     } catch (error) { 

@@ -10,7 +10,7 @@ const auth = createApi({
             async queryFn({ email, password, firstName, lastName, age, gender, country, state, photo }) {
                 try {
                     const res = await emailPasswordSignUp(email, password, firstName, lastName, age, gender, country, state, photo);
-                    if (res.credential.user) {//! no profile data
+                    if (res.credential.user) {
                         return { data: { id: res.user.uid, name: res.user.displayName, photo: res.user.photoURL, email: res.user.email, isEmailVerified: res.user.emailVerified } }
                     } else if (res.error) {
                         throw { message: res.error };
@@ -24,7 +24,7 @@ const auth = createApi({
             async queryFn({ email, password, remember }) {
                 try {
                     const res = await emailPasswordLogin(email, password, remember);
-                    if (res.user) {//! no profile data
+                    if (res.user) {
                         return { data: { id: res.user.uid, name: res.user.displayName, photo: res.user.photoURL, email: res.user.email, isEmailVerified: res.user.emailVerified } }
                     } else if (res.error) {
                         throw { message: res.error };
@@ -47,12 +47,8 @@ const auth = createApi({
         forgetPassword: builder.mutation({
             async queryFn({ email }) {
                 try {
-                    const res = await forgetPassword(email);console.log(res);
+                    const res = await forgetPassword(email);
                     return { data: {success:true} }
-                    // if (!res) {//!hjhj
-                    // } else if (res.error) {
-                    //     // throw { message: res.error };
-                    // }
                 } catch (error) {
                     return { error: error.message }
                 }
@@ -61,12 +57,8 @@ const auth = createApi({
         verifyEmail: builder.mutation({
             async queryFn({ email }) {
                 try {
-                    const res = await verifyEmail(email);console.log(res);
+                    const res = await verifyEmail(email);
                     return { data: {success:true} }
-                    // if (!res) {//!hjhj
-                    // } else if (res.error) {
-                    //     // throw { message: res.error };
-                    // }
                 } catch (error) {
                     return { error: error.message }
                 }

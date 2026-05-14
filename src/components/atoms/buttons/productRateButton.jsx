@@ -81,5 +81,4 @@ const ProductRateButton = memo(({ id, user }) => {
     )
 });
 
-
 export default ProductRateButton;

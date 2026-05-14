@@ -1,6 +1,6 @@
 export const uploadFile = async(file, path, folder, id, type = "image") => {
 
-    if (type != "image" || type != "video" || type != "raw") throw "type should be image or video or raw";
+    if (type != "image" && type != "video" && type != "raw") throw "type should be image or video or raw";
     if (!file) throw "no file received";
 
     const formData = new FormData();
@@ -9,7 +9,7 @@ export const uploadFile = async(file, path, folder, id, type = "image") => {
     formData.append("folder", (path ?? "") + "/" + (folder ?? ""));
     id && formData.append("public_id", id);
 
-    const res = await fetch(import.meta.env.VITE_CLOUDINARY_CLOUD_NAME + "/" + type + "/upload", { method: "POST", body: formData });
+    const res = await fetch(import.meta.env.VITE_CLOUDINARY_CLOUD_URL + "/" + type + "/upload", { method: "POST", body: formData });
 
     if (!res.ok) {
         throw "Upload failed";

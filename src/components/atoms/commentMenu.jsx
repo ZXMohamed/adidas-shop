@@ -29,7 +29,7 @@ const MenuDeleteItem = ({id, user, product, comment}) => {
     
     const { t } = useTranslation();
 
-    const [removeComment, { isSuccess, isLoading: deleteLoading, isError: deleteError }] = useRemoveCommentMutation();
+    const [removeComment, { isLoading: deleteLoading, isError: deleteError }] = useRemoveCommentMutation();
 
     const remove = () => { 
         if (user) {

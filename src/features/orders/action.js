@@ -22,7 +22,7 @@ export const sendOrder = async (user, order, orderInfo) => {
         return {
             id: oid,
             order: data,
-            res: await promise.all(requests)
+            res: await Promise.all(requests)
         }
     } catch (error) {
         return { error}

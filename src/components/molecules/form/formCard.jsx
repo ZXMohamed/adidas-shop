@@ -1,7 +1,7 @@
 export const FormCard = ({ title, side1, side2 }) => {
 
     return (
-        <main className="relative flex justify-center items-center h-auto 2xl:h-[919px]">
+        <article className="relative flex justify-center items-center h-auto 2xl:h-[919px]">
             <section className="w-full h-full flex justify-center items-center bg-[url('../assets/photo/bg/mainBG.webp')] bg-center bg-no-repeat bg-cover ">
                 <section className="backdrop-blur-[8px] dark:backdrop-brightness-50 backdrop-brightness-80 dark:backdrop-grayscale-50 w-[1525px] " >
                     <section className="grid grid-cols-1 lg:grid-cols-[1fr_1px_1fr] h-auto lg:h-full w-full">
@@ -18,7 +18,7 @@ export const FormCard = ({ title, side1, side2 }) => {
                     </section>
                 </section>
             </section>
-        </main>
+        </article>
     )
 }
 

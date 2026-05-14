@@ -39,7 +39,7 @@ const PriceFilter=({ from, to, min, max, currency })=> {
                     onChange={ (e) => { handleInput(e); } }
                 />
             </div>
-            <div className="flex justify-between w-[100%]">
+            <div className="flex justify-between w-[100%] rtl:flex-row-reverse">
                 <span className="max-sm:text-[12px]">{ from } <bdi><CurrencyIcon currency={ currency } /></bdi></span>
                 <span className="max-sm:text-[12px]">{ to } <bdi><CurrencyIcon currency={ currency } /></bdi></span>
             </div>

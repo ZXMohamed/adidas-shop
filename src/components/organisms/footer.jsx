@@ -57,7 +57,7 @@ function Footer() {
                 </section>
             </section>
             <section className="text-center text-primary-text py-1 bg-accent">
-                &copy; 2024 Adidas. { t(`footer.rightsReserved`) }
+                { t(`footer.copyRights.title`) }
             </section>
         </footer>
     )

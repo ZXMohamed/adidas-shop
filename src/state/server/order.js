@@ -39,7 +39,7 @@ const orders = createApi({
                         throw sendObject.error;
                     } else {            
                         if (sendObject) {
-                            const { id, order, res } = sendObject; console.log(id, order);
+                            const { id, order, res } = sendObject;
                             return { data: { id, order } }
                         } else {
                             throw "check params"

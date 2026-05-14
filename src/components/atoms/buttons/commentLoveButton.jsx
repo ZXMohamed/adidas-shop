@@ -34,7 +34,7 @@ const CommentLoveButton = memo(({ id, user, product, count }) => {
     }
     
     return (
-        <section onClick={ toggleLove } className={ cn("hover:text-loved cursor-pointer flex flex-col items-center w-[40px] md:w-[50px] overflow-hidden", (loveStatus && "text-loved")) }>
+        <section onClick={ toggleLove } className={ cn("hover:text-loved cursor-pointer flex flex-col items-center w-[40px] md:w-[50px] overflow-hidden", (loveStatus? "text-loved" : "text-primary-text")) }>
             { (loveStateLoading || loveLoading || removingLoveLoading) && <Spinner color="loved" /> }
             {
                 ((loveStateSuccess || loveSuccess || loveRemovedSuccess) &&

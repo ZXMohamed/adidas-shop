@@ -50,19 +50,25 @@ const Search = () => {
         {searchDropdownOpen && (
           <ul className="bg-primary-opacity absolute top-[35px] z-1100 mt-2 w-[95%] rounded-2xl min-[1100px]:max-xl:w-70">
             {searchResultsLoading && <Loading />}
-            {searchResultsError && <Label title={t(`label.error.title`)} message={searchResultsErrorMessage} className={"bg-error"} />}
-            {searchResultsSuccess && searchResults ? (
-              Object.keys(searchResults).map((id) => {
-                const result = searchResults[id];
-                const { amount, currency } = convertCurrency(result.price);
-                return <SearchItem key={id} id={id} name={result.name} price={amount} currency={currency} photo={result.photos[0]} sumRate={result["sum-rate"]} nRate={result["n-rate"]} path={{ to: `/store/${result["name"].toLowerCase()}/${id}/details`, state: { product: { id, data: result } } }} />;
-              })
-            ) : (
-              <>
-                <SearchFilter filter={filter} />
-                <EmptyResult />
-              </>
-            )}
+            {searchResultsError && <Label title={t(`label.error`)} message={searchResultsErrorMessage} className={"bg-error"} />}
+            {
+              searchResultsSuccess && searchResults ?
+              (
+                Object.keys(searchResults).map((id) => {
+                  const result = searchResults[id];
+                  const { amount, currency } = convertCurrency(result.price);
+                  const resultLowerName= result["name"].toLowerCase();
+                  return <SearchItem key={ id } data={{ ...result, id, price: amount }}  currency={currency} path={{ to: `/store/${resultLowerName}/${id}/details`, state: { product: { id, data: result } } }} />;
+                })
+              )
+                :
+              (
+                <>
+                  <SearchFilter filter={filter} />
+                  <EmptyResult />
+                </>
+              )
+            }
           </ul>
         )}
       </section>
@@ -77,6 +83,7 @@ const Search = () => {
 };
 
 export default Search;
+
 
 function SearchFilter({ filter }) {
   const { t } = useTranslation();

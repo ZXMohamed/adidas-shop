@@ -1,7 +1,7 @@
 {
     "alerts":{
         "auth":{
-            "loginFailed":"Login failed, Please check email or password.",
+            "loginFailed":"Login failed, Please check email and password or check your internet connection.",
             "logoutFailed":"logout failed, Please try again."
         },
         "signUp":{

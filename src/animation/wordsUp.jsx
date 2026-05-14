@@ -21,7 +21,7 @@ export function WordsPullUp({ text }) {
   return (
     <>
       {words.map((word, i) => (
-        <motion.div
+        <motion.span
           ref={ref}
           key={i}
           variants={pullUpVariant}
@@ -30,7 +30,7 @@ export function WordsPullUp({ text }) {
           custom={i}
         >
           { word }&nbsp;
-        </motion.div>
+        </motion.span>
       ))}
     </>
   );

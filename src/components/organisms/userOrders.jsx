@@ -3,17 +3,13 @@ import OrdersItem from "../molecules/ordersItem";
 import Loading from "../atoms/loading";
 import { useTranslation } from "react-i18next";
 import { useGetNextOrdersInfiniteQuery } from "../../state/server/order";
-import { secondsToData } from "../../utils/date";
 import useUser from "../../hooks/useUser";
-import useConvertCurrency from "../../hooks/useConvertCurrency";
 import Label from "../atoms/label";
 
 
 function UserOrders({selectOrder}) {
 
     const { t } = useTranslation(); 
-
-    const { convertCurrency } = useConvertCurrency();
     
     const { user } = useUser();
     
@@ -40,16 +36,10 @@ function UserOrders({selectOrder}) {
             </section>
             <section ref={ ordersPool } className="h-[500px] overflow-y-scroll" onScroll={fetchOnScrollDown}>
                 { ordersSuccess && itemsIds.map((id) => {
-
-                    const { currency, amount} = convertCurrency(items[id].orderInfo.total);
-                    
                     return <OrdersItem
                         key={ id }
                         id={ id }
-                        itemsCount={ items[id].orderInfo.selected }
-                        date={ secondsToData(items[id].date).dateTime }
-                        total={ amount }
-                        currency={ currency }
+                        data={ { ...items[id], id} }
                         onClick={ () => selectOrder({ id, ...items[id] }) }
                     />
                 })

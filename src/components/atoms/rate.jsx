@@ -11,14 +11,14 @@ const Rate = ({ rate }) => {
             setStars(null);
         }
         else if (rate < 1) {
-            setStars(<StarHalf size={ 16 } strokeWidth={ 3 }  className="rtl:rotate-[-210deg]"/>);
+            setStars(<StarHalf key={0.5} size={ 16 } strokeWidth={ 3 }  className="rtl:rotate-[-210deg]"/>);
         } else {
             const starsArr = [];
             for (let i = 0; i < parseInt(rate); i++){
-                starsArr.push(<Star size={ 16 } strokeWidth={ 3 } />);
+                starsArr.push(<Star key={i} size={ 16 } strokeWidth={ 3 } />);
             }
             if (rate % 1 != 0)
-                starsArr.push(<StarHalf size={ 16 } strokeWidth={ 3 } className="rtl:rotate-[-210deg]" />);
+                starsArr.push(<StarHalf key={0.5} size={ 16 } strokeWidth={ 3 } className="rtl:rotate-[-210deg]" />);
                 
             setStars(starsArr);
         }

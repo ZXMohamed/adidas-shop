@@ -9,7 +9,7 @@ function Store() {
     return (
         <Fragment>
             <AdsBanner />
-            <article className="flex w-full mx-auto lg:mt-[-70px] xl:mt-[-170px] relative top-0 z-[5] bg-[linear-gradient(180deg,transparent_0px,var(--color-bg)_7%_100%)]">
+            <article className="flex w-full mx-auto lg:mt-[-70px] xl:mt-[-170px] relative top-0 z-[5] lg:bg-(image:--storeLayoutGradient-lg) xl:bg-(image:--storeLayoutGradient-xl) ">
                 <Filter />
                 <ProductsViewer/>
             </article>

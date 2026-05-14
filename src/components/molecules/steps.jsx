@@ -15,11 +15,11 @@ function Steps({ current = 1, count = 1 }) {
         />
       </section>
 
-      {[...Array(count).keys()].map((step) => {
+      {[...Array(count).keys()].map((step,inx) => {
         const active = step + 1 <= current;
 
         return (
-          <NumberCircle value={step + 1} className={active ? "opacity-100" : "opacity-50"}/>
+          <NumberCircle key={inx} value={step + 1} className={active ? "opacity-100" : "opacity-50"}/>
         );
       })}
     </section>

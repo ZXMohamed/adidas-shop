@@ -34,16 +34,24 @@ const LazyNewProduct = () => {
             <section className="absolute max-[1920px]:w-screen inset-0 bg-opacityLowDark py-10 max-sm:order-0 flex flex-col max-sm:gap-5"  >
 
                 { adsLoading && <Loading /> }
-                { adsError && <Label title={t(`label.error.title`)} message={adsErrorMessage} className={"bg-error"}/>}
-                { ads === null && <Label title={t(`label.info.title`)} message={ t(`home.newProduct.empty`) } className={ "bg-info" } /> }
+                { adsError && <Label title={t(`label.error`)} message={adsErrorMessage} className={"bg-error"}/>}
+                { ads === null && <Label title={t(`label.info`)} message={ t(`home.newProduct.empty`) } className={ "bg-info" } /> }
                 
-                { adsSuccess && <Header name={ ads?.newmodel?.name } isAdsVideoMuted={isAdsVideoMuted} onMuteVideo={toggleMuteVideo } />}
-                { adsSuccess && <Statistics statistics={ statisticsData } /> }
-                { adsSuccess && <Details name={ ads?.newmodel?.name } photo={ ads?.newmodel?.photo} description={ads?.newmodel?.description} />}
-               
-                <div className="flex justify-end m-[40px] lg:m-[100px] max-sm:justify-center max-sm:order-3" >
-                    { ads !== null && <OutlineLink to={ { pathname: `/store/${ads?.newmodel?.name.toLowerCase()}/${ads?.newmodel?.pid}/details` } } title={ t("home.newProduct.buttons.seeMore.title") } /> }
-                </div>
+                {
+                    (adsSuccess && ads) &&
+                    <>
+                        <Header name={ ads?.newmodel?.name } isAdsVideoMuted={isAdsVideoMuted} onMuteVideo={toggleMuteVideo } />
+                        <Statistics statistics={ statisticsData } />
+                        <Details name={ ads?.newmodel?.name } photo={ ads?.newmodel?.photo} description={ads?.newmodel?.description} /> 
+                    </>
+                }
+                
+                {
+                    (adsSuccess && ads?.newmodel?.pid) &&
+                    <div className="flex justify-end m-[40px] lg:m-[100px] max-sm:justify-center max-sm:order-3" >
+                        <OutlineLink to={ { pathname: `/store/${ads?.newmodel?.name.toLowerCase()}/${ads?.newmodel?.pid}/details` } } title={ t("home.newProduct.buttons.seeMore.title") } className={ "font-number" } />
+                    </div>
+                }
 
             </section>
         </article>
@@ -63,11 +71,7 @@ const Header = memo(({name,isAdsVideoMuted,onMuteVideo}) => {
             <div className="grid justify-items-end font-[symbols] text-[28px]" >
                 <hr className="max-md:hidden w-[300px] h-[2px] bg-primary-border border-0" />
                 <button className="lg:mt-10 bg-transparent border-0 text-primary-text outline-none focus:outline-none " onClick={ onMuteVideo } >
-                    { isAdsVideoMuted ? (
-                        <VolumeX size={ 35 } />
-                    ) : (
-                        <Volume2 size={ 35 } />
-                    ) }
+                    { isAdsVideoMuted ? <VolumeX size={ 35 } /> : <Volume2 size={ 35 } /> }
                 </button>
             </div>
         </section>
@@ -83,7 +87,7 @@ const Statistics = memo(({statistics}) => {
                 Object.entries(statistics).map(([label, value], i) => (
                     <div key={ i } className="w-[100px] mx-[0%] sm:mx-[40px] my-[10px] text-center flex flex-col justify-center items-center" >
                         <NumberCircle value={ value } />
-                        <span className="text-[16px] sm:text-[20px] font-bold text-primary-text">
+                        <span className="text-[16px] sm:text-[20px] font-bold font-number text-primary-text">
                             { label }
                         </span>
                     </div>
@@ -99,7 +103,7 @@ const Details = memo(({ name, photo, description }) => {
         <section className="relative py-[1%] lg:mt-[50px] max-sm:order-1">
             <div className={ "flex items-center justify-end max-lg:flex-col py-5 lg:py-10 px-1 lg:px-10 w-[100%] lg:h-[300px] relative lg:ltr:bg-[linear-gradient(254deg,var(--color-opacityDark)_0%_56%,transparent_56%_100%)] lg:rtl:bg-[linear-gradient(120deg,var(--color-opacityDark)_0%_45%,transparent_45%_100%)]" } >
                 { photo && <img src={ photo } className="w-80 sm:w-100 lg:w-130 drop-shadow-2xl " alt={ name } loading="lazy" /> }
-                { description && <p className="h-30 lg:h-full w-full lg:w-130 px-10 text-primary-text lg:text-primary dark:lg:text-primary-text overflow-y-scroll">{ description }</p> }
+                { description && <p className="h-30 lg:h-full w-full lg:w-130 px-5 xs:px-10 text-primary-text lg:text-primary dark:lg:text-primary-text overflow-y-scroll">{ description }</p> }
             </div>
         </section>
     )

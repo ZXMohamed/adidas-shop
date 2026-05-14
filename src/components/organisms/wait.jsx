@@ -8,7 +8,7 @@ function Wait() {
 
   return (
     <section className="fixed inset-0 z-[5] flex items-center justify-center flex-col gap-y-5 bg-black/70 text-[20px] text-white" >
-      {t(`signUp.wait.title`)}
+      {t(`waitPage.title`)}
       <Loading/>
     </section >
   )

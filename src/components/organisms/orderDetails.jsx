@@ -6,7 +6,6 @@ import OrderDetailsProductItem from '../molecules/orderDetailsProductItem';
 import { useGetOrderProductsQuery } from '../../state/server/order';
 import { Country, State } from 'country-state-city';
 import Loading from '../atoms/loading';
-import useConvertCurrency from '../../hooks/useConvertCurrency';
 import Label from '../atoms/label';
 
 
@@ -14,9 +13,7 @@ function OrderDetails({ selectedOrder }) {
     
     const { t } = useTranslation();
 
-    const { convertCurrency, currency } = useConvertCurrency();
-
-    const { data: orderProductsData, isSuccess: orderProductsSuccess, isLoading: orderProductsLoading, isError: orderProductsError, error: orderProductsErrorMessage } = useGetOrderProductsQuery({ ids: (selectedOrder?.order) ? Object.keys(selectedOrder.order) : [] });
+    const { data: orderProductsData, isSuccess: orderProductsSuccess, isFetching: orderProductsFetching, isError: orderProductsError, error: orderProductsErrorMessage } = useGetOrderProductsQuery({ ids: (selectedOrder?.order) ? Object.keys(selectedOrder.order) : [] });
 
     return (
         <section className={ `orderDetails w-full flex flex-col gap-2 lg:mt-25 p-5 text-white h-[580px] overflow-y-scroll` } >
@@ -46,15 +43,15 @@ function OrderDetails({ selectedOrder }) {
 
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h3 className='max-sm:text-[16px]'>{t(`orders.orderDetails.price`)}</h3>
-                <h4 className="max-sm:text-[14px]">{convertCurrency(selectedOrder.orderInfo.price).amount} <CurrencyIcon currency={currency}/></h4>
+                <h4 className="max-sm:text-[14px]">{selectedOrder.orderInfo.price} <CurrencyIcon currency={selectedOrder.orderInfo.currency}/></h4>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h3 className='max-sm:text-[16px]'>{t(`orders.orderDetails.shipping`)}</h3>
-                <h4 className="max-sm:text-[14px]">{convertCurrency(selectedOrder.orderInfo.shipping).amount} <CurrencyIcon currency={currency}/></h4>
+                <h4 className="max-sm:text-[14px]">{selectedOrder.orderInfo.shipping} <CurrencyIcon currency={selectedOrder.orderInfo.currency}/></h4>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h3 className='max-sm:text-[16px]'>{t(`orders.orderDetails.total`)}</h3>
-                <h4 className="max-sm:text-[14px]">{convertCurrency(selectedOrder.orderInfo.total).amount} <CurrencyIcon currency={currency}/></h4>
+                <h4 className="max-sm:text-[14px]">{selectedOrder.orderInfo.total} <CurrencyIcon currency={selectedOrder.orderInfo.currency}/></h4>
             </section>
             <section className="flex justify-between items-center flex-wrap border-b">
                 <h3 className='max-sm:text-[16px]'>{t(`orders.orderDetails.currency`)}</h3>
@@ -105,20 +102,14 @@ function OrderDetails({ selectedOrder }) {
             </section>
 
             <section>
-                {orderProductsLoading && <Loading/>}
-                { orderProductsSuccess && Object.keys(orderProductsData).map((id) => {
-
-                    const { amount, currency } = convertCurrency(selectedOrder.order[id]?.price);
-                    
+                {orderProductsFetching && <Loading/>}
+                { (!orderProductsFetching && orderProductsSuccess && orderProductsData) &&
+                    Object.keys(orderProductsData).map((id) => {
                     return <OrderDetailsProductItem
                         key={ id }
-                        name={ orderProductsData[id].name }
-                        photos={ orderProductsData[id].photos }
-                        price={ amount }
-                        currency={ currency }
-                        color={ selectedOrder.order[id]?.selectedColor }
-                        size={ selectedOrder.order[id]?.selectedSize }
-                        amount={ selectedOrder.order[id]?.selectedAmount }
+                        product={ { id, data: orderProductsData[id] } }
+                        productOrder={ selectedOrder.order[id] }
+                        orderInfo={ selectedOrder.orderInfo }
                         path={ { to: `/store/${orderProductsData[id].name.toLowerCase()}/${id}/details`, state: { product: { id, data: orderProductsData[id] } } } } />
                     })
                 }

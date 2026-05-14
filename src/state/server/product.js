@@ -168,8 +168,8 @@ const product = createApi({
                         if (res)
                             return { data: { success: true } }
                         else
-                            throw "check params"
-                    }
+                        throw "check params"
+                }
                 } catch (error) {
                     return { error: error.messages }
                 }
@@ -179,9 +179,9 @@ const product = createApi({
                 try {
                     await queryFulfilled;
                     //*remove product from lovedProducts cash
+                    dispatch(product.util.updateQueryData('getProductById', { id }, (draft) => {draft[id].loved--;}));
                     dispatch(
                         product.util.updateQueryData('getNextLovedProducts', { user: user, count: 6 }, (draft) => {
-                            console.log(draft.pageParams);
                             for (const page of draft.pages) {
                                 if (page[id]) {
                                     delete page[id];
@@ -192,8 +192,6 @@ const product = createApi({
                     );
                 } catch (e) {
                     console.log(e);
-                    // deletion failed → do nothing
-                    // optimistic updates would rollback here if you had them
                 }
             }
         }),
@@ -320,7 +318,7 @@ const product = createApi({
         })
     })
 });
-
+console.log();
 
 
 export const { useGetNextProductsInfiniteQuery,useGetProductByIdQuery, useGetProductsByLimitQuery, useSearchProductQuery, useGetNextLovedProductsInfiniteQuery, useIsProductLovedQuery, useLoveProductMutation, useRemoveProductLoveMutation, useIsProductRatedQuery, useRateProductMutation, useUpdateProductRateMutation, useRemoveProductRateMutation } = product;

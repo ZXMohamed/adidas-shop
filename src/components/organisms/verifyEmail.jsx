@@ -17,7 +17,7 @@ const VerifyEmailForm = ({ children }) => {
 
     const user = useSelector(state => state.user);
 
-    const [sendToEmail, { isSuccess, isLoading, isError, data}] = useVerifyEmailMutation();
+    const [sendToEmail, { isSuccess, isError }] = useVerifyEmailMutation();
 
     const totalSteps = (children && Array.isArray(children)) ? children.length : 1;
 

@@ -3,7 +3,7 @@ import { child, endAt, get, increment, limitToLast, orderByKey, push, query, ref
 import paths from "../../data/dbPaths"; 
 
 
-export const getNextComments = async (id, count, position) => {console.log(id,count,position);
+export const getNextComments = async (id, count, position) => {
     if (!id || !count) return null;
     try {       
         let dataQuery;

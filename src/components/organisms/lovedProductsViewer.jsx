@@ -9,6 +9,7 @@ import { ChevronDown } from "lucide-react";
 import useUser from "../../hooks/useUser";
 import useConvertCurrency from "../../hooks/useConvertCurrency";
 import Label from "../atoms/label";
+import FadeInUpScale from "../../animation/fadeInUpScale";
 
 
 const LovedProductViewer = () => {
@@ -17,7 +18,7 @@ const LovedProductViewer = () => {
 
     const { user } = useUser();
 
-    const { fetchNextPage, hasNextPage, isError : lovedProductsError, isFetching:lovedProductsFetching, isSuccess:lovedProductsSuccess, data:lovedProductsData } = useGetNextLovedProductsInfiniteQuery({ user: user.id, count: 6 });
+    const { fetchNextPage, hasNextPage, error: lovedProductsErrorMessage, isError : lovedProductsError, isFetching:lovedProductsFetching, isSuccess:lovedProductsSuccess, data:lovedProductsData } = useGetNextLovedProductsInfiniteQuery({ user: user.id, count: 6 });
 
     const lovedItems = useMemo(() => Object.assign({}, ...lovedProductsData?.pages || []), [lovedProductsData?.pages]);
 
@@ -28,13 +29,14 @@ const LovedProductViewer = () => {
             { (lovedProductsSuccess && lovedProductsData?.pages[0]) &&
                 <Viewer items={ lovedItems } /> }
             
-            { lovedProductsFetching && <Loading className="py-5" /> }
+            { lovedProductsFetching &&
+                <Loading className="py-5" /> }
             
             { (lovedProductsSuccess && !lovedProductsData?.pages[0]) &&
                 <Label title={ t(`label.info`) } message={ t(`loved.empty`) } className="bg-info" /> }
             
             { lovedProductsError &&
-                <Label title={ t(`label.error`) } message={ t(`loved.cantLoad`) } className="bg-error" /> }
+                <Label title={ t(`label.error`) } message={ lovedProductsErrorMessage } className="bg-error" /> }
             
             { !lovedProductsFetching && <section className="w-full flex justify-center items-center">
                 <button className={ "paginationButton paginationLoadButton" } onClick={ fetchNextPage } disabled={ !hasNextPage } >
@@ -66,23 +68,16 @@ const Viewer = ({ items }) => {
                     .reverse()
                     .map((id) => {
                         const {currency, amount} = convertCurrency(items[id].price);
-                        return <Product
-                            key={ id }
-                            id={ id }
-                            photos={ items[id].photos }
-                            name={ items[id].name }
-                            sumRate={ items[id]["sum-rate"] }
-                            nRate={ items[id]["n-rate"] }
-                            productCurrency={ items[id].currency }
-                            currency={ currency }
-                            price={ amount }
-                            loved={ items[id].loved }
-                            stock={ items[id].stock }
-                            user={ user.id }
-                            path={ { to: `/store/${items[id].name.toLowerCase()}/${id}/details`, state: { id, items: items } } }
-                            outOfFilter={ !checkFilter(filter, { category: items[id].category, size: items[id].size, price: amount, colors: items[id].color }) }
-                            className={ "rounded-[20px]" }
-                        />
+                        return <FadeInUpScale key={ id }>
+                            <Product
+                                data={ { ...items[id], id, price: amount, productCurrency: items[id].currency} }
+                                currency={ currency }
+                                user={ user.id }
+                                path={ { to: `/store/${items[id].name.toLowerCase()}/${id}/details`, state: { id, items: items } } }
+                                outOfFilter={ !checkFilter(filter, { category: items[id].category, size: items[id].size, price: amount, colors: items[id].color }) }
+                                className={ "rounded-[20px]" }
+                                />
+                        </FadeInUpScale>
                     }
                 ) 
             }

@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { forgetPasswordFailedMessage, forgetPasswordFormDirtyInputMessage, forgetPasswordSuccessMessage } from "../../msgs/auth";
 import { useForgetPasswordMutation } from "../../state/server/auth";
-import { useNavigate } from "react-router";
 import { forgetPasswordSchema } from "../../forms/schema/forgetPassword";
 import TimerLock from "../atoms/timerLock";
 
@@ -15,9 +14,7 @@ const ForgetPasswordForm = ({ children }) => {
 
     const { t } = useTranslation();
 
-    const goto = useNavigate();
-
-    const [sendToEmail, { isSuccess, isLoading, isError, data}] = useForgetPasswordMutation();
+    const [sendToEmail, { isSuccess, isError }] = useForgetPasswordMutation();
 
     const totalSteps = (children && Array.isArray(children)) ? children.length : 1;
 
